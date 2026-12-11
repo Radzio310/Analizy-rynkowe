@@ -1,0 +1,774 @@
+<!-- ===== Rozdział 02: Scenariusze ===== -->
+<!-- Kotwice z przedrostkiem sc-. Przełącznik scenariusza (scenariusze.js) przerysowuje
+     lejek w hero, scenę na czarnym pasie, macierz trendów oraz sygnały i reakcję.
+     Liczby i teksty scenariuszy są w js/scenariusze.dane.js. -->
+
+<!-- ===== Nawigacja rozdziału w pasku: skrócony przełącznik scenariusza ===== -->
+<template class="bar-nav">
+  <nav aria-label="Scenariusz">
+    <div class="sc-switch sc-switch-bar" role="radiogroup" aria-label="Scenariusz"></div>
+  </nav>
+  <div class="side">
+    <a href="#sc-trendy">Trendy</a>
+    <a href="#sc-sygnaly">Sygnały</a>
+    <a href="#sc-metoda">Metoda</a>
+    <a href="#sc-zrodla">Źródła</a>
+  </div>
+</template>
+
+<!-- ===== Hero: tytuł, pytanie, 4 fakty, lejek scenariuszy ===== -->
+<section class="hero wrap sc-hero" aria-labelledby="sc-h1">
+  <div class="hero-l">
+    <h1 id="sc-h1" class="fit"><span class="w">Analiza</span> <em class="w">scenariuszy</em></h1>
+    <p class="q fit">Co plan pięciu sklepów wytrzyma w latach 2027–2029?</p>
+    <ul class="hfacts">
+      <li>
+        <!-- cztery linie lejka -->
+        <svg class="ic" viewBox="0 0 64 64" aria-hidden="true">
+          <path class="st sc-ic-line" style="--i:0" d="M8 34C24 34 34 14 56 12"/>
+          <path class="st sc-ic-line" style="--i:1" d="M8 34C24 34 34 28 56 27"/>
+          <path class="st sc-ic-line" style="--i:2" d="M8 34L22 34L28 24L35 46L56 40"/>
+          <path class="st sc-ic-line" style="--i:3" d="M8 34C24 34 34 50 56 54"/>
+          <circle class="pk c1" cx="8" cy="34" r="4"/>
+        </svg>
+        <div>
+          <b>4</b><span>scenariusze stanów
+          otoczenia<sup><a href="#sc-z1" aria-label="Źródło 1">1</a></sup></span>
+        </div>
+      </li>
+      <li>
+        <!-- 20 kropek w 6 kolumnach = 20 trendów w 6 sferach -->
+        <svg class="ic" viewBox="0 0 64 64" aria-hidden="true">
+          <circle class="sq gy" style="--i:0" cx="9" cy="16" r="3.4"/>
+          <circle class="sq gy" style="--i:0" cx="9" cy="27" r="3.4"/>
+          <circle class="sq pk" style="--i:0" cx="9" cy="38" r="3.4"/>
+          <circle class="sq gy" style="--i:1" cx="18.2" cy="16" r="3.4"/>
+          <circle class="sq gy" style="--i:1" cx="18.2" cy="27" r="3.4"/>
+          <circle class="sq gy" style="--i:1" cx="18.2" cy="38" r="3.4"/>
+          <circle class="sq pk" style="--i:1" cx="18.2" cy="49" r="3.4"/>
+          <circle class="sq gy" style="--i:2" cx="27.4" cy="16" r="3.4"/>
+          <circle class="sq pk" style="--i:2" cx="27.4" cy="27" r="3.4"/>
+          <circle class="sq gy" style="--i:2" cx="27.4" cy="38" r="3.4"/>
+          <circle class="sq gy" style="--i:3" cx="36.6" cy="16" r="3.4"/>
+          <circle class="sq pk" style="--i:3" cx="36.6" cy="27" r="3.4"/>
+          <circle class="sq gy" style="--i:3" cx="36.6" cy="38" r="3.4"/>
+          <circle class="sq gy" style="--i:3" cx="36.6" cy="49" r="3.4"/>
+          <circle class="sq gy" style="--i:4" cx="45.8" cy="16" r="3.4"/>
+          <circle class="sq gy" style="--i:4" cx="45.8" cy="27" r="3.4"/>
+          <circle class="sq pk" style="--i:4" cx="45.8" cy="38" r="3.4"/>
+          <circle class="sq gy" style="--i:5" cx="55" cy="16" r="3.4"/>
+          <circle class="sq pk" style="--i:5" cx="55" cy="27" r="3.4"/>
+          <circle class="sq gy" style="--i:5" cx="55" cy="38" r="3.4"/>
+        </svg>
+        <div>
+          <b>20</b><span>trendów z PESTEL w sześciu sferach</span>
+        </div>
+      </li>
+      <li>
+        <!-- trzy lata horyzontu jako trzy łuki pierścienia -->
+        <svg class="ic" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="24" class="tr"/>
+          <circle cx="32" cy="32" r="24" class="rg sc-ic-years" pathLength="12" transform="rotate(-90 32 32)"/>
+          <line x1="32" y1="5" x2="32" y2="11" class="tk"/>
+          <line x1="32" y1="5" x2="32" y2="11" class="tk" transform="rotate(120 32 32)"/>
+          <line x1="32" y1="5" x2="32" y2="11" class="tk" transform="rotate(240 32 32)"/>
+          <path d="M32 32V18M32 32l8 5" class="st hand"/>
+        </svg>
+        <div>
+          <b>3 lata</b><span>horyzont
+          2027–2029<sup><a href="#sc-z2" aria-label="Źródło 2">2</a></sup></span>
+        </div>
+      </li>
+      <li>
+        <!-- skala siły wpływu z suwakiem -->
+        <svg class="ic" viewBox="0 0 64 64" aria-hidden="true">
+          <path class="st" d="M6 32H58"/>
+          <path class="st" d="M6 26V38M32 27V37M58 26V38"/>
+          <circle class="pk sc-ic-knob" cx="32" cy="32" r="6"/>
+        </svg>
+        <div>
+          <b>−5…+5</b><span>skala siły wpływu, ocena
+          własna<sup><a href="#sc-z2" aria-label="Źródło 2">2</a></sup></span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <!-- Lejek: linie rysuje scenariusze.js; stuknięcie w linię wybiera scenariusz -->
+  <figure class="sc-cone-fig">
+    <svg class="sc-cone" role="group" aria-label="Lejek scenariuszy: średnia siła wpływu 20 trendów w czterech scenariuszach"></svg>
+    <figcaption>
+      Schemat lejka. Koniec linii to średnia siła wpływu 20 trendów w scenariuszu, ocena
+      własna.<sup><a href="#sc-z2" aria-label="Źródło 2">2</a></sup>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ===== Czarny pas: scena wybranego scenariusza ===== -->
+<section class="sc-stage" id="sc-scena" aria-labelledby="sc-stage-name">
+  <div class="wrap">
+
+    <!-- przełącznik: cztery scenariusze od najwyższej średniej -->
+    <div class="sc-switch sc-switch-stage" role="radiogroup" aria-label="Scenariusz"></div>
+
+    <!-- nazwa i średnia siła wpływu wybranego scenariusza -->
+    <div class="sc-head">
+      <div class="sc-name-box">
+        <h2 id="sc-stage-name" class="sc-name fit" aria-live="polite"></h2>
+      </div>
+      <p class="sc-total">
+        <b class="sc-total-value">0</b>
+        <span>średnia siła wpływu 20 trendów<br>ocena własna</span>
+      </p>
+    </div>
+
+    <div class="sc-grid">
+      <!-- lewa kolumna: opis i sfery -->
+      <div class="sc-left">
+        <div class="sc-story" aria-live="polite"></div>
+        <figure class="sc-spheres-fig">
+          <figcaption>
+            Sfery: średnia siła wpływu
+            <small>pasek: rozpiętość od pesymistycznego do optymistycznego, czyli burzliwość</small>
+          </figcaption>
+          <div class="sc-spheres"></div>
+        </figure>
+      </div>
+
+      <!-- prawa kolumna: mapa, dziesięć miejsc sklepów, start online -->
+      <div class="sc-right">
+        <figure class="sc-mapfig rv">
+          <svg class="sc-map" viewBox="0 0 520 592" role="group" aria-label="Mapa pięciu lokalizacji Sinsay w wybranym scenariuszu">
+            <defs>
+              <!-- Maska wygasza kontury sąsiadów ku brzegom (biel i czerń to jasność maski, nie kolory strony) -->
+              <radialGradient id="sc-fade" gradientUnits="userSpaceOnUse" cx="260" cy="330" r="420">
+                <stop offset="0.45" stop-color="white"/>
+                <stop offset="1" stop-color="black"/>
+              </radialGradient>
+              <mask id="sc-mask" maskUnits="userSpaceOnUse" x="-900" y="-900" width="2320" height="2392">
+                <rect x="-900" y="-900" width="2320" height="2392" fill="url(#sc-fade)"/>
+              </mask>
+            </defs>
+            <g class="nb" mask="url(#sc-mask)">
+              <use href="#mne-nb"/>
+            </g>
+            <use class="me" href="#mne"/>
+            <g class="sc-pins"></g>
+          </svg>
+        </figure>
+        <div class="sc-plan">
+          <div class="sc-slots-head">
+            <b>Sklepy</b>
+            <span class="sc-slots-count"></span>
+          </div>
+          <svg class="sc-slots" viewBox="0 0 400 40" aria-hidden="true"></svg>
+          <p class="sc-slots-note"></p>
+          <div class="sc-slots-head">
+            <b>Sklep online</b>
+            <span class="sc-online-text"></span>
+          </div>
+          <svg class="sc-online" viewBox="0 0 400 46" aria-hidden="true"></svg>
+        </div>
+        <p class="sc-map-note">
+          Stan sklepów: ocena własna. Lokalizacje sklepów 6–10: bd. Ludność gmin, spis
+          2023.<sup><a href="#sc-z4" aria-label="Źródło 4">4</a>,<a href="#sc-z5" aria-label="Źródło 5">5</a>,<a href="#sc-z6" aria-label="Źródło 6">6</a></sup>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== Sekcje rozdziału ===== -->
+<div class="wrap">
+
+  <!-- ===== Trendy: siła wpływu × prawdopodobieństwo ===== -->
+  <section class="sec" id="sc-trendy" aria-labelledby="sc-t-trendy">
+    <div></div>
+    <div>
+      <h2 id="sc-t-trendy" class="fit rv">Trendy</h2>
+      <p class="lede rv">
+        Dwadzieścia trendów z PESTEL, każdy w trzech wariantach: wzrost, stabilizacja, regres.
+        Położenie koła to siła wpływu na Sinsay w latach 2027–2029, pole koła to
+        prawdopodobieństwo. Wypełnione koło to wariant, który wchodzi do wybranego scenariusza.
+      </p>
+      <ul class="sc-legend rv" aria-label="Legenda">
+        <li><i class="sc-lg-pick"></i>wariant w scenariuszu</li>
+        <li><i class="sc-lg-var"></i>pozostałe warianty</li>
+        <li><i class="sc-lg-ev"></i>wartość oczekiwana (Σ p × wpływ)</li>
+        <li class="own">wpływ i prawdopodobieństwo: ocena własna</li>
+      </ul>
+      <div class="sc-matrix"></div>
+      <p class="note rv">
+        Wzrost, stabilizacja i regres to kierunek zmiennej z nazwy trendu, nie skutek: wzrost
+        inflacji ma wpływ ujemny, regres ceł dodatni. Prawdopodobieństwa trzech wariantów
+        każdego trendu sumują się do 1,00.
+      </p>
+      <details class="sc-full rv">
+        <summary>Pełna tabela: 60 wariantów z uzasadnieniem</summary>
+        <div class="sc-full-table"></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== Sygnały i reakcja Sinsay (zmienia się ze scenariuszem) ===== -->
+  <section class="sec" id="sc-sygnaly" aria-labelledby="sc-t-sygnaly">
+    <div></div>
+    <div>
+      <h2 id="sc-t-sygnaly" class="fit rv">Sygnały i reakcja</h2>
+      <p class="lede rv">
+        Po czym poznać, który scenariusz się spełnia, i co wtedy robi Sinsay. Progi są oceną
+        własną odniesioną do wartości z rozdziału PESTEL.
+      </p>
+      <div class="sc-watch rv" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ===== Wnioski ===== -->
+  <section class="sec" id="sc-wnioski" aria-labelledby="sc-t-wnioski">
+    <div></div>
+    <div>
+      <h2 id="sc-t-wnioski" class="fit rv">Wnioski</h2>
+      <p class="lede rv">
+        Otoczenie jest burzliwe we wszystkich sześciu sferach, najbardziej w ekonomicznej
+        i politycznej. Ryzykiem jest ich równoczesny regres, nie pojedynczy czynnik.
+      </p>
+
+      <h3 class="rv">Burzliwość sfer</h3>
+      <ul class="hbars sc-turbulence rv" aria-label="Rozpiętość scenariusza optymistycznego i pesymistycznego, ocena własna"></ul>
+      <p class="note rv">
+        Rozpiętość między scenariuszem optymistycznym a pesymistycznym, skala 0–10. Ekonomiczna:
+        sam trend E1 ma rozpiętość 8, największą ze wszystkich. Polityczna: P1 i P3 po 6. Prawna:
+        L2 6, L1 5. Technologiczna: T3 6, ale T2 tylko 2. Wszystkie sfery mają rozpiętość
+        powyżej 2,5, więc otoczenie jest burzliwe w ujęciu
+        Firleja,<sup><a href="#sc-z2" aria-label="Źródło 2">2</a></sup> ale najmniej tam, gdzie
+        i tak dominują wpływy ujemne (środowiskowa). Ocena własna.
+      </p>
+
+      <h3 class="rv">Wartość oczekiwana trendów</h3>
+      <figure class="fig rv">
+        <figcaption>
+          Σ prawdopodobieństwo × wpływ, 20 trendów
+          <small>ocena własna pochodna</small>
+        </figcaption>
+        <svg class="chart sc-ev" viewBox="0 0 720 520" role="img" aria-label="Wartość oczekiwana dwudziestu trendów"></svg>
+      </figure>
+
+      <h3 class="rv">Procesy wiodące</h3>
+      <p class="rv">
+        W scenariuszu najbardziej prawdopodobnym najsilniej dodatnie są T1 (internet
+        i e-commerce, +3, p = 0,50) i P1 (zbliżanie procedur do UE, +3, p = 0,45), dalej T2 (5G,
+        +2), L1 (podatki, +2) i E1 (PKB i płace, +2). Jedyne wpływy ujemne w tym scenariuszu to
+        wszystkie trzy trendy środowiskowe, S1 (starzenie) i T4 (energia), każdy −1. Sfera
+        środowiskowa jako jedyna ma w nim ujemną średnią (−1,00), a nawet w optymistycznym daje
+        tylko +0,33. Ocena własna.
+      </p>
+
+      <h3 class="rv">Szanse i zagrożenia</h3>
+      <div class="sc-two rv">
+        <div>
+          <h4>Szanse</h4>
+          <ul class="sc-list">
+            <li>
+              Zbliżanie do UE i niższe cła (P1,
+              L2)<sup><a href="#sc-z7" aria-label="Źródło 7">7</a>,<a href="#sc-z45" aria-label="Źródło 45">45</a>,<a href="#sc-z49" aria-label="Źródło 49">49</a></sup>
+            </li>
+            <li>
+              Rosnąca penetracja internetu i 5G, czyli uzasadnienie sklepu online (T1,
+              T2)<sup><a href="#sc-z34" aria-label="Źródło 34">34</a>,<a href="#sc-z36" aria-label="Źródło 36">36</a></sup>
+            </li>
+            <li>
+              Wzrost płac realnych o 11,2% w 2025 r.
+              (E1)<sup><a href="#sc-z16" aria-label="Źródło 16">16</a></sup>
+            </li>
+            <li>
+              Stabilne podatki: CIT 9–15% i VAT 21%
+              (L1)<sup><a href="#sc-z46" aria-label="Źródło 46">46</a>,<a href="#sc-z47" aria-label="Źródło 47">47</a></sup>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4>Zagrożenia</h4>
+          <ul class="sc-list">
+            <li>
+              Recesja (E1 −4, p = 0,20), jak w 2020 r.:
+              −15,0%<sup><a href="#sc-z19" aria-label="Źródło 19">19</a></sup>
+            </li>
+            <li>
+              Słaby sezon dla wybrzeża (E3 −3): Ulcinj i
+              Radanovići<sup><a href="#sc-z25" aria-label="Źródło 25">25</a>,<a href="#sc-z26" aria-label="Źródło 26">26</a></sup>
+            </li>
+            <li>
+              Koszty energii i klimatyzacji (T4,
+              Ś1)<sup><a href="#sc-z39" aria-label="Źródło 39">39</a>,<a href="#sc-z40" aria-label="Źródło 40">40</a>,<a href="#sc-z41" aria-label="Źródło 41">41</a>,<a href="#sc-z43" aria-label="Źródło 43">43</a></sup>
+            </li>
+            <li>
+              Przerwy w dostawach (Ś3,
+              T3)<sup><a href="#sc-z43" aria-label="Źródło 43">43</a>,<a href="#sc-z32" aria-label="Źródło 32">32</a></sup>
+            </li>
+            <li>Zastój w negocjacjach z UE (P1 −3)</li>
+            <li>
+              Wyższe cła i błędy w pochodzeniu towarów (L2
+              −3)<sup><a href="#sc-z45" aria-label="Źródło 45">45</a>,<a href="#sc-z49" aria-label="Źródło 49">49</a></sup>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <blockquote class="rv">
+        Plan pięciu sklepów w 2027 r. wytrzymuje scenariusz najbardziej prawdopodobny (+0,60)
+        i optymistyczny (+2,05). Przed Ulcinjem, Radanovićami i startem online potrzebuje
+        punktów kontrolnych.
+      </blockquote>
+      <p class="note rv">
+        Zagrożeniem jest równoczesny regres ekonomiczny, polityczny i logistyczny (pesymistyczny
+        −2,35, niespodziankowy −0,95), dlatego punkty kontrolne stoją przed sklepami zależnymi od
+        sezonu i przed sprzedażą online. Ocena własna.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Metoda: rodzaj, model, liczba scenariuszy ===== -->
+  <section class="sec" id="sc-metoda" aria-labelledby="sc-t-metoda">
+    <div></div>
+    <div>
+      <h2 id="sc-t-metoda" class="fit rv">Metoda</h2>
+      <p class="lede rv">
+        Trzy wybory: rodzaj scenariuszy, model ich budowy i liczba. Każdy wynika z tego, że
+        wejściem jest analiza PESTEL, a wynikiem ma być plan otwarć, który da się sprawdzić.
+      </p>
+
+      <h3 class="rv">Rodzaj: scenariusze stanów otoczenia</h3>
+      <p class="rv">
+        Zadanie brzmi „na podstawie analizy PESTEL”, a PESTEL opisuje stan otoczenia w sześciu
+        sferach. Scenariusze stanów otoczenia to jedyna forma, która bierze wyniki PESTEL wprost
+        jako dane wejściowe. Gierszewska i Romanowska wyróżniają cztery
+        grupy.<sup><a href="#sc-z1" aria-label="Źródło 1">1</a>,<a href="#sc-z3" aria-label="Źródło 3">3</a></sup>
+      </p>
+      <ol class="sc-choice rv">
+        <li class="on">
+          <b>Stanów otoczenia</b>
+          <p>Wybrane. Sześć sfer PESTEL naraz, każda z wariantami.</p>
+        </li>
+        <li>
+          <b>Możliwych zdarzeń</b>
+          <p>
+            Ciąg konkretnych zdarzeń, np. „Czarnogóra zamyka rozdział, potem…”. Opisuje jedno
+            ryzyko, nie sześć sfer naraz.
+          </p>
+        </li>
+        <li>
+          <b>Symulacyjne</b>
+          <p>
+            Wymagają modelu zależności z danymi liczbowymi, których dla Sinsay w Czarnogórze
+            nie ma: bd.
+          </p>
+        </li>
+        <li>
+          <b>Procesów w otoczeniu</b>
+          <p>
+            Śledzą przebieg jednego procesu w czasie, np. integracji z UE. Za wąskie wobec sześciu
+            sfer.
+          </p>
+        </li>
+      </ol>
+
+      <h3 class="rv">Model: macierz trendów i wariantów</h3>
+      <p class="rv">
+        Metoda Firleja, oparta na Gierszewskiej i Romanowskiej: każdy trend z PESTEL dostaje trzy
+        warianty z siłą wpływu (−5…+5) i prawdopodobieństwem, scenariusze składa się
+        z wariantów, a w sferach liczy się średnią siłę
+        wpływu.<sup><a href="#sc-z2" aria-label="Źródło 2">2</a></sup> Wynik od razu pokazuje
+        burzliwe sfery, a rachunek można sprawdzić.
+      </p>
+      <ol class="sc-choice rv">
+        <li class="on">
+          <b>Trendy i warianty</b>
+          <p>Wybrany. Wszystkie dane z PESTEL zostają w rachunku.</p>
+        </li>
+        <li>
+          <b>Dwie osie niepewności</b>
+          <p>
+            Macierz w stylu van der Heijdena wymaga wyboru dwóch dominujących niepewności. Przy
+            sześciu sferach i 20 trendach oznaczałoby to wyrzucenie większości danych
+            z PESTEL.<sup><a href="#sc-z1" aria-label="Źródło 1">1</a></sup>
+          </p>
+        </li>
+        <li>
+          <b>Opis narracyjny</b>
+          <p>Bez liczb nie da się go sprawdzić ani pokazać na wykresie burzliwości.</p>
+        </li>
+      </ol>
+
+      <h3 class="rv">Liczba: cztery scenariusze</h3>
+      <p class="rv">
+        Cztery to pełny zestaw typów w ujęciu Gierszewskiej i Romanowskiej: optymistyczny,
+        pesymistyczny, najbardziej prawdopodobny i
+        niespodziankowy.<sup><a href="#sc-z1" aria-label="Źródło 1">1</a></sup> Horyzont
+        2027–2029, czyli trzy lata, mieści się w zakresie 3–4 lat użytym przez
+        Firleja.<sup><a href="#sc-z2" aria-label="Źródło 2">2</a></sup>
+      </p>
+      <ol class="sc-choice rv">
+        <li class="on">
+          <b>Cztery</b>
+          <p>Wybrane. Pełny zestaw typów, z ryzykami o małym prawdopodobieństwie i dużym wpływie.</p>
+        </li>
+        <li>
+          <b>Trzy</b>
+          <p>
+            Jak w tabeli Firleja. Pomijają ryzyka ogonowe, a dla marki z nowym łańcuchem dostaw to
+            one decydują o zapasie ochronnym i kontraktach najmu.
+          </p>
+        </li>
+        <li>
+          <b>Dwa</b>
+          <p>Dwa skrajne nie wskazują, co planować.</p>
+        </li>
+        <li>
+          <b>Więcej niż cztery</b>
+          <p>Rozmyłyby plan pięciu sklepów w 2027 r.</p>
+        </li>
+      </ol>
+      <p class="note rv">Wszystkie trzy wybory: ocena własna.</p>
+
+      <h3 class="rv">Kroki</h3>
+      <ol class="sc-steps rv">
+        <li>Czynniki otoczenia w sferach: trendy z PESTEL.</li>
+        <li>Dla każdego trendu warianty (wzrost, stabilizacja, regres), siła wpływu i prawdopodobieństwo.</li>
+        <li>Złożenie scenariuszy z wariantów i średnia siła wpływu w każdej sferze.</li>
+        <li>Wykres burzliwości: rozpiętość scenariusza optymistycznego i pesymistycznego.</li>
+        <li>Opis scenariuszy, wnioski i działania przypisane do każdego.</li>
+      </ol>
+      <p class="note rv">
+        Kroki potwierdzone u Firleja i
+        Jurczak.<sup><a href="#sc-z1" aria-label="Źródło 1">1</a>,<a href="#sc-z2" aria-label="Źródło 2">2</a></sup>
+      </p>
+
+      <h3 class="rv">Reguły doboru wariantów</h3>
+      <p class="rv">
+        Reguły typów według Jurczak (za Dawidczyk, Jurczak, Łuka
+        2019)<sup><a href="#sc-z1" aria-label="Źródło 1">1</a></sup> i przyjęty sposób wyboru
+        wariantu, zrekonstruowany z tabeli 2
+        Firleja.<sup><a href="#sc-z2" aria-label="Źródło 2">2</a></sup> Sposób wyboru to ocena
+        własna, możliwa do zmiany.
+      </p>
+      <ol class="sc-rules rv"></ol>
+
+      <details class="rv">
+        <summary>Ograniczenia i różnice względem źródeł</summary>
+        <ul class="sc-list">
+          <li>
+            Firlej opisuje trzy scenariusze i jedną średnią siłę wpływu na sferę. Niespodziankowy
+            pochodzi z Jurczak. Osobne średnie dodatnich i ujemnych wpływów w scenariuszu
+            najbardziej prawdopodobnym to wymóg projektu, nie element metody Firleja.
+          </li>
+          <li>
+            Jurczak buduje scenariusze z zagrożeń i szans w macierzach TOWS, a nie z trzech
+            wariantów trendu. Połączono oba: warianty trendów (Firlej) i reguły doboru czterech
+            typów (Jurczak).
+          </li>
+          <li>
+            Tabela 1 u Firleja jest w PDF zniekształcona, więc sposób wyboru wariantu do
+            scenariusza zrekonstruowano z jego tabeli 2 i z opisu Jurczak.
+          </li>
+          <li>
+            Metoda traktuje trendy jako niezależne. W rzeczywistości są powiązane (np. P1 i L2,
+            E1 i E3), więc scenariusz niespodziankowy bywa wewnętrznie niespójny.
+          </li>
+          <li>Podręcznik Gierszewskiej i Romanowskiej czytany pośrednio, przez źródła 1–3.</li>
+        </ul>
+      </details>
+
+      <h3 class="rv">Czego brakuje</h3>
+      <ul class="sc-list rv">
+        <li>Lokalizacje i terminy sklepów 6–10: bd.</li>
+        <li>Oczekiwana sprzedaż sklepów i marża: bd. Progi reakcji odniesiono do planu.</li>
+        <li>
+          Wpływy, prawdopodobieństwa, progi sygnałów i reakcje to oceny własne. Można je zmienić
+          bez zmiany metody.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Źródła (sc-z1–sc-z3: metoda, sc-z4–sc-z52: te same co w PESTEL) ===== -->
+  <section class="sec" id="sc-zrodla" aria-labelledby="sc-t-zrodla">
+    <div></div>
+    <div>
+      <h2 id="sc-t-zrodla" class="rv">Źródła</h2>
+      <ol class="sources">
+        <li id="sc-z1">
+          <b>Jurczak J.</b> ·
+          <a href="https://wsb.edu.pl/files//pages/634/2_2024./security_forum_2_2024_1.pdf">Scenarios
+          in the strategic planning in the turbulent state environment, „Security Forum” 2/2024,
+          s. 13–14, 25–27</a>
+        </li>
+        <li id="sc-z2">
+          <b>Firlej K.</b> ·
+          <a href="https://dbc.wroc.pl//Content/135713/Firlej_Wykorzystanie_analizy_scenariuszowej_otoczenia.pdf">Wykorzystanie
+          analizy scenariuszowej otoczenia, Prace Naukowe AE we Wrocławiu nr 1118, 2006, s.
+          232–234</a>
+        </li>
+        <li id="sc-z3">
+          <b>Gajdzik B.</b> ·
+          <a href="https://bibliotekanauki.pl/articles/324378.pdf">System
+          prognostyczno-scenariuszowy w przedsiębiorstwie, ZN Politechniki Śląskiej, OiZ z. 117,
+          2018</a>
+        </li>
+        <li id="sc-z4">
+          <b>LPP / PAP Biznes</b> ·
+          <a href="https://www.bankier.pl/wiadomosc/Grupa-LPP-otworzy-pierwsze-sklepy-Sinsay-w-Czarnogorze-na-poczatku-2027-r-9222669.html">Zapowiedź
+          otwarć Sinsay w Czarnogórze, 3.11.2026</a>
+        </li>
+        <li id="sc-z5">
+          <b>MONSTAT</b> ·
+          <a href="https://monstat.org/uploads/files/popis%202021/saopstenja/SAOPSTENJE_Popis%20stanovnistva%202023%20I_ENG.pdf">Spis
+          2023: ludność według gmin, płci i wieku</a>
+        </li>
+        <li id="sc-z6">
+          <b>Gmina Kotor</b> ·
+          <a href="https://www.kotor.me/opstinakotor/sekretarijat-za-op%C5%A1tu-upravu/zborovi-gradana-u-mz-vranovici-radanovici-i-glavaticici-bigova/">Radanovići
+          jako jednostka lokalna</a>
+        </li>
+        <li id="sc-z7">
+          <b>Komisja Europejska</b> ·
+          <a href="https://enlargement.ec.europa.eu/news/enlargement-eu-and-montenegro-close-accession-negotiations-free-movement-goods-and-food-safety-2026-11-06_en">Zamknięcie
+          rozdziału o swobodnym przepływie towarów, 6.11.2026</a>
+        </li>
+        <li id="sc-z8">
+          <b>Freedom House</b> ·
+          <a href="https://freedomhouse.org/country/montenegro/freedom-world/2026">Freedom in the
+          World 2026: Czarnogóra</a>
+        </li>
+        <li id="sc-z9">
+          <b>Transparency International</b> ·
+          <a href="https://www.transparency.org/en/countries/montenegro">CPI: Czarnogóra</a>
+        </li>
+        <li id="sc-z10">
+          <b>Heritage Foundation</b> ·
+          <a href="https://static.heritage.org/index/pdf/2026/2026_indexofeconomicfreedom_montenegro.pdf">Index
+          of Economic Freedom 2026: Czarnogóra</a>
+        </li>
+        <li id="sc-z11">
+          <b>Bpifrance</b> ·
+          <a href="https://assurance-export.bpifrance.fr/storage/sites/26/2025/07/fiche_pays_Montenegro_022026.pdf">Fiche
+          pays Monténégro 02/2026 (kategoria OECD)</a>
+        </li>
+        <li id="sc-z12">
+          <b>Freedom House</b> ·
+          <a href="https://freedomhouse.org/country/montenegro/nations-transit/2024">Nations in
+          Transit 2024: Czarnogóra</a>
+        </li>
+        <li id="sc-z13">
+          <b>European Western Balkans</b> ·
+          <a href="https://europeanwesternbalkans.com/2026/03/27/serbia-classified-as-moderate-autocracy-other-wb-countries-as-defective-democracies/">BTI
+          2026: wyniki Bałkanów Zachodnich</a>
+        </li>
+        <li id="sc-z14">
+          <b>EEAS</b> ·
+          <a href="https://www.eeas.europa.eu/sites/default/files/2026/documents/2025%20Human%20Rights%20and%20Democracy%20in%20the%20World%20Montenegro%20Report.pdf">Human
+          Rights and Democracy in the World 2025: Czarnogóra</a>
+        </li>
+        <li id="sc-z15">
+          <b>Bank Światowy / NationStat</b> ·
+          <a href="https://nationstat.com/pt/country/montenegro/b-ready-pillar-3-operational-efficiency">B-READY
+          2024, filar efektywności operacyjnej</a>
+        </li>
+        <li id="sc-z16">
+          <b>MONSTAT</b> ·
+          <a href="https://monstat.org/uploads/files/zarade/2025/12/RAD_EN_Decembar_2025.pdf">Przeciętne
+          wynagrodzenia, grudzień 2025 i rok 2025</a>
+        </li>
+        <li id="sc-z17">
+          <b>FXEmpire</b> ·
+          <a href="https://www.fxempire.com/macro/credit-ratings/montenegro">Ratingi kredytowe
+          Czarnogóry</a>
+        </li>
+        <li id="sc-z18">
+          <b>Bank Centralny Czarnogóry</b> ·
+          <a href="https://cbcg.me/slike_i_fajlovi/eng/fajlovi/fajlovi_publikacije/polugod_makro/2-2025/public_debt.pdf">Raport
+          makroekonomiczny 2/2025: dług publiczny</a>
+        </li>
+        <li id="sc-z19">
+          <b>Bank Światowy</b> ·
+          <a href="https://databank.worldbank.org/reports.aspx?country=MNE%2CWLD&amp;series=NY.GDP.MKTP.KD.ZG&amp;source=2">WDI:
+          wzrost PKB Czarnogóry</a>
+        </li>
+        <li id="sc-z20">
+          <b>MFW</b> · <a href="https://www.imf.org/en/countries/mne">Czarnogóra: prognoza wzrostu
+          PKB</a>
+        </li>
+        <li id="sc-z21">
+          <b>MONSTAT</b> · <a href="https://www.monstat.org/eng/novosti.php?id=4426">Roczny PKB za
+          2025 r.</a>
+        </li>
+        <li id="sc-z22">
+          <b>MeasuredWorld (MFW WEO)</b> ·
+          <a href="https://measuredworld.com/countries/montenegro/economy/prices-employment">Inflacja
+          i bezrobocie</a>
+        </li>
+        <li id="sc-z23">
+          <b>MONSTAT</b> ·
+          <a href="https://monstat.org/uploads/files/cijene/CPI/2026/6/pdf%20ispravka/CPI_EN_Jun_2026-.pdf">CPI,
+          czerwiec 2026</a>
+        </li>
+        <li id="sc-z24">
+          <b>MINA / CBCG</b> ·
+          <a href="https://mina.news/article/cbcg-outflow-amounts-to-€487.35-million">Bezpośrednie
+          inwestycje zagraniczne 2025</a>
+        </li>
+        <li id="sc-z25">
+          <b>MONSTAT</b> · <a href="https://monstat.org/eng/novosti.php?id=4428">Noclegi, sierpień
+          2026</a>
+        </li>
+        <li id="sc-z26">
+          <b>MONSTAT</b> · <a href="https://monstat.org/eng/novosti.php?id=4384">Noclegi, maj
+          2026</a>
+        </li>
+        <li id="sc-z27">
+          <b>MFW</b> ·
+          <a href="https://www.imf.org/en/News/Articles/2025/09/25/cs-montenegro-staff-concluding-statement-of-the-2025-article-iv-mission">Misja
+          Artykułu IV 2025: oświadczenie końcowe</a>
+        </li>
+        <li id="sc-z28">
+          <b>Lloyds Bank Trade</b> ·
+          <a href="https://www.lloydsbanktrade.com/en/market-potential/montenegro/work-conditions">Warunki
+          pracy w Czarnogórze: płaca minimalna</a>
+        </li>
+        <li id="sc-z29">
+          <b>MONSTAT</b> ·
+          <a href="https://www.monstat.org/uploads/files/publikacije/MONSTAT__ENG_2024.pdf">Montenegro
+          in Figures 2024</a>
+        </li>
+        <li id="sc-z30">
+          <b>PopulationPyramid.net</b> ·
+          <a href="https://www.populationpyramid.net/montenegro/2026/">Czarnogóra 2026 (ONZ WPP
+          2024)</a>
+        </li>
+        <li id="sc-z31">
+          <b>Population-Pyramid.net</b> ·
+          <a href="https://population-pyramid.net/en/pp/montenegro">Struktura wieku i obciążenie
+          demograficzne 2026</a>
+        </li>
+        <li id="sc-z32">
+          <b>International Trade Administration</b> ·
+          <a href="https://www.trade.gov/country-commercial-guides/montenegro-business-travel">Czarnogóra:
+          praktyki biznesowe i transport</a>
+        </li>
+        <li id="sc-z33">
+          <b>MONSTAT</b> · <a href="https://www.monstat.org/eng/novosti.php?id=4180">Spis 2023:
+          struktura gospodarstw domowych</a>
+        </li>
+        <li id="sc-z34">
+          <b>MONSTAT / data.gov.me</b> ·
+          <a href="https://data.gov.me/dataset/upotreba-informaciono-komunikacionih-tehnologija-u-domacinstvima-i-od-strane-pojedinaca">Dostęp
+          gospodarstw domowych do internetu</a>
+        </li>
+        <li id="sc-z35">
+          <b>Montenegro Business / EKIP</b> ·
+          <a href="https://montenegrobusiness.eu/montenegros-mobile-market-march-2025-shows-decrease-in-users-but-yearly-growth/">Rynek
+          mobilny, marzec 2025</a>
+        </li>
+        <li id="sc-z36">
+          <b>Montenegro Business</b> · <a href="https://montenegrobusiness.eu/?p=36253">Crnogorski
+          Telekom: wyniki i sieć</a>
+        </li>
+        <li id="sc-z37">
+          <b>CEE Legal Matters</b> ·
+          <a href="https://ceelegalmatters.com/briefings/12837-the-current-status-of-montenegro-s-transportation-sector">Sektor
+          transportu Czarnogóry</a>
+        </li>
+        <li id="sc-z38">
+          <b>Wikipedia</b> ·
+          <a href="https://en.wikipedia.org/wiki/Transport_in_Montenegro">Transport w
+          Czarnogórze</a>
+        </li>
+        <li id="sc-z39">
+          <b>Gradski.me</b> ·
+          <a href="https://gradski.me/en/ekonomija/sezonski-manjak-struje-energija-iz-obnovljivih-izvora-nije-pokrila-potrebe/">Bilans
+          energetyczny 2025</a>
+        </li>
+        <li id="sc-z40">
+          <b>Serbia Energy</b> ·
+          <a href="https://serbia-energy.eu/montenegro-faces-power-deficit-in-2025-as-hydropower-weakens-and-pljevlja-plant-goes-offline/">Struktura
+          produkcji energii 2025</a>
+        </li>
+        <li id="sc-z41">
+          <b>Balkan Green Energy News</b> ·
+          <a href="https://balkangreenenergynews.com/montenegros-state-power-utility-posts-eur-24-5-million-loss-in-h1-2025/">EPCG:
+          wyniki I poł. 2025</a>
+        </li>
+        <li id="sc-z42">
+          <b>CMS</b> ·
+          <a href="https://cms.law/en/int/expert-guides/cms-expert-guide-to-5g-regulation-and-law/montenegro">Regulacje
+          5G w Czarnogórze</a>
+        </li>
+        <li id="sc-z43">
+          <b>Bank Światowy</b> ·
+          <a href="https://www.worldbank.org/en/country/montenegro/publication/montenegro-country-climate-and-development-report">Raport
+          o klimacie i rozwoju Czarnogóry</a>
+        </li>
+        <li id="sc-z44">
+          <b>Energetski portal / IQAir</b> ·
+          <a href="https://www.energetskiportal.com/?p=210680">Najbardziej zanieczyszczone PM2.5
+          miasta Europy 2024</a>
+        </li>
+        <li id="sc-z45">
+          <b>Komisja Europejska</b> ·
+          <a href="https://taxation-customs.ec.europa.eu/customs/rules-origin-goods/preferential-rules-origin/arrangements-list_en">Preferencyjne
+          reguły pochodzenia</a>
+        </li>
+        <li id="sc-z46">
+          <b>PwC Tax Summaries</b> ·
+          <a href="https://taxsummaries.pwc.com/Montenegro/Corporate/Taxes-on-corporate-income">Podatek
+          dochodowy od osób prawnych</a>
+        </li>
+        <li id="sc-z47">
+          <b>Rząd Czarnogóry</b> ·
+          <a href="https://www.gov.me/clanak/porez-na-dodatu-vrijednost">Podatek od wartości
+          dodanej</a>
+        </li>
+        <li id="sc-z48">
+          <b>PwC Tax Summaries</b> ·
+          <a href="https://taxsummaries.pwc.com/montenegro/individual/taxes-on-personal-income">Podatek
+          dochodowy od osób fizycznych</a>
+        </li>
+        <li id="sc-z49">
+          <b>Heritage Foundation</b> ·
+          <a href="https://static.heritage.org/index/pdf/2025/2025_indexofeconomicfreedom_montenegro.pdf">Index
+          of Economic Freedom 2025: Czarnogóra</a>
+        </li>
+        <li id="sc-z50">
+          <b>Karanović &amp; Partners</b> ·
+          <a href="https://www.karanovicpartners.com/news/recent-changes-in-the-montenegrin-labour-regulations/">Zmiany
+          w prawie pracy 2024</a>
+        </li>
+        <li id="sc-z51">
+          <b>Karanović &amp; Partners</b> ·
+          <a href="https://www.karanovicpartners.com/news/montenegro-labour-law-2026-key-amendments-for-employers/">Nowelizacja
+          prawa pracy 2026</a>
+        </li>
+        <li id="sc-z52">
+          <b>Komisja Europejska</b> ·
+          <a href="https://trade.ec.europa.eu/access-to-markets/en/home">Access2Markets</a>
+        </li>
+      </ol>
+      <p class="note">
+        Źródła 4–52 to te same pozycje co w rozdziale 01 PESTEL. Podręcznik źródłowy metody:
+        G. Gierszewska, M. Romanowska, Analiza strategiczna przedsiębiorstwa, PWE, Warszawa 2004
+        i 2009 (czytany przez źródła 1–3).
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Pozostałe rozdziały (wiersze wstawia core.js z rejestru) ===== -->
+  <section class="sec" id="sc-dalej" aria-labelledby="sc-t-dalej">
+    <div></div>
+    <div>
+      <h2 id="sc-t-dalej" class="fit rv">Pozostałe rozdziały</h2>
+      <nav class="chnext" aria-label="Pozostałe rozdziały"></nav>
+    </div>
+  </section>
+</div>
+
+<!-- ===== Stopka ===== -->
+<footer class="wrap">Analiza scenariuszy · Sinsay w Czarnogórze · 27 listopada 2026</footer>

@@ -1,0 +1,906 @@
+<!-- ===== Rozdział 03: Atrakcyjność (analiza sektora wg Portera) ===== -->
+<!-- Kotwice mają przedrostek at- (at-a, at-sily, at-b … at-e, at-tab, at-z1–at-z29).
+     Znaczniki w tekście piszemy jak w notatce: [Z, S11] dana ze źródła z przypisem,
+     [S] szacunek własny, [O] ocena własna, [S15] sam przypis. atrakcyjnosc.js
+     zamienia je przy starcie w znaczniki i przypisy, a „bd.” w wyróżniony brak danych. -->
+
+<!-- ===== Nawigacja rozdziału w pasku (router przenosi ją do paska) ===== -->
+<template class="bar-nav">
+  <nav aria-label="Części analizy Portera">
+    <ul class="letters">
+      <li><a href="#at-a" data-pv="Wielkość i struktura sektora|Ok. 87 mln EUR odzieży rocznie, rynek rozdrobniony.">A</a></li>
+      <li><a href="#at-b" data-pv="Nowi konkurenci|Groźba średnia: niskie bariery, mały rynek.">B</a></li>
+      <li><a href="#at-c" data-pv="Substytuty|Groźba średnia: online, odzież używana.">C</a></li>
+      <li><a href="#at-d" data-pv="Dostawcy|Średnia siła 2,4/5, najsilniejsze marki i galerie.">D</a></li>
+      <li><a href="#at-e" data-pv="Nabywcy|Średnia siła 2,25/5, zerowy koszt zmiany.">E</a></li>
+    </ul>
+  </nav>
+  <div class="side"><a href="#at-tab">Z.10</a><a href="#at-wniosek">Wniosek</a><a href="#at-zrodla">Źródła</a></div>
+</template>
+
+<!-- ===== Hero: tytuł, pytanie, 4 fakty, tarcza obrotu detalicznego ===== -->
+<section class="hero wrap at-hero" aria-labelledby="at-h1">
+  <div class="hero-l">
+    <h1 id="at-h1" class="fit"><span class="w">Analiza</span> <em class="w">atrakcyjności</em></h1>
+    <p class="q fit">Czy handel odzieżą w Czarnogórze jest wart wejścia?</p>
+    <ul class="hfacts">
+      <li>
+        <svg class="ic at-ic" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="34" r="22" class="at-ic-track" pathLength="150"/>
+          <circle cx="32" cy="34" r="22" class="at-ic-score" pathLength="150" transform="rotate(-90 32 34)"/>
+          <circle cx="32" cy="34" r="4" class="at-ic-core"/>
+        </svg>
+        <div>
+          <b>86/150</b><span>atrakcyjność sektora w tablicy Z.10, ocena
+          własna [O]</span>
+        </div>
+      </li>
+      <li>
+        <svg class="ic at-ic" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="8" y="10" width="48" height="44" rx="4" class="at-ic-line"/>
+          <path d="M8 30h22V10M30 42h26M42 30v24" class="at-ic-line"/>
+          <rect x="12" y="14" width="14" height="12" rx="2" class="at-ic-fill at-ic-room" style="--i:0"/>
+          <rect x="34" y="14" width="18" height="12" rx="2" class="at-ic-fill at-ic-room" style="--i:1"/>
+          <rect x="12" y="34" width="14" height="16" rx="2" class="at-ic-fill at-ic-room" style="--i:2"/>
+        </svg>
+        <div>
+          <b>88 000 m²</b><span>nowoczesnego handlu w Podgoricy, H1
+          2024 [Z, S10]</span>
+        </div>
+      </li>
+      <li>
+        <svg class="ic at-ic" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="40" cy="22" r="9" class="at-ic-sun"/>
+          <path d="M4 42c6-5 10-5 15 0s10 5 15 0 10-5 15 0 10 5 11 0" class="at-ic-line at-ic-wave"/>
+          <path d="M4 52c6-5 10-5 15 0s10 5 15 0 10-5 15 0 10 5 11 0" class="at-ic-line at-ic-wave at-ic-wave-2"/>
+        </svg>
+        <div>
+          <b>2,7 mln</b><span>przyjazdów turystów w 2025 r., 92,6% noclegów nad
+          morzem [Z, S6]</span>
+        </div>
+      </li>
+      <li>
+        <svg class="ic at-ic" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M8 54h48" class="at-ic-line"/>
+          <rect x="16" y="34" width="12" height="20" rx="2" class="at-ic-line at-ic-bar"/>
+          <rect x="36" y="23" width="12" height="31" rx="2" class="at-ic-fill at-ic-bar at-ic-bar-2"/>
+          <path d="M22 26l20-14M36 12h6v6" class="at-ic-line at-ic-arrow"/>
+        </svg>
+        <div>
+          <b>6,4%</b><span>sprzedaży detalicznej online, prognoza 9,6% w
+          2028 r. [Z, S8]</span>
+        </div>
+      </li>
+    </ul>
+    <p class="at-legend">
+      Znaczniki: [Z] dana ze źródła · [S] szacunek własny · [O] ocena własna · bd. brak danych
+    </p>
+  </div>
+
+  <!-- tarcza: 1000 kropek = obrót handlu detalicznego; kropki rysuje atrakcyjnosc.js -->
+  <figure class="at-disc">
+    <svg
+      class="at-disc-svg"
+      viewBox="0 0 520 520"
+      role="img"
+      aria-label="Udział odzieży, obuwia i tkanin w obrocie handlu detalicznego Czarnogóry">
+    </svg>
+    <figcaption>
+      <div class="at-years" role="group" aria-label="Rok danych">
+        <button type="button" data-year="0" aria-pressed="false">2014</button>
+        <button type="button" data-year="1" aria-pressed="false">2017</button>
+        <button type="button" data-year="2" aria-pressed="false">2020</button>
+        <button type="button" data-year="3" aria-pressed="true">2023</button>
+      </div>
+      <dl class="at-disc-read" aria-live="polite">
+        <div class="pk">
+          <dt>odzież</dt>
+          <dd data-read="clothing">3,0%</dd>
+        </div>
+        <div class="ink">
+          <dt>obuwie</dt>
+          <dd data-read="shoes">3,5%</dd>
+        </div>
+        <div class="gy">
+          <dt>tkaniny</dt>
+          <dd data-read="fabrics">0,9%</dd>
+        </div>
+        <div>
+          <dt>obrót ogółem</dt>
+          <dd data-read="turnover">2 887 mln EUR</dd>
+        </div>
+      </dl>
+      <p class="at-disc-note">
+        1 kropka = 0,1% obrotu handlu detalicznego. Dane wstępne [Z, S1]
+      </p>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ===== Sekcje: A. Wielkość i struktura sektora ===== -->
+<div class="wrap">
+  <section class="sec" id="at-a" aria-labelledby="at-t-a">
+    <div class="big" aria-hidden="true">A</div>
+    <div>
+      <h2 id="at-t-a" class="fit rv">Wielkość i struktura sektora</h2>
+      <p class="lede rv">
+        Rynek jest mały (ok. 87 mln EUR odzieży rocznie [S]) i podzielony na: (1) międzynarodowe
+        sieci w galeriach Podgoricy, (2) lokalnych importerów i butiki, (3) sprzedaż przez internet
+        z zagranicy, (4) odzież używaną (brak danych o skali).
+      </p>
+      <blockquote class="rv">
+        Wartość handlu rośnie, ale udział odzieży w koszyku detalicznym spadł z 4,3% (2017) do
+        3,0% (2023).
+      </blockquote>
+      <div class="facts">
+        <div class="rv">
+          <b>2 887</b><span>mln EUR obrotu handlu detalicznego ogółem w 2023 r. [Z, S1];
+          lata 2014–2020: bd. (tylko wykres w PDF)</span>
+        </div>
+        <div class="rv hl">
+          <b>ok. 87</b><span>mln EUR obrotu odzieży w 2023 r. = 2 887 × 3,0% [S];
+          obuwie ok. 101 mln EUR = 2 887 × 3,5% [S]</span>
+        </div>
+        <div class="rv">
+          <b>9,8%</b><span>wydatków gospodarstw domowych na odzież i obuwie (COICOP 03) w
+          2021/22, 9,4% w 2017 [Z, S2, S3]</span>
+        </div>
+        <div class="rv">
+          <b>+4,1%</b><span>realny wzrost obrotu detalicznego r/r w Q2 2026 [Z, S9];
+          Q4 2025: +7,2% nominalnie, +3,2% realnie [Z, S5]</span>
+        </div>
+        <div class="rv">
+          <b>6,4%</b><span>rynku detalicznego to sprzedaż online, prognoza 9,6% w 2028; rok
+          danych 6,4% nie podany [Z, S8]</span>
+        </div>
+        <div class="rv">
+          <b>88 000 m²</b><span>nowoczesnej powierzchni handlu w Podgoricy (473 m² na 1000
+          mieszkańców), H1 2024 [Z, S10]</span>
+        </div>
+        <div class="rv">
+          <b>95,8%</b><span>noclegów turystów przez cudzoziemców w 2025 r.: 2 728 564
+          przyjazdy, 15 367 166 noclegów, 92,6% w kurortach nadmorskich [Z, S6]</span>
+        </div>
+        <div class="rv">
+          <b>623 tys.</b><span>ludność [Z, S7]; PKB, inflacja i bezrobocie są w rozdziale
+          <a href="#/pestel/e">PESTEL</a></span>
+        </div>
+      </div>
+      <p class="note">
+        Udział w wydatkach gospodarstw (9,8%) to inna miara niż udział w obrocie detalicznym
+        (3,0%). Badanie budżetów robione jest co 2–3 lata, nowszego wyniku nie znaleziono.
+      </p>
+
+      <figure class="fig rv">
+        <figcaption>Udział w obrocie handlu detalicznego, % <small>2014–2023, dane wstępne</small></figcaption>
+        <svg
+          class="chart"
+          id="at-c-shares"
+          viewBox="0 0 720 230"
+          role="img"
+          aria-label="Udział odzieży, obuwia i tkanin odzieżowych w obrocie handlu detalicznego 2014–2023">
+        </svg>
+        <div class="legend">
+          <span><i class="a"></i>odzież (męska, damska, dziecięca, inne)</span><span><i></i>obuwie</span><span><i class="g"></i>tkaniny
+          odzieżowe</span>
+        </div>
+        <p class="note">
+          Monstat, komunikat 78/2024 z 13.06.2024 [Z, S1]. Osobny obrót odzieży w 2024 i 2025:
+          bd. (nie znaleziono rocznego komunikatu 2024).
+        </p>
+      </figure>
+
+      <!-- ===== Tablica Z.9: sprzedawcy i udziały (same bd.) ===== -->
+      <h3 class="rv"><span class="at-tag">Tablica Z.9.</span> Producenci (sprzedawcy) sektora, udziały w rynku (w %)</h3>
+      <p class="at-gapline rv">
+        <svg class="at-gapline-ic" viewBox="0 0 120 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" class="at-bd-ring" style="--i:0"/>
+          <circle cx="40" cy="12" r="8" class="at-bd-ring" style="--i:1"/>
+          <circle cx="68" cy="12" r="8" class="at-bd-ring" style="--i:2"/>
+          <circle cx="96" cy="12" r="8" class="at-bd-ring" style="--i:3"/>
+        </svg>
+        <span>
+          Brak publicznych udziałów w rynku poszczególnych firm. Tablicę wypełniamy więc nazwami
+          graczy potwierdzonymi w źródłach, a udziały jako bd. (zgodnie z regułą prowadzącego; nie
+          szacujemy ich na siłę).
+        </span>
+      </p>
+      <table class="stk at-z9 rv">
+        <thead>
+          <tr>
+            <th class="num">Lp.</th>
+            <th>Podmiot (kolejność nie jest rankingiem, brak danych o obrotach)</th>
+            <th class="num">2023</th>
+            <th class="num">2024</th>
+            <th class="num">2025</th>
+            <th class="num">2026</th>
+            <th>Podstawa [źródło]</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num lp">1</td>
+            <th>
+              Inditex (Zara, Bershka, Pull&amp;Bear, Stradivarius, Massimo Dutti, Oysho); operator w
+              CG: Delta Sport Group (franczyza, informacja starsza, niepotwierdzona na dziś)
+            </th>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td>Zara w BIG Fashion, sklep 2 400+ m² na 2 piętrach, odnowiony 4.09.2025 [Z, S11, S12]</td>
+          </tr>
+          <tr>
+            <td class="num lp">2</td>
+            <th>Fashion&amp;Friends (Fashion Company, Belgrad; multimarki)</th>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td>Sklep w BIG Fashion i w Budvie [Z, S13, S14]</td>
+          </tr>
+          <tr>
+            <td class="num lp">3</td>
+            <th>Mango</th>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td>Delta City / BIG Fashion [Z, S15, S16]</td>
+          </tr>
+          <tr>
+            <td class="num lp">4</td>
+            <th>Tommy Hilfiger</th>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td>j.w.</td>
+          </tr>
+          <tr>
+            <td class="num lp">5</td>
+            <th>New Yorker</th>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td>Delta City (lista z Wikipedii, bez daty) [Z, S15]</td>
+          </tr>
+          <tr>
+            <td class="num lp">6</td>
+            <th>Tally Weijl / Esprit / Mexx / Guess</th>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td>j.w. (lista dawna, status dziś niepewny)</td>
+          </tr>
+          <tr>
+            <td class="num lp">7</td>
+            <th>Sportowe: Nike, Intersport, Beosport, Skechers</th>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td>[S14, S17]</td>
+          </tr>
+          <tr>
+            <td class="num lp">8</td>
+            <th>Levi's, Sergio Tacchini, Office Shoes (Mall of Montenegro)</th>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td>[S18]</td>
+          </tr>
+          <tr>
+            <td class="num lp">9</td>
+            <th>Marki dziecięce i średnie: Accessorize, Monsoon Children, City Moda Kids, Legend, Bonatti</th>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td>[S14]</td>
+          </tr>
+          <tr>
+            <td class="num lp">10</td>
+            <th>Segment premium (Hugo Boss, Max Mara, Zegna, ul. Dżordża Waszyngtona)</th>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td>[S19]</td>
+          </tr>
+          <tr>
+            <td class="num lp"></td>
+            <th>Pozostali (lokalne butiki, import, odzież używana, online zagraniczny)</th>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td class="num y">bd.</td>
+            <td></td>
+          </tr>
+          <tr class="at-us">
+            <td class="num lp"></td>
+            <th>
+              Sinsay (LPP): nie działa w CG; start planowany wczesnym 2027, 5 sklepów (Bijelo Polje,
+              Podgorica, Ulcinj, Tuzi, Radanovići), docelowo ok. 10
+            </th>
+            <td class="num y">0</td>
+            <td class="num y">0</td>
+            <td class="num y">0</td>
+            <td class="num y">0</td>
+            <td>[S4]</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">
+        Pozycja badanej firmy: poza pierwszą dziesiątką, udział 0% (nowy gracz). Zakładany cel po
+        wejściu: bd.
+      </p>
+      <details>
+        <summary>Liczba sklepów (potwierdzone)</summary>
+        <p>
+          Zara Podgorica 1 [Z, S11]; Delta City przy otwarciu (2008) 75 sklepów, 24 000 m² GLA
+          [Z, S15], dziś bd.; Inditex ogółem w CG: bd. (agregator Statbase pokazuje wartość tylko w
+          płatnej części) [S20]; LC Waikiki: nie znaleziono potwierdzenia sklepu w CG; H&amp;M: nie
+          znaleziono potwierdzenia (H&amp;M jest w Bośni od 2019 i w Macedonii Płn., ale nie w
+          wynikach dla CG) [S21, S22]; Koton, DeFacto, Terranova, Takko, Pepco: nie znaleziono
+          potwierdzenia w CG. Pozostałe sieci: liczba sklepów bd.
+        </p>
+      </details>
+
+      <!-- ===== Galerie handlowe: powierzchnia (paski rysuje CSS) ===== -->
+      <h3 class="rv">Galerie handlowe</h3>
+      <p class="rv">Struktura po stronie powierzchni.</p>
+      <ul class="at-gla rv" aria-label="Powierzchnia najmu galerii w Podgoricy, m²">
+        <li style="--v:24000; --plan:17000">
+          <span class="at-gla-n">BIG Fashion Podgorica</span>
+          <span class="at-gla-t" aria-hidden="true"><i></i><i class="plan"></i></span>
+          <span class="at-gla-v">24 000 m² GLA, +17 000 m² w planie</span>
+        </li>
+        <li style="--v:17000; --alt:15000">
+          <span class="at-gla-n">Mall of Montenegro</span>
+          <span class="at-gla-t" aria-hidden="true"><i></i><b class="alt"></b></span>
+          <span class="at-gla-v">17 000 m² wg Wikipedii, 15 000 m² wg podgorica.travel</span>
+        </li>
+        <li style="--v:0; --plan:11000">
+          <span class="at-gla-n">KAP Mall</span>
+          <span class="at-gla-t" aria-hidden="true"><i></i><i class="plan"></i></span>
+          <span class="at-gla-v">11 000 m² w budowie (H1 2024)</span>
+        </li>
+      </ul>
+      <ul class="at-list rv">
+        <li>
+          <b>BIG Fashion Podgorica</b> (dawniej Delta City, Cetinjski put): GLA 24 000 m², 75 sklepów
+          w 2008 [S15]; rozbudowa o 17 000+ m² (plan, luty 2024, projekty BIG łącznie 40 mln EUR)
+          [Z, S23].
+        </li>
+        <li>
+          <b>Mall of Montenegro</b> (Podgorica, nowa część miasta): GLA 17 000 m² wg Wikipedii
+          (15 000 m² wg podgorica.travel), otwarty 2009/2010, od początku problemy z pustostanami;
+          kotwica Mercator, Levi's, Sergio Tacchini, Intersport [Z, S18]. Właściciel Gintaş.
+        </li>
+        <li>
+          <b>Inne w Podgoricy:</b> City Mall, Bazar, Capital Plaza (BIG planował przejęcie), Voli,
+          Gintaš, Palada [Z, S24, S25]; KAP Mall 11 000 m² w budowie (H1 2024) [Z, S10].
+        </li>
+        <li>
+          <b>Nikšić:</b> BIG Fashion, grunt 40 000+ m² za 1,47 mln EUR, umowa marzec 2025, brak daty
+          otwarcia [Z, S26]. <b>Budva:</b> Mega Mall (Megapromet, 14 mln EUR) [Z, S27], TQ Plaza
+          [S24]. <b>Kotor:</b> Kamelija [S24].
+        </li>
+        <li>
+          <b>Czynsze za powierzchnię handlową:</b> bd. (raporty CBS/Cushman &amp; Wakefield nie dają
+          kwoty w dostępnych źródłach; biurowe Class A 13,5-15,5 EUR/m² [Z, S10] nie są miarą handlu).
+        </li>
+      </ul>
+
+      <!-- ===== Mapa grup strategicznych (rysuje atrakcyjnosc.js) ===== -->
+      <h3 class="rv">Mapa grup strategicznych</h3>
+      <p class="rv">
+        Osie: pozycjonowanie cenowe × zasięg / model; ocena własna [O], bez danych o udziałach.
+        Stuknij grupę, żeby zobaczyć jej skład.
+      </p>
+      <figure class="at-groups rv">
+        <svg
+          class="at-groups-svg"
+          viewBox="0 0 680 440"
+          role="group"
+          aria-label="Mapa grup strategicznych: cztery grupy, Sinsay i luka rynkowa">
+        </svg>
+        <figcaption class="at-groups-read" aria-live="polite"></figcaption>
+      </figure>
+      <ol class="at-list at-groups-list rv">
+        <li>
+          Grupa „masowe międzynarodowe fast fashion”: Zara, Bershka, Pull&amp;Bear, Stradivarius,
+          Mango, New Yorker, Tally Weijl. Średnia cena, galerie Podgorica, silna marka. Tu wchodzi
+          też Sinsay, ale w dolnym, tańszym rogu grupy.
+        </li>
+        <li>
+          Grupa „niskie ceny, masowa”: lokalny import, Pepco (nie potwierdzono), odzież używana,
+          Temu/Shein/AliExpress online. Sinsay konkuruje przede wszystkim z nią ceną.
+        </li>
+        <li>Grupa „sport i obuwie”: Nike, Intersport, Beosport, Skechers.</li>
+        <li>Grupa „premium/ulica”: Hugo Boss, Max Mara, Zegna, Fashion&amp;Friends (multimarki).</li>
+      </ol>
+      <blockquote class="rv">
+        Luka: tania moda z szerokim asortymentem (damska, męska, dziecięca) w mniejszych miastach
+        (Bijelo Polje, Tuzi, Ulcinj), gdzie galerie międzynarodowych sieci nie sięgają [O].
+      </blockquote>
+    </div>
+  </section>
+</div>
+
+<!-- ===== Czarny pas: krzyż pięciu sił na żywo =====
+     Krzyż rysuje atrakcyjnosc.js. Panel po prawej (na telefonie pod krzyżem) pokazuje
+     zestawienie wyników (rys. Z.2) albo rozwiniętą siłę: sekcje B–E i sektor. -->
+<section class="at-band" id="at-sily" aria-labelledby="at-t-sily">
+  <div class="wrap at-band-in">
+    <div class="at-band-head">
+      <h2 id="at-t-sily" class="fit">Pięć sił Portera</h2>
+      <p>
+        Handel detaliczny odzieżą w Czarnogórze. Stuknij siłę, żeby rozwinąć jej grupy, czynniki i
+        oceny. W środku sektor z wynikiem z tablicy Z.10.
+      </p>
+    </div>
+
+    <figure class="at-cross-fig">
+      <svg
+        class="at-cross"
+        viewBox="-24 0 688 700"
+        role="group"
+        aria-label="Krzyż pięciu sił Portera: nowi konkurenci, dostawcy, sektor, nabywcy, substytuty">
+      </svg>
+    </figure>
+
+    <div class="at-panels">
+
+      <!-- ===== Rys. Z.2: zestawienie wyników (stan wyjściowy panelu) ===== -->
+      <section class="at-panel" id="at-rys" data-force="rys" aria-labelledby="at-t-rys">
+        <h3 id="at-t-rys"><span class="at-tag">Rys. Z.2.</span> Zestawienie wyników</h3>
+        <table class="stk at-z2">
+          <thead>
+            <tr>
+              <th>Siła</th>
+              <th>Wynik</th>
+              <th>Podstawa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th><button type="button" data-open="b">Groźba pojawienia się nowych konkurentów</button></th>
+              <td><b class="at-word">ŚREDNIA</b></td>
+              <td>sekcja B</td>
+            </tr>
+            <tr>
+              <th><button type="button" data-open="c">Groźba pojawienia się substytutów</button></th>
+              <td><b class="at-word">ŚREDNIA</b></td>
+              <td>sekcja C</td>
+            </tr>
+            <tr>
+              <th><button type="button" data-open="d">Siła oddziaływania głównych dostawców (od 0 do 5)</button></th>
+              <td>S2 marki 4; S4 galerie 3; S3 2; S5 2; S1 1</td>
+              <td>sekcja D</td>
+            </tr>
+            <tr>
+              <th><button type="button" data-open="e">Siła oddziaływania głównych nabywców (od 0 do 5)</button></th>
+              <td>B1 Podgorica 3; B2 2; B3 turyści 2; B4 online 2</td>
+              <td>sekcja E</td>
+            </tr>
+            <tr>
+              <th>
+                <button type="button" data-open="sektor">Sektor (rywalizacja): liczba konkurentów, struktura udziałów, strategie</button>
+              </th>
+              <td>rozdrobniony, brak danych o udziałach; ostrość walki średnia [O]</td>
+              <td>sekcje A, tabl. Z.10 poz. 4-5</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ===== B. Nowi konkurenci ===== -->
+      <section class="at-panel" id="at-b" data-force="b" aria-labelledby="at-t-b" hidden>
+        <button class="at-back" type="button" data-open="rys">Zestawienie wyników</button>
+        <h3 id="at-t-b"><span class="at-tag">B.</span> Groźba pojawienia się nowych konkurentów</h3>
+        <p class="at-verdict"><span class="at-scale" data-level="2"><i>MAŁA</i><i>ŚREDNIA</i><i>DUŻA</i></span> [O]</p>
+        <ol class="at-points">
+          <li>
+            <b>Bariery:</b> ekonomiczne niskie-średnie. Brak członkostwa w UE, ale Czarnogóra stosuje
+            własną taryfę; cło dla przesyłek &gt;150 EUR, VAT (21%) [Z, S28, S29]; wymagane: rejestracja
+            spółki, lokal (galerie ograniczone: ok. 88 000 m² nowoczesnej powierzchni w Podgoricy, mało
+            wolnych lokali). Koszt wejścia: wynajem + wyposażenie + zapasy + sieć dostaw przez
+            Serbię/Chorwację/port Bar. Biurokratyczne: bd. (nie badano szczegółowo procedur
+            pozwoleń). Odwet incumbentów: możliwy przez rabaty i blokowanie lokali; skala rynku
+            mała, więc niewielka zdolność do wojny cenowej poza Inditex.
+          </li>
+          <li><b>Rentowność:</b> bd. (brak danych sektorowych). Obrót odzieży ok. 87 mln EUR [S], udział spada [Z].</li>
+          <li>
+            <b>Faza życia:</b> dojrzała (udział w koszyku spada 4,3% → 3,0% [Z]), ale kanał (galerie,
+            e-commerce) w fazie wzrostu.
+          </li>
+          <li>
+            <b>Atrakcyjność dla inwestorów:</b> widoczne ruchy: BIG 40 mln EUR, Nikšić, KAP Mall [Z];
+            LPP jako 48. rynek, Czarnogóra ostatnim krajem Bałkanów bez LPP [Z, S4].
+          </li>
+          <li>
+            <b>Potencjalni wchodzący:</b> LPP (Sinsay), Pepco (aktywne regionalnie, w CG nie
+            potwierdzone), LC Waikiki, H&amp;M, Koton, DeFacto (nie potwierdzone w CG). Czynnik
+            zwiększający: otwarcie nowych centrów (Nikšić, rozbudowa BIG, KAP Mall).
+          </li>
+        </ol>
+        <p class="at-final">
+          Ocena DUŻA/ŚREDNIA/MAŁA: <b>ŚREDNIA</b>: niskie bariery formalne, ale mały rynek i
+          ograniczona powierzchnia.
+        </p>
+      </section>
+
+      <!-- ===== C. Substytuty ===== -->
+      <section class="at-panel" id="at-c" data-force="c" aria-labelledby="at-t-c" hidden>
+        <button class="at-back" type="button" data-open="rys">Zestawienie wyników</button>
+        <h3 id="at-t-c"><span class="at-tag">C.</span> Groźba pojawienia się substytutów</h3>
+        <p class="at-verdict"><span class="at-scale" data-level="2"><i>MAŁA</i><i>ŚREDNIA</i><i>DUŻA</i></span> [O]</p>
+        <figure class="at-online" aria-label="Udział sprzedaży online w rynku detalicznym: 6,4% teraz, 9,6% w 2028">
+          <div style="--v:6.4">
+            <span class="at-online-bar" aria-hidden="true"></span>
+            <b>6,4%</b><small>online dziś</small>
+          </div>
+          <div class="fc" style="--v:9.6">
+            <span class="at-online-bar" aria-hidden="true"></span>
+            <b>9,6%</b><small>prognoza 2028</small>
+          </div>
+        </figure>
+        <ol class="at-points">
+          <li>
+            <b>Obecne:</b> zakupy online ze Chin i regionu (Temu, AliExpress; Shein bez potwierdzenia w
+            źródłach), odzież używana, szycie na zamówienie, zakupy w Serbii, Albanii, Chorwacji
+            (zakupy transgraniczne, bd.). Online ok. 6,4% rynku detalicznego [Z, S8]; skala przesyłek
+            z platform: bd., urzędy nie prowadzą osobnej ewidencji [Z, S28].
+          </li>
+          <li>
+            <b>Przyszłe:</b> wzrost e-commerce do 9,6% w 2028 [Z, S8]; od 1.01.2025 VAT na przesyłki do
+            75 EUR (do końca 2024 zwolnione) [Z, S28], co osłabia przewagę cenową platform. Uwaga:
+            jedno ze źródeł (USPS, Australia Post) opisuje 21% jako „cło” dla wszystkich przesyłek;
+            sprzeczne z S28, rozstrzygnąć na stronie Administracji Celnej.
+          </li>
+          <li>
+            <b>Możliwość przejęcia substytutów przez sektor:</b> wysoka (sieci mają kanał online, np.
+            Fashion&amp;Friends app; Sinsay zakłada sklep online ok. rok po starcie [Z, S4]).
+          </li>
+        </ol>
+        <p class="at-final">
+          Ocena: <b>ŚREDNIA</b>. Barierą substytutów jest płatność przy odbiorze i spór o zwroty
+          (okno 7-30 dni [Z, S28]).
+        </p>
+      </section>
+
+      <!-- ===== D. Dostawcy (tablicę czynników rysuje atrakcyjnosc.js) ===== -->
+      <section class="at-panel" id="at-d" data-force="d" aria-labelledby="at-t-d" hidden>
+        <button class="at-back" type="button" data-open="rys">Zestawienie wyników</button>
+        <h3 id="at-t-d"><span class="at-tag">D.</span> Siła oddziaływania dostawców</h3>
+        <p class="at-verdict"><span class="at-avg"><b>2,4</b>/5</span> średnia siła dostawców [S, skrypt]</p>
+        <p class="at-small">
+          Skala 0-5, 7 czynników z rys. Z.1 [O]. Wyższa liczba = silniejszy dostawca. Pod nazwą
+          grupy uzasadnienie [O].
+        </p>
+        <div class="at-factors" data-set="suppliers"></div>
+        <p class="at-final">
+          Najsilniejsi: marki-franczyzodawcy (4) i właściciele galerii (3). Można zmienić lub
+          zdominować: producentów azjatyckich, importerów, usługi. Dla Sinsay (własny łańcuch LPP)
+          grupa S2 nie dotyczy, rośnie znaczenie S4 (galerie).
+        </p>
+      </section>
+
+      <!-- ===== E. Nabywcy (tablicę czynników rysuje atrakcyjnosc.js) ===== -->
+      <section class="at-panel" id="at-e" data-force="e" aria-labelledby="at-t-e" hidden>
+        <button class="at-back" type="button" data-open="rys">Zestawienie wyników</button>
+        <h3 id="at-t-e"><span class="at-tag">E.</span> Siła oddziaływania nabywców</h3>
+        <p class="at-verdict"><span class="at-avg"><b>2,25</b>/5</span> średnia siła nabywców [S, skrypt]</p>
+        <p class="at-small">
+          Skala 0-5, 7 czynników z rys. Z.1 [O]. Segmentacja wg kierunku geograficznego i sposobu
+          zakupu.
+        </p>
+        <div class="at-factors" data-set="buyers"></div>
+        <p class="at-why">
+          Uzasadnienia [O]: wszyscy są rozproszeni (czynnik 1 = 1), koszt zmiany sklepu zerowy (5),
+          ale pojedynczy klient nie ma mocy negocjacyjnej, siła wynika z wrażliwości na cenę i
+          dostępności alternatyw (online, Serbia). B1 najsilniejsza: największa koncentracja
+          sprzedaży w galeriach i największy wybór. B4 najbardziej zmienna, najostrzejsza konkurencja
+          cenowa (7 = 5).
+        </p>
+        <p class="at-final">
+          Od której grupy zależy rozwój sektora: od B1 (Podgorica, obecnie główne centra) i B3
+          (turyści, sezon: 92,6% noclegów nad morzem [Z, S6]). Najwięcej trudności: B4 (ceny
+          platform, brak ewidencji, niskie VAT-owe bariery do 2024) i B2 (niska siła nabywcza, bd. o
+          płacach w tej notatce, patrz <a href="#/pestel/e">PESTEL</a>).
+        </p>
+      </section>
+
+      <!-- ===== Sektor: rywalizacja (środek krzyża) ===== -->
+      <section class="at-panel" id="at-sektor" data-force="sektor" aria-labelledby="at-t-sektor" hidden>
+        <button class="at-back" type="button" data-open="rys">Zestawienie wyników</button>
+        <h3 id="at-t-sektor">Sektor (rywalizacja)</h3>
+        <p class="at-small">Liczba konkurentów, struktura udziałów, strategie.</p>
+        <p class="at-final">
+          Rozdrobniony, brak danych o udziałach; ostrość walki średnia [O].
+        </p>
+        <dl class="at-sector-read">
+          <div>
+            <dt><a href="#at-k4">Stopień koncentracji sektora</a></dt>
+            <dd data-criterion="3"></dd>
+          </div>
+          <div>
+            <dt><a href="#at-k5">Ostrość walki konkurencyjnej</a></dt>
+            <dd data-criterion="4"></dd>
+          </div>
+          <div>
+            <dt><a href="#at-tab">Łączna ocena, tablica Z.10</a></dt>
+            <dd data-criterion="total"></dd>
+          </div>
+        </dl>
+        <p class="at-small">
+          Podstawa: sekcja <a href="#at-a">A</a>, tablica Z.10 poz. 4-5.
+        </p>
+      </section>
+
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <!-- ===== Tablica Z.10: schemat oceny z suwakami =====
+       Wiersze tablicy i mały krzyż w doku rysuje atrakcyjnosc.js. -->
+  <section class="sec at-score" id="at-tab" aria-labelledby="at-t-tab">
+    <aside class="at-dock" aria-label="Łączna ocena sektora">
+      <svg class="at-mini" viewBox="0 0 200 200" aria-hidden="true"></svg>
+      <div class="at-dock-txt">
+        <p class="at-dock-num"><b data-total>86</b><span>/150</span></p>
+        <p class="at-dock-who" aria-live="polite">ocena autora</p>
+      </div>
+      <button class="at-reset" type="button" disabled>Przywróć ocenę autora</button>
+    </aside>
+    <div>
+      <h2 id="at-t-tab" class="fit rv">Ocena atrakcyjności</h2>
+      <p class="lede rv">
+        <span class="at-tag">Tablica Z.10.</span> Waga 1-3 (z szablonu, suma 30), ocena 1-5
+        (wyższa = korzystniejszy wpływ na sektor), ocena ważona = waga × ocena. Obliczone skryptem
+        Python.
+      </p>
+      <p class="at-how rv">
+        <i class="at-how-mark" aria-hidden="true"></i>
+        <span>
+          Różowa kreska to ocena autora [O]. Przesuń suwak, a łączna ocena policzy się na nowo w
+          tablicy i w środku krzyża; jeden przycisk przywraca ocenę autora.
+        </span>
+      </p>
+      <table class="at-z10 rv">
+        <thead>
+          <tr>
+            <th class="num">Lp.</th>
+            <th>Kryterium</th>
+            <th>Waga</th>
+            <th>Wartość w sektorze (1-5) [O]</th>
+            <th class="num">Ocena ważona</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot>
+          <tr>
+            <td></td>
+            <th>Łączna ocena</th>
+            <td class="num"><b>30</b></td>
+            <td></td>
+            <td class="num at-sum"><b data-total>86</b> z 150 (<span data-percent>57,3%</span>)</td>
+          </tr>
+        </tfoot>
+      </table>
+      <p class="note">
+        Kolejność wag jak w szablonie (waga 2 przy poz. 4 jest z szablonu:
+        3,3,3,2,3,2,1,2,3,1,2,1,1,1,2, suma 30; sprawdzone).
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Wniosek końcowy ===== -->
+  <section class="sec" id="at-wniosek" aria-labelledby="at-t-wniosek">
+    <div></div>
+    <div>
+      <h2 id="at-t-wniosek" class="fit rv">Wniosek końcowy</h2>
+      <blockquote class="rv">
+        Sektor uzyskał 86/150 pkt (57,3%): umiarkowanie atrakcyjny, mały i dojrzały, ale
+        rozdrobniony i otwarty.
+      </blockquote>
+      <p class="lede rv">
+        Największą siłę w sektorze mają marki-franczyzodawcy i właściciele galerii (4/5 i 3/5):
+        kontrolują niepowtarzalne marki i dostęp do ograniczonej powierzchni (ok. 88 000 m² w
+        Podgoricy). Nabywcy są rozproszeni, lecz przy zerowym koszcie zmiany zmuszają do
+        konkurowania ceną, szczególnie Podgorica i klienci online. Rozwój sektora zależy od klientów
+        stolicy i od turystów sezonowych.
+      </p>
+      <p class="rv">
+        Wejście Sinsay jest uzasadnione jako tania wartość w segmencie masowym, pod warunkiem
+        skromnej skali (plan 5 lokali, docelowo ok. 10) i lokalizacji także poza Podgoricą, gdzie
+        sieci są nieobecne. Główne ryzyka: mały rynek, sezonowość, presja platform online i rosnąca
+        podaż galerii. Wniosek jest oceną własną [O].
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Źródła (at-z1–at-z29 = PORT-S1–PORT-S29) i braki danych ===== -->
+  <section class="sec" id="at-zrodla" aria-labelledby="at-t-zrodla">
+    <div></div>
+    <div>
+      <h2 id="at-t-zrodla" class="rv">Źródła</h2>
+      <details>
+        <summary>Czego nie znaleziono / dane słabe</summary>
+        <ul class="at-list">
+          <li>Udziały rynkowe firm (Tablica Z.9): bd., całość.</li>
+          <li>Liczba sklepów poza Zara Podgorica (1): bd. dla Inditex ogółem, F&amp;F, Mango i innych.</li>
+          <li>LC Waikiki, H&amp;M, Koton, DeFacto, Terranova, Takko, Pepco w CG: brak potwierdzenia (nie znaczy, że nie ma).</li>
+          <li>Czynsze i pustostany w galeriach, rentowność sektora, koszt wejścia: bd.</li>
+          <li>Odzież używana, Shein, skala zakupów online z platform: bd. (Monstat/Poczta/Administracja Celna nie ewidencjonują).</li>
+          <li>Obrót handlu detalicznego odzieżą w 2024-2025 i serii całkowitego obrotu 2014/2017/2020 (tylko wykres w PDF): bd.</li>
+          <li>
+            Słabe źródła: listy najemców z Wikipedii i portali turystycznych (bez dat), SeeNews o
+            franczyzie Delta Sport (nieaktualna), wielkość Mall of Montenegro 17 000 vs 15 000 m², plan
+            Sinsay z jednego artykułu (biznesradar), konflikt VAT/cło 21%.
+          </li>
+          <li>Współrzędne punktów galerii przybliżone, do sprawdzenia na mapie.</li>
+        </ul>
+      </details>
+      <ol class="sources">
+        <li id="at-z1">
+          <b>Monstat</b> ·
+          <a href="https://monstat.org/uploads/files/trgovina/robne%20grupe/2023/Turnover%20in%20retail%20trade%20by%20commodity%20groups_2023%20.pdf">Turnover
+          in retail trade by commodity groups 2023 (Release 78/2024, 13.06.2024)</a>
+        </li>
+        <li id="at-z2">
+          <b>Monstat</b> ·
+          <a href="https://monstat.org/uploads/files/publikacije/godisnjak2025/6.pdf">Rocznik 2025, rozdz. 6
+          (konsumpcja)</a>;
+          <a href="https://monstat.org/userfiles/file/publikacije/godisnjak%202018/7.potrosnja.pdf">rocznik 2018</a>
+        </li>
+        <li id="at-z3">
+          <b>Monstat</b> ·
+          <a href="https://www.monstat.org/eng/novosti.php?id=3576">Household Budget Survey 2021/22</a>
+          (9,8% odzież i obuwie, dostęp 27.11.2026)
+        </li>
+        <li id="at-z4">
+          <b>Biznesradar</b> ·
+          <a href="https://www.biznesradar.pl/a/165957,czarnogora-kolejnym-rynkiem-na-ktorym-pojawi-sie-sinsay">Czarnogóra
+          kolejnym rynkiem, na którym pojawi się Sinsay</a> (2026)
+        </li>
+        <li id="at-z5">
+          <b>Mina.news</b> ·
+          <a href="https://mina.news/article/monstat-retail-turnover-grows">Monstat: Retail turnover grows</a> (Q4 2025)
+        </li>
+        <li id="at-z6">
+          <b>Monstat</b> ·
+          <a href="https://monstat.org/eng/novosti.php?id=4312">Turystyka 2025</a> (komunikat z 5.03.2026,
+          dane wstępne)
+        </li>
+        <li id="at-z7">
+          <b>Biznesradar</b> ·
+          <a href="https://www.biznesradar.pl/a/165957,czarnogora-kolejnym-rynkiem-na-ktorym-pojawi-sie-sinsay">Czarnogóra
+          kolejnym rynkiem… (ok. 623 tys. mieszkańców)</a>; szczegóły ludności w PESTEL
+        </li>
+        <li id="at-z8">
+          <b>US Dept of Commerce</b> ·
+          <a href="https://trade.gov/country-commercial-guides/montenegro-ecommerce">Montenegro eCommerce</a>
+          (publ. 12.01.2026)
+        </li>
+        <li id="at-z9">
+          <b>Biznesradar</b> ·
+          <a href="https://www.biznesradar.pl/a/165957,czarnogora-kolejnym-rynkiem-na-ktorym-pojawi-sie-sinsay">Czarnogóra
+          kolejnym rynkiem… (Q2 2026 realnie +4,1% r/r, wg Monstat)</a>
+        </li>
+        <li id="at-z10">
+          <b>CBS International / Cushman &amp; Wakefield</b> ·
+          <a href="https://cw-cbs.rs/en/reports/montenegro-property-market-report-h1-2024-2">Montenegro Property
+          Market Report H1 2024</a> (88 000 m², KAP Mall 11 000 m²; treść podana w wyszukiwaniu, pełny
+          PDF nie został otwarty)
+        </li>
+        <li id="at-z11">
+          <b>BIG Shopping Centers</b> ·
+          <a href="https://www.bigcenters.rs/podgorica/en/events/zara-brings-a-new-shopping-experience-to-big-fashion-center-podgorica-in-step-with-fashion-trends/">Zara
+          w BIG Fashion Podgorica, 4.09.2025</a>
+        </li>
+        <li id="at-z12">
+          <b>SeeNews</b> ·
+          <a href="https://seenews.com/news/serbias-delta-holding-fashion-division-to-open-10-zara-stores-194740">Delta
+          Holding fashion/Zara</a> (franczyza Serbia i CG, bez daty)
+        </li>
+        <li id="at-z13">
+          <b>Fashion Company</b> ·
+          <a href="https://www.fashioncompany.rs/en/fashionfriends/">Fashion&amp;Friends</a>
+        </li>
+        <li id="at-z14">
+          <b>BIG Fashion Podgorica</b> ·
+          <a href="https://www.bigcenters.rs/podgorica/en/">Strona galerii</a>; Apple Maps (F&amp;F Budva)
+        </li>
+        <li id="at-z15">
+          <b>Wikipedia</b> ·
+          <a href="https://en.wikipedia.org/wiki/Delta_City">Delta City</a>
+        </li>
+        <li id="at-z16">
+          <b>MyGuideMontenegro</b> ·
+          <a href="https://www.myguidemontenegro.com/shopping/shopping-mall-delta-city-podgorica">Shopping mall
+          Delta City Podgorica</a>
+        </li>
+        <li id="at-z17">
+          <b>Nike</b> ·
+          <a href="https://www.nike.com/retail/directory/montenegro">Store directory: Montenegro</a>
+        </li>
+        <li id="at-z18">
+          <b>Wikipedia</b> ·
+          <a href="https://en.wikipedia.org/wiki/Mall_of_Montenegro">Mall of Montenegro</a>;
+          <a href="https://podgorica.travel/?p=6507">podgorica.travel</a>
+        </li>
+        <li id="at-z19">
+          <b>EBRD</b> ·
+          <a href="https://www.ebrd.com/home/news-and-events/news/2022/fashion-goes-digital-in-montenegro.html">Fashion
+          goes digital in Montenegro</a> (2022)
+        </li>
+        <li id="at-z20">
+          <b>Statbase</b> ·
+          <a href="https://statbase.ru/data/mne-number-of-stores-of-inditex/">Inditex Montenegro</a>
+        </li>
+        <li id="at-z21">
+          <b>Emerging Europe</b> ·
+          <a href="https://emerging-europe.com/hm-opens-first-store-in-bosnia-and-herzegovina/">H&amp;M
+          w regionie: pierwszy sklep w Bośni i Hercegowinie</a>
+        </li>
+        <li id="at-z22">
+          <b>Wyszukiwanie własne</b> ·
+          <span>LC Waikiki / H&amp;M / Pepco / Koton: brak wyników dla CG</span> (27.11.2026)
+        </li>
+        <li id="at-z23">
+          <b>Rząd CG</b> ·
+          <a href="https://gov.me/en/article/big-shopping-centers-announces-new-investments-leading-to-more-jobs-in-podgorica-budva-and-niksic">BIG
+          Shopping Centers: nowe inwestycje, 8.02.2024</a>
+        </li>
+        <li id="at-z24">
+          <b>PlanPlus</b> ·
+          <a href="https://www.planplus.rs/en/montenegro/podgorica/shopping-centers">Galerie handlowe
+          w Podgoricy</a>; Wanderlog / montenegro.org listy galerii
+        </li>
+        <li id="at-z25">
+          <b>MDRealty</b> ·
+          <a href="https://mdrealty.me/en/blog/izrailskiy-big-planiruet-kupit-capital-plaza">BIG i Capital Plaza</a>
+        </li>
+        <li id="at-z26">
+          <b>MDRealty</b> ·
+          <a href="https://en.mdrealty.me/2025/03/01/big-fashion-prihodit-v-nikshich-stoimost-sdelki-1-47-milliona-evro/">Big
+          Fashion w Nikšiciu (1.03.2025)</a>;
+          <a href="https://montenegrobusiness.eu/historic-deal-signed-for-shopping-center-construction-in-niksic/">montenegrobusiness.eu</a>
+        </li>
+        <li id="at-z27">
+          <b>CIJ Europe</b> ·
+          <a href="https://cijeurope.com/en/megapromet-and-v-v-investment-open-mega-mall/post.html">Mega Mall Budva</a>
+        </li>
+        <li id="at-z28">
+          <b>Montenegro Business</b> ·
+          <a href="https://montenegrobusiness.eu/montenegrin-authorities-address-growing-online-shopping-shipments-and-vat-changes-amid-quality-concerns/">VAT
+          na przesyłki online (31.12.2024)</a>
+        </li>
+        <li id="at-z29">
+          <b>Poczta CG</b> ·
+          <a href="https://www.postacg.me/wp-content/uploads/Carinjenje-za-fizicka-i-pravna-lica.pdf.pdf">Odprawa
+          celna</a>; <a href="https://pe.usps.com/text/Imm/mo_014.htm">USPS</a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== Pozostałe rozdziały (wiersze wstawia core.js z rejestru) ===== -->
+  <section class="sec" id="at-dalej" aria-labelledby="at-t-dalej">
+    <div></div>
+    <div>
+      <h2 id="at-t-dalej" class="fit rv">Pozostałe rozdziały</h2>
+      <nav class="chnext" aria-label="Pozostałe rozdziały"></nav>
+    </div>
+  </section>
+</div>
+
+<!-- ===== Stopka ===== -->
+<footer class="wrap">Analiza atrakcyjności · Sinsay w Czarnogórze · 27 listopada 2026</footer>

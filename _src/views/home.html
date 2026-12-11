@@ -1,0 +1,60 @@
+<!-- ===== Strona główna: Mapa-scena ===== -->
+<!-- Jeden ekran: tytuł, lista rozdziałów, panel wybranego rozdziału i mapa.
+     Wybranie rozdziału zmienia warstwę mapy (home.js + hak layer() rozdziału). -->
+
+<section class="home" aria-labelledby="home-title">
+
+  <!-- ===== Tytuł ===== -->
+  <div class="home-head">
+    <h1 id="home-title" class="fit home-title"><span class="w">Sinsay</span> <em class="w">w Czarnogórze</em></h1>
+  </div>
+
+  <!-- ===== Rozdziały (przyciski wstawia home.js z rejestru) ===== -->
+  <nav class="home-chapters" aria-label="Rozdziały">
+    <ol class="chl"></ol>
+  </nav>
+
+  <!-- ===== Panel wybranego rozdziału: zdanie, wynik, wejście ===== -->
+  <div class="home-panel" aria-live="polite"></div>
+
+  <!-- ===== Mapa ===== -->
+  <figure class="scene">
+    <svg class="scene-map" viewBox="0 0 520 592" role="img" aria-labelledby="scene-title">
+      <title id="scene-title">Mapa Czarnogóry z warstwą wybranego rozdziału</title>
+      <defs>
+        <!-- Maska rozmywa kontury sąsiadów ku krawędziom ekranu.
+             Biel i czerń to wartości jasności maski, nie kolory strony. -->
+        <radialGradient id="scene-fade" gradientUnits="userSpaceOnUse" cx="270" cy="320" r="620">
+          <stop offset="0.4" stop-color="white"/>
+          <stop offset="1" stop-color="black"/>
+        </radialGradient>
+        <mask id="scene-mask" maskUnits="userSpaceOnUse" x="-1400" y="-1400" width="3320" height="3392">
+          <rect x="-1400" y="-1400" width="3320" height="3392" fill="url(#scene-fade)"/>
+        </mask>
+        <clipPath id="scene-country">
+          <use href="#mne"/>
+        </clipPath>
+        <!-- Ziarno siatki pomiarowej: tło warstwy rozdziału w przygotowaniu -->
+        <pattern id="scene-grain" width="11" height="11" patternUnits="userSpaceOnUse">
+          <circle class="grain-dot" cx="5.5" cy="5.5" r="1.1"/>
+        </pattern>
+      </defs>
+
+      <!-- dalszy plan: sąsiedzi (ruszają się mniej przy paralaksie) -->
+      <g class="scene-depth scene-far">
+        <g class="nb" mask="url(#scene-mask)">
+          <use href="#mne-nb"/>
+        </g>
+      </g>
+
+      <!-- bliższy plan: kraj, morze i warstwy rozdziałów -->
+      <g class="scene-depth scene-near">
+        <use class="me" href="#mne"/>
+        <text class="sea" x="40" y="532">Morze Adriatyckie</text>
+        <g class="layers"></g>
+      </g>
+    </svg>
+    <figcaption class="scene-caption"></figcaption>
+  </figure>
+
+</section>

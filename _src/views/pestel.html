@@ -1,0 +1,1385 @@
+<!-- ===== Rozdział 01: PESTEL ===== -->
+<!-- Identyfikatory kotwic (p, e, s, t, env, l, plan, decyzje, zrodla, z1–z71) są bez przedrostka:
+     to pierwszy rozdział. Nowe rozdziały dają przedrostek, np. sc-z1. -->
+
+<!-- ===== Nawigacja rozdziału w pasku (router przenosi ją do paska) ===== -->
+<template class="bar-nav">
+  <nav aria-label="Czynniki PESTEL">
+    <ul class="letters">
+      <li><a href="#p" data-pv="Polityczne|Kurs na UE, umiarkowane ryzyko instytucjonalne.">P</a></li>
+      <li><a href="#e" data-pv="Ekonomiczne|Euro, płace realne +11,2%, silna sezonowość.">E</a></li>
+      <li>
+        <a href="#s" data-pv="Społeczno-kulturowe|Mała, starzejąca się populacja, rodzinne gospodarstwa.">S</a>
+      </li>
+      <li><a href="#t" data-pv="Technologiczne|88% domów online, logistyka zależna od dróg.">T</a></li>
+      <li><a href="#env" data-pv="Środowiskowe|Upały na wybrzeżu, smog zimą na północy.">E</a></li>
+      <li><a href="#l" data-pv="Prawne|CIT 9–15%, VAT 21%, reguły pochodzenia UE.">L</a></li>
+    </ul>
+  </nav>
+  <div class="side"><a href="#plan">Plan</a><a href="#decyzje">Decyzje</a><a href="#zrodla">Źródła</a></div>
+</template>
+
+<!-- ===== Hero: tytuł, pytanie badawcze, 4 fakty, mapa 5 lokalizacji ===== -->
+<section class="hero wrap" aria-labelledby="h1">
+  <div class="hero-l">
+    <h1 id="h1" class="fit"><span class="w">Analiza</span> <em class="w">PESTEL</em></h1>
+    <p class="q fit">Jak rozłożyć pierwsze otwarcia i kiedy uruchomić sprzedaż online?</p>
+    <ul class="hfacts">
+      <li>
+        <svg class="ic" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="8" y="12" width="48" height="44" rx="8" class="st"/>
+          <path d="M8 24h48M20 7v10M44 7v10" class="st"/>
+          <rect x="14" y="30" width="6" height="5" rx="1.5" class="pk c1"/>
+          <rect x="24" y="30" width="6" height="5" rx="1.5" class="gy"/>
+          <rect x="34" y="30" width="6" height="5" rx="1.5" class="gy"/>
+          <rect x="44" y="30" width="6" height="5" rx="1.5" class="gy"/>
+          <rect x="14" y="39" width="6" height="5" rx="1.5" class="gy"/>
+          <rect x="24" y="39" width="6" height="5" rx="1.5" class="gy"/>
+          <rect x="34" y="39" width="6" height="5" rx="1.5" class="gy"/>
+          <rect x="44" y="39" width="6" height="5" rx="1.5" class="gy"/>
+          <rect x="14" y="48" width="6" height="5" rx="1.5" class="gy"/>
+          <rect x="24" y="48" width="6" height="5" rx="1.5" class="gy"/>
+          <rect x="34" y="48" width="6" height="5" rx="1.5" class="gy"/>
+          <rect x="44" y="48" width="6" height="5" rx="1.5" class="gy"/>
+        </svg>
+        <div>
+          <b>2027</b><span>debiut, pierwsze otwarcia na początku
+          roku<sup><a href="#z1" aria-label="Źródło 1">1</a></sup></span>
+        </div>
+      </li>
+      <li>
+        <svg class="ic" viewBox="0 0 64 64" aria-hidden="true">
+          <path class="sq pk" style="--i:0" d="M6.0 22l4.5-5l4.5 5v9h-9z"/>
+          <path class="sq pk" style="--i:1" d="M17.5 22l4.5-5l4.5 5v9h-9z"/>
+          <path class="sq pk" style="--i:2" d="M29.0 22l4.5-5l4.5 5v9h-9z"/>
+          <path class="sq pk" style="--i:3" d="M40.5 22l4.5-5l4.5 5v9h-9z"/>
+          <path class="sq pk" style="--i:4" d="M52.0 22l4.5-5l4.5 5v9h-9z"/>
+          <path class="sq ol" style="--i:5" d="M6.0 42l4.5-5l4.5 5v9h-9z"/>
+          <path class="sq ol" style="--i:6" d="M17.5 42l4.5-5l4.5 5v9h-9z"/>
+          <path class="sq ol" style="--i:7" d="M29.0 42l4.5-5l4.5 5v9h-9z"/>
+          <path class="sq ol" style="--i:8" d="M40.5 42l4.5-5l4.5 5v9h-9z"/>
+          <path class="sq ol" style="--i:9" d="M52.0 42l4.5-5l4.5 5v9h-9z"/>
+        </svg>
+        <div>
+          <b>5 → 10</b><span>sklepów na start i
+          docelowo<sup><a href="#z1" aria-label="Źródło 1">1</a></sup></span>
+        </div>
+      </li>
+      <li>
+        <svg class="ic" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="24" class="tr"/>
+          <circle cx="32" cy="32" r="24" class="rg" pathLength="12" transform="rotate(-90 32 32)"/>
+          <line x1="32" y1="5" x2="32" y2="9" transform="rotate(0 32 32)" class="tk"/>
+          <line x1="32" y1="5" x2="32" y2="9" transform="rotate(30 32 32)" class="tk"/>
+          <line x1="32" y1="5" x2="32" y2="9" transform="rotate(60 32 32)" class="tk"/>
+          <line x1="32" y1="5" x2="32" y2="9" transform="rotate(90 32 32)" class="tk"/>
+          <line x1="32" y1="5" x2="32" y2="9" transform="rotate(120 32 32)" class="tk"/>
+          <line x1="32" y1="5" x2="32" y2="9" transform="rotate(150 32 32)" class="tk"/>
+          <line x1="32" y1="5" x2="32" y2="9" transform="rotate(180 32 32)" class="tk"/>
+          <line x1="32" y1="5" x2="32" y2="9" transform="rotate(210 32 32)" class="tk"/>
+          <line x1="32" y1="5" x2="32" y2="9" transform="rotate(240 32 32)" class="tk"/>
+          <line x1="32" y1="5" x2="32" y2="9" transform="rotate(270 32 32)" class="tk"/>
+          <line x1="32" y1="5" x2="32" y2="9" transform="rotate(300 32 32)" class="tk"/>
+          <line x1="32" y1="5" x2="32" y2="9" transform="rotate(330 32 32)" class="tk"/>
+          <path d="M32 32V18M32 32l8 5" class="st hand"/>
+        </svg>
+        <div>
+          <b>~12 mies.</b><span>od debiutu do sklepu
+          online<sup><a href="#z1" aria-label="Źródło 1">1</a></sup></span>
+        </div>
+      </li>
+      <li>
+        <svg class="ic" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="26" class="orb"/>
+          <circle cx="32" cy="32" r="18" class="st"/>
+          <path d="M38 24.5a9 9 0 1 0 0 15M22 29.5h12M22 34.5h12" class="st pkline"/>
+          <circle class="sat" cx="32" cy="6" r="3"/>
+        </svg>
+        <div>
+          <b>EUR</b><span>waluta rynku, bez ryzyka
+          kursowego<sup><a href="#z2" aria-label="Źródło 2">2</a></sup></span>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <figure class="hmap">
+    <svg
+      class="map"
+      viewBox="0 0 520 592"
+      role="img"
+      aria-label="Mapa Czarnogóry z pięcioma lokalizacjami Sinsay: Bijelo Polje, Podgorica, Tuzi, Radanovići, Ulcinj">
+      <defs>
+        <clipPath id="mclip">
+          <rect width="520" height="592"/>
+        </clipPath>
+      </defs>
+      <g clip-path="url(#mclip)">
+        <g class="nb">
+          <use href="#mne-nb"/>
+        </g>
+        <use class="me" href="#mne"/>
+      </g>
+      <text class="sea" x="40" y="532">Morze Adriatyckie</text>
+      <g class="city" style="--d:0.90s">
+        <circle class="halo" cx="342.3" cy="187.2" r="14"/>
+        <circle class="dot" cx="342.3" cy="187.2" r="6"/>
+        <text class="cn" x="356.3" y="192.2" text-anchor="start">Bijelo Polje</text>
+        <text class="cp" x="356.3" y="210.2" text-anchor="start">38 662</text>
+      </g>
+      <g class="city cap" style="--d:1.05s">
+        <circle class="halo" cx="227.6" cy="379.2" r="14"/>
+        <circle class="dot" cx="227.6" cy="379.2" r="6"/>
+        <text class="cn" x="227.6" y="345.2" text-anchor="middle">Podgorica</text>
+        <text class="cp" x="227.6" y="361.2" text-anchor="middle">179 505</text>
+      </g>
+      <g class="city" style="--d:1.20s">
+        <circle class="halo" cx="243.7" cy="403.3" r="14"/>
+        <circle class="dot" cx="243.7" cy="403.3" r="6"/>
+        <text class="cn" x="257.7" y="415.3" text-anchor="start">Tuzi</text>
+        <text class="cp" x="257.7" y="433.3" text-anchor="start">12 979</text>
+      </g>
+      <g class="city" style="--d:1.35s">
+        <circle class="halo" cx="109.2" cy="410.1" r="14"/>
+        <circle class="dot" cx="109.2" cy="410.1" r="6"/>
+        <text class="cn" x="109.2" y="442.1" text-anchor="middle">Radanovići</text>
+        <text class="cp" x="109.2" y="458.1" text-anchor="middle">22 746*</text>
+      </g>
+      <g class="city" style="--d:1.50s">
+        <circle class="halo" cx="218.4" cy="543.9" r="14"/>
+        <circle class="dot" cx="218.4" cy="543.9" r="6"/>
+        <text class="cn" x="232.4" y="548.9" text-anchor="start">Ulcinj</text>
+        <text class="cp" x="232.4" y="566.9" text-anchor="start">20 507</text>
+      </g>
+    </svg>
+    <figcaption>
+      Ludność gmin, spis 2023. *gmina Kotor.<sup><a href="#z3" aria-label="Źródło 3">3</a></sup>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ===== Czarny pas: Sinsay w liczbach (scrollytelling, kropki rysuje pestel.js) ===== -->
+<section class="brand" id="brand" aria-label="Sinsay w liczbach">
+  <div class="brand-pin">
+    <div class="wrap brand-in">
+      <p class="bt">
+        Sinsay ma blisko <i>2 700</i> sklepów na <i>26</i> rynkach, sprzedaje online w <i>19</i>
+        krajach, w 2025 r. otworzył ponad <i>900</i> salonów i odpowiada za <i>57%</i> sprzedaży
+        LPP. <span>Czarnogóra to kolejny krok na Bałkanach, po Albanii i Kosowie.</span>
+      </p>
+      <figure class="dots" aria-hidden="true">
+        <div class="cnt"><b>0</b><span>sklepów Sinsay</span></div>
+        <svg viewBox="0 0 360 300"></svg>
+        <figcaption>1 kropka = 10 sklepów · różowe: 26 rynków w 2026 r.</figcaption>
+      </figure>
+    </div>
+    <p class="wrap src">
+      Źródła:
+      <sup><a href="#z4" aria-label="Źródło 4">4</a>,<a href="#z5" aria-label="Źródło 5">5</a></sup>
+    </p>
+  </div>
+</section>
+
+<!-- ===== Spis czynników z oceną + / ± / − ===== -->
+<nav class="index wrap" aria-label="Przegląd czynników">
+  <a class="row rv" href="#p">
+    <span class="l">P</span><span class="n">Polityczne</span>
+    <p>Kurs na UE, umiarkowane ryzyko instytucjonalne.</p>
+    <span class="m mix" title="wpływ mieszany">±</span>
+  </a>
+  <a class="row rv" href="#e">
+    <span class="l">E</span><span class="n">Ekonomiczne</span>
+    <p>Euro, szybko rosnące płace, silna sezonowość.</p>
+    <span class="m pos" title="szansa">+</span>
+  </a>
+  <a class="row rv" href="#s">
+    <span class="l">S</span><span class="n">Społeczne</span>
+    <p>Mała, starzejąca się populacja, rodzinne gospodarstwa.</p>
+    <span class="m mix" title="wpływ mieszany">±</span>
+  </a>
+  <a class="row rv" href="#t">
+    <span class="l">T</span><span class="n">Technologiczne</span>
+    <p>88% domów online, logistyka zależna od dróg.</p>
+    <span class="m pos" title="szansa">+</span>
+  </a>
+  <a class="row rv" href="#env">
+    <span class="l">E</span><span class="n">Środowiskowe</span>
+    <p>Upały na wybrzeżu, smog zimą na północy.</p>
+    <span class="m neg" title="ryzyko">−</span>
+  </a>
+  <a class="row rv" href="#l">
+    <span class="l">L</span><span class="n">Prawne</span>
+    <p>Niski CIT, VAT 21%, reguły pochodzenia UE.</p>
+    <span class="m pos" title="szansa">+</span>
+  </a>
+</nav>
+
+<!-- ===== Sekcje rozdziału ===== -->
+<div class="wrap">
+  <!-- ===== Plan wejścia ===== -->
+  <section class="sec" id="plan" aria-labelledby="t-plan">
+    <div></div>
+    <div>
+      <h2 id="t-plan" class="fit rv">Plan wejścia</h2>
+      <p class="lede rv">
+        Pięć lokalizacji, pięć różnych rynków lokalnych: stolica, północ, albańskojęzyczne wybrzeże,
+        przedmieście i trasa tranzytowa. Rynkiem odniesienia jest Polska, wzorcem regionalnym
+        Albania.<sup><a href="#z1" aria-label="Źródło 1">1</a>,<a href="#z6" aria-label="Źródło 6">6</a></sup>
+      </p>
+      <ol class="places">
+        <li class="rv">
+          <h4>Podgorica</h4>
+          <span class="pop">179 505<small>mieszkańców gminy</small></span>
+          <p>Całoroczny ruch i wyniki porównywalnych lokali.</p>
+        </li>
+        <li class="rv">
+          <h4>Bijelo Polje</h4>
+          <span class="pop">38 662<small>mieszkańców gminy</small></span>
+          <p>Zasięg dojazdu z północy, zimowa jakość powietrza.</p>
+        </li>
+        <li class="rv">
+          <h4>Ulcinj</h4>
+          <span class="pop">20 507<small>mieszkańców gminy</small></span>
+          <p>Popyt poza latem, komunikacja po albańsku.</p>
+        </li>
+        <li class="rv">
+          <h4>Tuzi</h4>
+          <span class="pop">12 979<small>mieszkańców gminy</small></span>
+          <p>Częstotliwość zakupów i dojazdy do stolicy.</p>
+        </li>
+        <li class="rv">
+          <h4>Radanovići</h4>
+          <span class="pop">22 746*<small>gmina Kotor</small></span>
+          <p>Ruch tranzytowy i sezonowe obciążenie dostaw.</p>
+        </li>
+      </ol>
+      <p class="note">
+        Spis 2023. *Cała gmina Kotor, do której należą
+        Radanovići.<sup><a href="#z3" aria-label="Źródło 3">3</a>,<a href="#z7" aria-label="Źródło 7">7</a></sup>
+      </p>
+    </div>
+  </section>
+  <!-- ===== P: polityczne ===== -->
+  <section class="sec" id="p" aria-labelledby="t-p">
+    <div class="big" aria-hidden="true">P</div>
+    <div>
+      <h2 id="t-p" class="fit rv">Otoczenie polityczne</h2>
+      <p class="lede rv">
+        Republika parlamentarna, kandydat do UE od 2010 r. 6 listopada 2026 r. tymczasowo zamknięto
+        rozdział negocjacji o swobodnym przepływie towarów, więc procedury importu będą zbliżać się
+        do unijnych.<sup><a href="#z8" aria-label="Źródło 8">8</a></sup>
+      </p>
+      <blockquote class="rv">
+        Koszty i terminy liczyć według procedur z dnia importu. Monitoring zmian przypisać lokalnemu
+        zespołowi.
+      </blockquote>
+      <div class="facts">
+        <div class="rv">
+          <b>68/100</b><span>Freedom House 2026, kraj częściowo wolny; rok wcześniej
+          69.<sup><a href="#z9" aria-label="Źródło 9">9</a></sup></span>
+        </div>
+        <div class="rv">
+          <b>46/100</b><span>Indeks percepcji korupcji 2025, stabilnie od 2021
+          r.<sup><a href="#z10" aria-label="Źródło 10">10</a></sup></span>
+        </div>
+        <div class="rv">
+          <b>63,8</b><span>Indeks Wolności Gospodarczej 2026, 70. miejsce na
+          świecie.<sup><a href="#z11" aria-label="Źródło 11">11</a></sup></span>
+        </div>
+        <div class="rv">
+          <b>6/7</b><span>kategoria ryzyka kraju OECD w 2026
+          r.<sup><a href="#z12" aria-label="Źródło 12">12</a></sup></span>
+        </div>
+      </div>
+      <h3 class="rv">Członkostwa</h3>
+      <p class="inline rv">
+        <b>NATO</b> od 2017<i>/</i><b>WTO</b> od 2012<i>/</i><b>CEFTA</b><i>/</i><b>ONZ</b>, <b>Rada
+        Europy</b>, <b>OBWE</b><i>/</i>układ o stabilizacji i stowarzyszeniu z <b>UE</b>, negocjacje
+        akcesyjne od 2012
+      </p>
+      <h3 class="rv">Instytucje</h3>
+      <table class="stk rv">
+        <thead>
+          <tr>
+            <th>Wskaźnik</th>
+            <th>Wynik</th>
+            <th>Znaczenie dla Sinsay</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Demokracja</th>
+            <td>
+              Nations in Transit 2024: 3,75/7, reżim przejściowy. BTI 2026: 7,40, demokracja
+              wadliwa.<sup><a href="#z13" aria-label="Źródło 13">13</a>,<a href="#z14" aria-label="Źródło 14">14</a></sup>
+            </td>
+            <td>Zmiany rządów mogą spowalniać decyzje urzędów.</td>
+          </tr>
+          <tr>
+            <th>Wolność internetu</th>
+            <td>
+              Brak oceny Freedom on the Net. W GxR 73. miejsce na 149 w wolności od cenzury
+              internetu.<sup><a href="#z15" aria-label="Źródło 15">15</a></sup>
+            </td>
+            <td>Kampanie online bez barier formalnych.</td>
+          </tr>
+          <tr>
+            <th>Rządy prawa</th>
+            <td>
+              WJP: 55. miejsce. RSF: 37.
+              miejsce.<sup><a href="#z16" aria-label="Źródło 16">16</a></sup>
+            </td>
+            <td>Umowy najmu zabezpieczać klauzulami i lokalną kancelarią.</td>
+          </tr>
+          <tr>
+            <th>B-READY 2024</th>
+            <td>Efektywność operacyjna: 71,03/100.<sup><a href="#z17" aria-label="Źródło 17">17</a></sup></td>
+            <td>Procedury działają, problemem bywa tempo.</td>
+          </tr>
+        </tbody>
+      </table>
+      <details>
+        <summary>Indeks Wolności Gospodarczej 2021–2026</summary>
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <th>Edycja</th>
+                <th class="num">2021</th>
+                <th class="num">2022</th>
+                <th class="num">2023</th>
+                <th class="num">2024</th>
+                <th class="num">2025</th>
+                <th class="num">2026</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Wynik</th>
+                <td class="num">63,4</td>
+                <td class="num">57,8</td>
+                <td class="num">60,9</td>
+                <td class="num">59,7</td>
+                <td class="num">63,8</td>
+                <td class="num">63,8</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="note">
+            Średnia światowa 59,9, europejska
+            68,9.<sup><a href="#z11" aria-label="Źródło 11">11</a></sup>
+          </p>
+        </div>
+      </details>
+    </div>
+  </section>
+  <!-- ===== E: ekonomiczne ===== -->
+  <section class="sec" id="e" aria-labelledby="t-e">
+    <div class="big" aria-hidden="true">E</div>
+    <div>
+      <h2 id="t-e" class="fit rv">Otoczenie ekonomiczne</h2>
+      <p class="lede rv">
+        Euro eliminuje ryzyko kursowe, ale też własną politykę pieniężną: stopy procentowe zależą od
+        EBC.<sup><a href="#z2" aria-label="Źródło 2">2</a></sup> Gospodarka rośnie dzięki usługom i
+        turystyce, a płace realne wyraźnie przyspieszyły.
+      </p>
+      <blockquote class="rv">
+        Siła nabywcza rośnie szybciej niż ceny. Sprzedaż planować w ujęciu miesięcznym i dla każdego
+        sklepu osobno, bo latem popyt przenosi się na wybrzeże.
+      </blockquote>
+      <div class="facts">
+        <div class="rv hl">
+          <b>+11,2%</b><span>realny wzrost płac netto w 2025 r., średnio 1 012 €
+          netto.<sup><a href="#z18" aria-label="Źródło 18">18</a></sup></span>
+        </div>
+        <div class="rv">
+          <b>34 408</b><span>PKB per capita PPP w 2025 r., dolary
+          międzynarodowe.<sup><a href="#z19" aria-label="Źródło 19">19</a></sup></span>
+        </div>
+        <div class="rv">
+          <b>12 210 $</b><span>DNB per capita 2024 (Atlas), kraj o wyższym średnim
+          dochodzie.<sup><a href="#z20" aria-label="Źródło 20">20</a></sup></span>
+        </div>
+        <div class="rv">
+          <b>34,3</b><span>współczynnik Giniego
+          (2021).<sup><a href="#z21" aria-label="Źródło 21">21</a></sup></span>
+        </div>
+        <div class="rv">
+          <b>B+ / Ba2</b><span>ratingi S&amp;P i Moody’s, obie perspektywy
+          pozytywne.<sup><a href="#z22" aria-label="Źródło 22">22</a></sup></span>
+        </div>
+        <div class="rv">
+          <b>58,6%</b><span>dług publiczny brutto do PKB (IX 2025); dług zagraniczny
+          54,4%.<sup><a href="#z23" aria-label="Źródło 23">23</a></sup></span>
+        </div>
+      </div>
+      <figure class="fig rv">
+        <figcaption>Realny wzrost PKB, % r/r <small>2016–2026</small></figcaption>
+        <svg
+          class="chart"
+          id="c-gdp"
+          viewBox="0 0 720 250"
+          role="img"
+          aria-label="Wzrost PKB Czarnogóry i Polski 2016–2026">
+        </svg>
+        <div class="legend">
+          <span><i class="a"></i>Czarnogóra</span><span><i class="g"></i>Polska</span><span><i class="d"></i>prognoza
+          MFW</span>
+        </div>
+        <p class="note">
+          Bank Światowy WDI i MFW. MONSTAT podał później dla 2025 r.
+          3,3%.<sup><a href="#z24" aria-label="Źródło 24">24</a>,<a href="#z25" aria-label="Źródło 25">25</a>,<a href="#z26" aria-label="Źródło 26">26</a>,<a href="#z27" aria-label="Źródło 27">27</a></sup>
+        </p>
+      </figure>
+      <div class="duo">
+        <figure class="fig rv">
+          <figcaption>Inflacja CPI, % <small>2016–2025</small></figcaption>
+          <svg
+            class="chart"
+            id="c-inf"
+            viewBox="0 0 360 200"
+            role="img"
+            aria-label="Inflacja w Czarnogórze 2016–2025">
+          </svg>
+          <p class="note">
+            Szczyt 13,0% w 2022 r.; w czerwcu 2026 r. 3,6%
+            r/r.<sup><a href="#z28" aria-label="Źródło 28">28</a>,<a href="#z29" aria-label="Źródło 29">29</a></sup>
+          </p>
+        </figure>
+        <figure class="fig rv">
+          <figcaption>Bezrobocie, % <small>szacunek MOP</small></figcaption>
+          <svg
+            class="chart"
+            id="c-une"
+            viewBox="0 0 360 200"
+            role="img"
+            aria-label="Bezrobocie w Czarnogórze 2016–2025">
+          </svg>
+          <p class="note">
+            Krajowe BAEL 2025: 10,7%, aktywność zawodowa
+            60,9%.<sup><a href="#z30" aria-label="Źródło 30">30</a>,<a href="#z31" aria-label="Źródło 31">31</a></sup>
+          </p>
+        </figure>
+      </div>
+      <h3 class="rv">Handel i sezon</h3>
+      <div class="facts" style="margin-top:0">
+        <div class="rv">
+          <b>12,6%</b><span>pokrycie importu eksportem, I–IX
+          2025.<sup><a href="#z32" aria-label="Źródło 32">32</a></sup></span>
+        </div>
+        <div class="rv">
+          <b>4,0 mld €</b><span>import towarów I–XI 2025, przy 0,5 mld €
+          eksportu.<sup><a href="#z33" aria-label="Źródło 33">33</a></sup></span>
+        </div>
+        <div class="rv">
+          <b>531 mln €</b><span>napływ netto BIZ w 2025 r., głównie w
+          nieruchomości.<sup><a href="#z34" aria-label="Źródło 34">34</a></sup></span>
+        </div>
+        <div class="rv hl">
+          <b>92,1%</b><span>sierpniowych noclegów przypadło na
+          wybrzeże.<sup><a href="#z35" aria-label="Źródło 35">35</a></sup></span>
+        </div>
+      </div>
+      <p class="note">
+        Noclegi w sierpniu (1,13 mln) były ponad dwa razy wyższe niż w maju (0,51 mln). Deficyt
+        obrotów bieżących ma sięgnąć ok. 18% PKB w 2025
+        r.<sup><a href="#z35" aria-label="Źródło 35">35</a>,<a href="#z36" aria-label="Źródło 36">36</a>,<a href="#z37" aria-label="Źródło 37">37</a></sup>
+      </p>
+      <details>
+        <summary>Dane 2016–2026</summary>
+        <div>
+          <table class="stk">
+            <thead>
+              <tr>
+                <th>Rok</th>
+                <th class="num">PKB MNE</th>
+                <th class="num">PKB PL</th>
+                <th class="num">PKB ALB</th>
+                <th class="num">Inflacja</th>
+                <th class="num">Bezrobocie</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>2016</th>
+                <td class="num">3,4</td>
+                <td class="num">3,0</td>
+                <td class="num">3,9</td>
+                <td class="num">−0,3</td>
+                <td class="num">17,7</td>
+              </tr>
+              <tr>
+                <th>2017</th>
+                <td class="num">3,2</td>
+                <td class="num">5,2</td>
+                <td class="num">3,3</td>
+                <td class="num">2,4</td>
+                <td class="num">16,1</td>
+              </tr>
+              <tr>
+                <th>2018</th>
+                <td class="num">4,7</td>
+                <td class="num">6,2</td>
+                <td class="num">3,7</td>
+                <td class="num">2,6</td>
+                <td class="num">15,2</td>
+              </tr>
+              <tr>
+                <th>2019</th>
+                <td class="num">4,4</td>
+                <td class="num">4,6</td>
+                <td class="num">2,1</td>
+                <td class="num">0,4</td>
+                <td class="num">15,1</td>
+              </tr>
+              <tr>
+                <th>2020</th>
+                <td class="num">−15,0</td>
+                <td class="num">−2,0</td>
+                <td class="num">−3,3</td>
+                <td class="num">−0,3</td>
+                <td class="num">17,9</td>
+              </tr>
+              <tr>
+                <th>2021</th>
+                <td class="num">13,0</td>
+                <td class="num">6,9</td>
+                <td class="num">9,0</td>
+                <td class="num">2,4</td>
+                <td class="num">16,5</td>
+              </tr>
+              <tr>
+                <th>2022</th>
+                <td class="num">7,7</td>
+                <td class="num">5,3</td>
+                <td class="num">4,8</td>
+                <td class="num">13,0</td>
+                <td class="num">14,9</td>
+              </tr>
+              <tr>
+                <th>2023</th>
+                <td class="num">6,5</td>
+                <td class="num">0,2</td>
+                <td class="num">4,0</td>
+                <td class="num">8,6</td>
+                <td class="num">13,1</td>
+              </tr>
+              <tr>
+                <th>2024</th>
+                <td class="num">3,2</td>
+                <td class="num">3,0</td>
+                <td class="num">4,0</td>
+                <td class="num">3,3</td>
+                <td class="num">13,2</td>
+              </tr>
+              <tr>
+                <th>2025</th>
+                <td class="num">2,7</td>
+                <td class="num">3,6</td>
+                <td class="num">3,8</td>
+                <td class="num">3,9</td>
+                <td class="num">13,6</td>
+              </tr>
+              <tr>
+                <th>2026*</th>
+                <td class="num">2,8</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="note">
+            *Prognoza MFW. Płaca minimalna: 600 € netto do V poziomu kwalifikacji, 800 € od VI
+            poziomu.<sup><a href="#z38" aria-label="Źródło 38">38</a>,<a href="#z39" aria-label="Źródło 39">39</a></sup>
+          </p>
+        </div>
+      </details>
+    </div>
+  </section>
+  <!-- ===== S: społeczno-kulturowe ===== -->
+  <section class="sec" id="s" aria-labelledby="t-s">
+    <div class="big" aria-hidden="true">S</div>
+    <div>
+      <h2 id="t-s" class="fit rv">Otoczenie społeczne</h2>
+      <p class="lede rv">
+        623 633 mieszkańców, 45 osób na km², prawie co trzeci mieszka w
+        Podgoricy.<sup><a href="#z3" aria-label="Źródło 3">3</a>,<a href="#z40" aria-label="Źródło 40">40</a></sup>
+        Społeczeństwo wielojęzyczne, wielowyznaniowe i rodzinne.
+      </p>
+      <blockquote class="rv">
+        Mały rynek z mocnym segmentem rodzinnym. Eksponować dział dziecięcy i dom, a w Ulcinju i
+        Tuzi komunikować także po albańsku.
+      </blockquote>
+      <figure class="fig rv">
+        <figcaption>Piramida wieku <small>spis 2023, % ludności</small></figcaption>
+        <svg
+          class="chart"
+          id="c-pyr"
+          viewBox="0 0 720 370"
+          role="img"
+          aria-label="Piramida wieku Czarnogóry, spis 2023">
+        </svg>
+        <p class="note">
+          Piramida zwężająca się (regresywna): najliczniejsze roczniki 35–44 lat, węższa podstawa i
+          duża grupa 75+, zwłaszcza kobiet. Dzietność 1,74 (2023), poniżej zastępowalności ok. 2,1.
+          Współczynnik obciążenia demograficznego 57,3%
+          (2026).<sup><a href="#z3" aria-label="Źródło 3">3</a>,<a href="#z41" aria-label="Źródło 41">41</a>,<a href="#z42" aria-label="Źródło 42">42</a></sup>
+        </p>
+      </figure>
+      <div class="duo">
+        <figure class="fig rv">
+          <figcaption>Język <small>spis 2023</small></figcaption>
+          <ul class="hbars">
+            <li class="hl">
+              <span>serbski</span><span class="t"><i style="--w:43.52%"></i></span><output>43,5%</output>
+            </li>
+            <li>
+              <span>czarnogórski</span><span class="t"><i style="--w:36.23%"></i></span><output>36,2%</output>
+            </li>
+            <li>
+              <span>bośniacki</span><span class="t"><i style="--w:6.68%"></i></span><output>6,7%</output>
+            </li>
+            <li>
+              <span>albański</span><span class="t"><i style="--w:4.49%"></i></span><output>4,5%</output>
+            </li>
+          </ul>
+          <p class="note"><sup><a href="#z43" aria-label="Źródło 43">43</a></sup></p>
+        </figure>
+        <figure class="fig rv">
+          <figcaption>Wyznanie <small>spis 2023</small></figcaption>
+          <ul class="hbars">
+            <li class="hl">
+              <span>prawosławie</span><span class="t"><i style="--w:71.1%"></i></span><output>71,1%</output>
+            </li>
+            <li><span>islam</span><span class="t"><i style="--w:19.99%"></i></span><output>20,0%</output></li>
+            <li>
+              <span>katolicyzm</span><span class="t"><i style="--w:3.27%"></i></span><output>3,3%</output>
+            </li>
+            <li><span>ateizm</span><span class="t"><i style="--w:2.29%"></i></span><output>2,3%</output></li>
+          </ul>
+          <p class="note">
+            Dwa cykle świąt, prawosławny i muzułmański, w kalendarzu
+            promocji.<sup><a href="#z43" aria-label="Źródło 43">43</a></sup>
+          </p>
+        </figure>
+      </div>
+      <h3 class="rv">Hofstede i Hall</h3>
+      <ul class="hbars rv">
+        <li class="hl">
+          <span>Dystans
+          władzy</span><span class="t"><i style="--w:88%"></i></span><output>88</output>
+        </li>
+        <li><span>Indywidualizm</span><span class="t"><i style="--w:27%"></i></span><output>27</output></li>
+        <li><span>Osiągnięcia</span><span class="t"><i style="--w:48%"></i></span><output>48</output></li>
+        <li class="hl">
+          <span>Unikanie
+          niepewności</span><span class="t"><i style="--w:90%"></i></span><output>90</output>
+        </li>
+        <li>
+          <span>Orientacja
+          długoterminowa</span><span class="t"><i style="--w:40%"></i></span><output>40</output>
+        </li>
+        <li><span>Pobłażliwość</span><span class="t"><i style="--w:20%"></i></span><output>20</output></li>
+      </ul>
+      <p class="note">
+        The Culture Factor, skala 0–100.<sup><a href="#z44" aria-label="Źródło 44">44</a></sup>
+      </p>
+      <p class="rv" style="margin-top:22px">
+        Akceptacja hierarchii, kolektywizm i bardzo wysokie unikanie niepewności to klient, który
+        ceni jasne zasady zwrotów, cen i gwarancji oraz rekomendacje bliskich. W ujęciu Halla
+        Czarnogóra jest kulturą <b>wysokiego kontekstu</b> (ocena własna na podstawie profilu
+        Hofstede’a): relacje i zaufanie poprzedzają umowę, komunikacja jest pośrednia. Lokalni
+        menedżerowie znają zachodnie praktyki, więc warunki handlowe warto spisywać
+        precyzyjnie.<sup><a href="#z45" aria-label="Źródło 45">45</a></sup>
+      </p>
+      <details>
+        <summary>Gospodarstwa domowe i grupy narodowe</summary>
+        <p>
+          Z 215 227 gospodarstw 23,3% to jednoosobowe, a 46,3% liczy 3–5 osób; w Tuzi jednoosobowych
+          jest tylko 11,6%.<sup><a href="#z46" aria-label="Źródło 46">46</a></sup> Czarnogórcy
+          41,1%, Serbowie 32,9%, Boszniacy 9,5%, Albańczycy
+          5,0%.<sup><a href="#z47" aria-label="Źródło 47">47</a></sup>
+        </p>
+      </details>
+    </div>
+  </section>
+  <!-- ===== T: technologiczne ===== -->
+  <section class="sec" id="t" aria-labelledby="t-t">
+    <div class="big" aria-hidden="true">T</div>
+    <div>
+      <h2 id="t-t" class="fit rv">Otoczenie technologiczne</h2>
+      <p class="lede rv">
+        Kraj jest gotowy na e-commerce: internet w domach wzrósł z 80,8% w 2021 r. do 88,1% w 2025
+        r., a kart SIM jest ponad dwa razy więcej niż
+        mieszkańców.<sup><a href="#z48" aria-label="Źródło 48">48</a>,<a href="#z49" aria-label="Źródło 49">49</a></sup>
+        Słabsze ogniwa to logistyka i energia.
+      </p>
+      <blockquote class="rv">
+        Aplikację i sklep online przygotować od razu. Datę startu wyznaczy test dostaw i zwrotów w
+        stolicy, na wybrzeżu i na północy.
+      </blockquote>
+      <div class="facts">
+        <div class="rv hl">
+          <b>88,1%</b><span>gospodarstw z internetem w 2025
+          r.<sup><a href="#z48" aria-label="Źródło 48">48</a></sup></span>
+        </div>
+        <div class="rv">
+          <b>217%</b><span>penetracja telefonii komórkowej, trzech
+          operatorów.<sup><a href="#z49" aria-label="Źródło 49">49</a></sup></span>
+        </div>
+        <div class="rv">
+          <b>83%+</b><span>ludności w zasięgu 5G największego
+          operatora.<sup><a href="#z50" aria-label="Źródło 50">50</a></sup></span>
+        </div>
+        <div class="rv">
+          <b>64/139</b><span>Global Innovation Index 2025; w 2023 r. 75.
+          miejsce.<sup><a href="#z51" aria-label="Źródło 51">51</a></sup></span>
+        </div>
+      </div>
+      <h3 class="rv">Transport</h3>
+      <table class="stk rv">
+        <thead>
+          <tr>
+            <th>Element</th>
+            <th>Stan</th>
+            <th>Znaczenie</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Drogi</th>
+            <td>
+              Odcinek autostrady Bar–Boljare z 2022 r. skrócił drogę ze stolicy na
+              północ.<sup><a href="#z45" aria-label="Źródło 45">45</a></sup>
+            </td>
+            <td>Główny kanał dostaw do sklepów.</td>
+          </tr>
+          <tr>
+            <th>Kolej</th>
+            <td>
+              Ok. 150 km, trzy korytarze
+              normalnotorowe.<sup><a href="#z52" aria-label="Źródło 52">52</a></sup>
+            </td>
+            <td>Bez znaczenia dla dostaw.</td>
+          </tr>
+          <tr>
+            <th>Port Bar</th>
+            <td>Główna morska brama importu.<sup><a href="#z45" aria-label="Źródło 45">45</a></sup></td>
+            <td>Alternatywa dla dróg.</td>
+          </tr>
+          <tr>
+            <th>Lotniska</th>
+            <td>
+              Podgorica i Tivat: 3,1 mln pasażerów w 2025
+              r.<sup><a href="#z53" aria-label="Źródło 53">53</a></sup>
+            </td>
+            <td>Miara napływu turystów.</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 class="rv">Energia</h3>
+      <div
+        class="stack rv"
+        role="img"
+        aria-label="Produkcja energii elektrycznej 2025: woda ok. 60%, węgiel 22%, wiatr 13%, słońce 4%">
+        <div style="flex-grow:60;background:var(--ink)">woda ~60%</div>
+        <div style="flex-grow:22;background:#55555c">węgiel 22%</div>
+        <div style="flex-grow:13;background:var(--accent)">wiatr 13%</div>
+        <div style="flex-grow:5;background:#ff9cc0">PV</div>
+      </div>
+      <p class="note">
+        W 2025 r. produkcja nie pokryła zużycia, a OZE dały ok. 78% wytworzonej energii. Import
+        kosztował ponad 100 €/MWh, przy cenie ok. 45 €/MWh dla odbiorców
+        dystrybucyjnych.<sup><a href="#z54" aria-label="Źródło 54">54</a>,<a href="#z55" aria-label="Źródło 55">55</a>,<a href="#z56" aria-label="Źródło 56">56</a></sup>
+      </p>
+      <details>
+        <summary>Telekomunikacja i własność intelektualna</summary>
+        <p>
+          Udziały w telefonii (III 2025): m:tel 42%, Crnogorski Telekom 34%, One
+          24%.<sup><a href="#z49" aria-label="Źródło 49">49</a></sup> Światłowód największego
+          operatora dociera do ok. 152 tys.
+          gospodarstw.<sup><a href="#z50" aria-label="Źródło 50">50</a></sup> Do końca 2026 r. 5G ma
+          pokryć co najmniej 50% ludności.<sup><a href="#z57" aria-label="Źródło 57">57</a></sup>
+          Ochronę własności intelektualnej prowadzi lokalna jednostka ds. rynku wewnętrznego i
+          konkurencji; dla Sinsay kluczowa jest ochrona
+          znaków.<sup><a href="#z58" aria-label="Źródło 58">58</a></sup>
+        </p>
+      </details>
+    </div>
+  </section>
+  <!-- ===== E: środowiskowe ===== -->
+  <section class="sec" id="env" aria-labelledby="t-env">
+    <div class="big" aria-hidden="true">E</div>
+    <div>
+      <h2 id="t-env" class="fit rv">Otoczenie środowiskowe</h2>
+      <p class="lede rv">
+        Klimat śródziemnomorski na wybrzeżu, kontynentalny w górach na północy. Bank Światowy
+        wskazuje ryzyko powodzi, osuwisk, pożarów i
+        upałów.<sup><a href="#z59" aria-label="Źródło 59">59</a></sup>
+      </p>
+      <blockquote class="rv">
+        Chłodzenie na wybrzeżu i jakość powietrza zimą w Bijelo Polju wpisać do budżetu lokali. Dla
+        każdego sklepu mieć zapasową trasę dostaw.
+      </blockquote>
+      <div class="facts">
+        <div class="rv">
+          <b>55.</b><span>miejsce w EPI 2026, wynik
+          46,38.<sup><a href="#z60" aria-label="Źródło 60">60</a></sup></span>
+        </div>
+        <div class="rv hl">
+          <b>Top 10</b><span>Bijelo Polje i Pljevlja wśród najbardziej zanieczyszczonych PM2.5 miast
+          Europy w 2024 r.<sup><a href="#z61" aria-label="Źródło 61">61</a></sup></span>
+        </div>
+        <div class="rv">
+          <b>2041</b><span>planowane wyłączenie jedynej elektrowni
+          węglowej.<sup><a href="#z62" aria-label="Źródło 62">62</a></sup></span>
+        </div>
+        <div class="rv">
+          <b>ESI</b><span>ostatnia edycja z 2005 r. oceniała Serbię i Czarnogórę łącznie; aktualnym
+          odniesieniem jest EPI.</span>
+        </div>
+      </div>
+      <table class="stk rv" style="margin-top:44px">
+        <thead>
+          <tr>
+            <th>Ekspozycja</th>
+            <th>Skutek dla sklepu</th>
+            <th>Sprawdzenie</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Upał</th>
+            <td>Wyższe zużycie energii i koszty chłodzenia</td>
+            <td>Zużycie porównywalnego lokalu, parametry klimatyzacji</td>
+          </tr>
+          <tr>
+            <th>Smog grzewczy</th>
+            <td>Mniejszy ruch pieszy zimą na północy</td>
+            <td>Filtracja powietrza w Bijelo Polju</td>
+          </tr>
+          <tr>
+            <th>Powódź, osuwisko</th>
+            <td>Przerwy w dostawach</td>
+            <td>Mapa zagrożeń, alternatywny dojazd</td>
+          </tr>
+          <tr>
+            <th>Odpady</th>
+            <td>Koszt odbioru i zaplecza</td>
+            <td>Oferta odbiorcy, miejsce na sortowanie</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <!-- ===== L: prawne ===== -->
+  <section class="sec" id="l" aria-labelledby="t-l">
+    <div class="big" aria-hidden="true">L</div>
+    <div>
+      <h2 id="t-l" class="fit rv">Otoczenie prawne</h2>
+      <p class="lede rv">
+        Prawo stanowione, kontynentalne.<sup><a href="#z63" aria-label="Źródło 63">63</a></sup>
+        Handel z UE regulują układ o stabilizacji i stowarzyszeniu oraz reguły preferencyjnego
+        pochodzenia; kraj wysyłki i kraj pochodzenia towaru to odrębne
+        informacje.<sup><a href="#z64" aria-label="Źródło 64">64</a></sup>
+      </p>
+      <blockquote class="rv">
+        Przed kalkulacją marży potwierdzić kod taryfowy i pochodzenie towarów, policzyć koszt po
+        odprawie, a umowy sezonowe zmieścić w 24 miesiącach.
+      </blockquote>
+      <div class="facts">
+        <div class="rv hl">
+          <b>9–15%</b><span>CIT: 9% do 100 tys. €, 12% do 1,5 mln €, 15%
+          powyżej.<sup><a href="#z65" aria-label="Źródło 65">65</a></sup></span>
+        </div>
+        <div class="rv">
+          <b>21%</b><span>podstawowa stawka
+          VAT.<sup><a href="#z66" aria-label="Źródło 66">66</a></sup></span>
+        </div>
+        <div class="rv">
+          <b>0/9/15%</b><span>PIT od pensji: do 700 €, 701–1000 €, powyżej 1000 €
+          brutto.<sup><a href="#z67" aria-label="Źródło 67">67</a></sup></span>
+        </div>
+        <div class="rv">
+          <b>5,2%</b><span>średnia ważona stawka
+          celna.<sup><a href="#z68" aria-label="Źródło 68">68</a></sup></span>
+        </div>
+      </div>
+      <h3 class="rv">Przed otwarciem</h3>
+      <table class="stk rv">
+        <thead>
+          <tr>
+            <th>Obszar</th>
+            <th>Stan prawny</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Umowy o pracę</th>
+            <td>
+              Umowa na czas określony maks. 24 miesiące (od
+              13.08.2024).<sup><a href="#z69" aria-label="Źródło 69">69</a></sup> Nowelizacja z
+              23.04.2026 wdraża dyrektywę o przejrzystości
+              wynagrodzeń.<sup><a href="#z70" aria-label="Źródło 70">70</a></sup>
+            </td>
+          </tr>
+          <tr>
+            <th>Płaca minimalna</th>
+            <td>
+              600 € netto do V poziomu kwalifikacji, 800 € od VI
+              poziomu.<sup><a href="#z38" aria-label="Źródło 38">38</a></sup>
+            </td>
+          </tr>
+          <tr>
+            <th>Import</th>
+            <td>
+              Pozycja taryfowa w Access2Markets, potwierdzona u lokalnego agenta
+              celnego.<sup><a href="#z71" aria-label="Źródło 71">71</a></sup>
+            </td>
+          </tr>
+          <tr>
+            <th>Sklep i online</th>
+            <td>Oznaczanie cen, etykiety, zwroty, ochrona danych, opakowania.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <!-- ===== Decyzje przed startem ===== -->
+  <section class="sec" id="decyzje" aria-labelledby="t-d">
+    <div></div>
+    <div>
+      <h2 id="t-d" class="fit rv">Decyzje przed startem</h2>
+      <p class="lede rv">
+        Wspólny asortyment bazowy, a zapas i częstotliwość dostaw różne dla każdego sklepu. O
+        starcie e-commerce zdecydują koszt dostaw, zwrotów i marża na zamówieniu.
+      </p>
+      <table class="stk rv" style="margin-top:44px">
+        <thead>
+          <tr>
+            <th>Czynnik</th>
+            <th>Fakt</th>
+            <th>Wpływ (ocena własna)</th>
+            <th>Działanie</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Polityczne</th>
+            <td>Rozdział o przepływie towarów zamknięty</td>
+            <td><span class="sign mix">±</span></td>
+            <td>Monitoring procedur celnych</td>
+          </tr>
+          <tr>
+            <th>Ekonomiczne</th>
+            <td>Płace realne +11,2%, euro</td>
+            <td><span class="sign pos">+</span></td>
+            <td>Prognoza per miesiąc i sklep</td>
+          </tr>
+          <tr>
+            <th>Społeczne</th>
+            <td>Rodziny 3–5 osób, starzenie</td>
+            <td><span class="sign mix">±</span></td>
+            <td>Mocny dział dziecięcy i dom</td>
+          </tr>
+          <tr>
+            <th>Technologiczne</th>
+            <td>88% domów online</td>
+            <td><span class="sign pos">+</span></td>
+            <td>Test dostaw w 3 typach lokalizacji</td>
+          </tr>
+          <tr>
+            <th>Środowiskowe</th>
+            <td>Upały, smog zimą na północy</td>
+            <td><span class="sign neg">−</span></td>
+            <td>Budżet klimatyzacji, trasy zapasowe</td>
+          </tr>
+          <tr>
+            <th>Prawne</th>
+            <td>CIT 9–15%, umowy czasowe do 24 mies.</td>
+            <td><span class="sign pos">+</span></td>
+            <td>Koszt towaru po odprawie</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3 class="rv">Scenariusze</h3>
+      <p class="rv">
+        Cztery scenariusze otoczenia na lata 2027–2029, z sygnałami do obserwowania i reakcją
+        Sinsay, są w osobnym rozdziale.
+      </p>
+      <a class="sc-bridge rv" href="#/scenariusze">
+        <span class="l">02</span>
+        <span class="n">Scenariusze</span>
+        <span class="m" aria-hidden="true">→</span>
+      </a>
+      <h3 class="rv">Start sprzedaży online</h3>
+      <p class="rv">
+        Test zamówień i zwrotów w co najmniej trzech typach lokalizacji. Progi terminowości i marży
+        po kosztach płatności, dostaw i zwrotów ustalić przed testem, a datę startu uzależnić od
+        wyniku.
+      </p>
+    </div>
+  </section>
+  <!-- ===== Źródła (identyfikatory z1–z71) ===== -->
+  <section class="sec" id="zrodla" aria-labelledby="t-z">
+    <div></div>
+    <div>
+      <h2 id="t-z" class="rv">Źródła</h2>
+      <ol class="sources">
+        <li id="z1">
+          <b>LPP / PAP Biznes</b> ·
+          <a href="https://www.bankier.pl/wiadomosc/Grupa-LPP-otworzy-pierwsze-sklepy-Sinsay-w-Czarnogorze-na-poczatku-2027-r-9222669.html">Zapowiedź
+          otwarć Sinsay w Czarnogórze, 3.11.2026</a>
+        </li>
+        <li id="z2">
+          <b>Komisja Europejska</b> ·
+          <a href="https://economy-finance.ec.europa.eu/euro/use-euro/euro-outside-euro-area_en">Użycie
+          euro poza strefą euro</a>
+        </li>
+        <li id="z3">
+          <b>MONSTAT</b> ·
+          <a href="https://monstat.org/uploads/files/popis%202021/saopstenja/SAOPSTENJE_Popis%20stanovnistva%202023%20I_ENG.pdf">Spis
+          2023: ludność według gmin, płci i wieku</a>
+        </li>
+        <li id="z4">
+          <b>LPP / Quartr</b> ·
+          <a href="https://quartr.com/events/lpp-sa-lpp-q2-26-27_3Yyzc8iV">Podsumowanie wyników II
+          kw. 2026</a>
+        </li>
+        <li id="z5">
+          <b>LPP</b> · <a href="https://www.lpp.com/en/?p=1768462">2500. sklep Sinsay (Taszkent),
+          lipiec 2026</a>
+        </li>
+        <li id="z6">
+          <b>LPP</b> ·
+          <a href="https://www.lpp.com/informacje-prasowe/sinsay-debiutuje-w-albanii-i-przyspiesza-rozwoj-na-balkanach/">Debiut
+          Sinsay w Albanii</a>
+        </li>
+        <li id="z7">
+          <b>Gmina Kotor</b> ·
+          <a href="https://www.kotor.me/opstinakotor/sekretarijat-za-op%C5%A1tu-upravu/zborovi-gradana-u-mz-vranovici-radanovici-i-glavaticici-bigova/">Radanovići
+          jako jednostka lokalna</a>
+        </li>
+        <li id="z8">
+          <b>Komisja Europejska</b> ·
+          <a href="https://enlargement.ec.europa.eu/news/enlargement-eu-and-montenegro-close-accession-negotiations-free-movement-goods-and-food-safety-2026-11-06_en">Zamknięcie
+          rozdziału o swobodnym przepływie towarów, 6.11.2026</a>
+        </li>
+        <li id="z9">
+          <b>Freedom House</b> ·
+          <a href="https://freedomhouse.org/country/montenegro/freedom-world/2026">Freedom in the
+          World 2026: Czarnogóra</a>
+        </li>
+        <li id="z10">
+          <b>Transparency International</b> ·
+          <a href="https://www.transparency.org/en/countries/montenegro">CPI: Czarnogóra</a>
+        </li>
+        <li id="z11">
+          <b>Heritage Foundation</b> ·
+          <a href="https://static.heritage.org/index/pdf/2026/2026_indexofeconomicfreedom_montenegro.pdf">Index
+          of Economic Freedom 2026: Czarnogóra</a>
+        </li>
+        <li id="z12">
+          <b>Bpifrance</b> ·
+          <a href="https://assurance-export.bpifrance.fr/storage/sites/26/2025/07/fiche_pays_Montenegro_022026.pdf">Fiche
+          pays Monténégro 02/2026 (kategoria OECD)</a>
+        </li>
+        <li id="z13">
+          <b>Freedom House</b> ·
+          <a href="https://freedomhouse.org/country/montenegro/nations-transit/2024">Nations in
+          Transit 2024: Czarnogóra</a>
+        </li>
+        <li id="z14">
+          <b>European Western Balkans</b> ·
+          <a href="https://europeanwesternbalkans.com/2026/03/27/serbia-classified-as-moderate-autocracy-other-wb-countries-as-defective-democracies/">BTI
+          2026: wyniki Bałkanów Zachodnich</a>
+        </li>
+        <li id="z15">
+          <b>ARTICLE 19</b> ·
+          <a href="https://article19.org/wp-content/uploads/2024/12/GXR_report_montenegro.pdf">Global
+          Expression Report: Czarnogóra</a>
+        </li>
+        <li id="z16">
+          <b>EEAS</b> ·
+          <a href="https://www.eeas.europa.eu/sites/default/files/2026/documents/2025%20Human%20Rights%20and%20Democracy%20in%20the%20World%20Montenegro%20Report.pdf">Human
+          Rights and Democracy in the World 2025: Czarnogóra</a>
+        </li>
+        <li id="z17">
+          <b>Bank Światowy / NationStat</b> ·
+          <a href="https://nationstat.com/pt/country/montenegro/b-ready-pillar-3-operational-efficiency">B-READY
+          2024, filar efektywności operacyjnej</a>
+        </li>
+        <li id="z18">
+          <b>MONSTAT</b> ·
+          <a href="https://monstat.org/uploads/files/zarade/2025/12/RAD_EN_Decembar_2025.pdf">Przeciętne
+          wynagrodzenia, grudzień 2025 i rok 2025</a>
+        </li>
+        <li id="z19">
+          <b>HistorySaid (dane Banku Światowego)</b> ·
+          <a href="https://historysaid.com/montenegro/gdp-per-capita-ppp">PKB per capita PPP</a>
+        </li>
+        <li id="z20">
+          <b>Statistics of the World (WDI)</b> ·
+          <a href="https://statisticsoftheworld.com/country/montenegro/gni-per-capita">DNB per
+          capita, metoda Atlas</a>
+        </li>
+        <li id="z21">
+          <b>Statistics of the World (WDI)</b> ·
+          <a href="https://statisticsoftheworld.com/country/montenegro/gini-index">Współczynnik
+          Giniego</a>
+        </li>
+        <li id="z22">
+          <b>FXEmpire</b> ·
+          <a href="https://www.fxempire.com/macro/credit-ratings/montenegro">Ratingi kredytowe
+          Czarnogóry</a>
+        </li>
+        <li id="z23">
+          <b>Bank Centralny Czarnogóry</b> ·
+          <a href="https://cbcg.me/slike_i_fajlovi/eng/fajlovi/fajlovi_publikacije/polugod_makro/2-2025/public_debt.pdf">Raport
+          makroekonomiczny 2/2025: dług publiczny</a>
+        </li>
+        <li id="z24">
+          <b>Bank Światowy</b> ·
+          <a href="https://databank.worldbank.org/reports.aspx?country=MNE%2CWLD&amp;series=NY.GDP.MKTP.KD.ZG&amp;source=2">WDI:
+          wzrost PKB Czarnogóry</a>
+        </li>
+        <li id="z25">
+          <b>Bank Światowy</b> ·
+          <a href="https://databank.worldbank.org/reports.aspx?country=POL&amp;series=NY.GDP.MKTP.KD.ZG&amp;source=2">WDI:
+          wzrost PKB Polski</a>
+        </li>
+        <li id="z26">
+          <b>MFW</b> · <a href="https://www.imf.org/en/countries/mne">Czarnogóra: prognoza wzrostu
+          PKB</a>
+        </li>
+        <li id="z27">
+          <b>MONSTAT</b> · <a href="https://www.monstat.org/eng/novosti.php?id=4426">Roczny PKB za
+          2025 r.</a>
+        </li>
+        <li id="z28">
+          <b>MeasuredWorld (MFW WEO)</b> ·
+          <a href="https://measuredworld.com/countries/montenegro/economy/prices-employment">Inflacja
+          i bezrobocie</a>
+        </li>
+        <li id="z29">
+          <b>MONSTAT</b> ·
+          <a href="https://monstat.org/uploads/files/cijene/CPI/2026/6/pdf%20ispravka/CPI_EN_Jun_2026-.pdf">CPI,
+          czerwiec 2026</a>
+        </li>
+        <li id="z30">
+          <b>Statistics of the World (WDI)</b> ·
+          <a href="https://statisticsoftheworld.com/country/montenegro/unemployment">Stopa
+          bezrobocia, szacunek MOP</a>
+        </li>
+        <li id="z31">
+          <b>MONSTAT</b> ·
+          <a href="https://monstat.org/uploads/files/ARS/2025/LFS%20release_2025.pdf">Badanie
+          aktywności ekonomicznej ludności 2025</a>
+        </li>
+        <li id="z32">
+          <b>Scan TV / MONSTAT</b> ·
+          <a href="https://scantv.al/english/lajme/rajoni/rritet-deficiti-tregtar-ne-malin-e-zi-eksportet-mbulojne-vetem-126--i27559">Pokrycie
+          importu eksportem I–IX 2025</a>
+        </li>
+        <li id="z33">
+          <b>Montenegro Business</b> ·
+          <a href="https://montenegrobusiness.eu/montenegro-2025-import-structure-what-the-country-buys-from-abroad-from-whom-and-why-it-matters-for-gdp-and-industrial-stability/">Struktura
+          importu 2025</a>
+        </li>
+        <li id="z34">
+          <b>MINA / CBCG</b> ·
+          <a href="https://mina.news/article/cbcg-outflow-amounts-to-€487.35-million">Bezpośrednie
+          inwestycje zagraniczne 2025</a>
+        </li>
+        <li id="z35">
+          <b>MONSTAT</b> · <a href="https://monstat.org/eng/novosti.php?id=4428">Noclegi, sierpień
+          2026</a>
+        </li>
+        <li id="z36">
+          <b>MONSTAT</b> · <a href="https://monstat.org/eng/novosti.php?id=4384">Noclegi, maj
+          2026</a>
+        </li>
+        <li id="z37">
+          <b>MFW</b> ·
+          <a href="https://www.imf.org/en/News/Articles/2025/09/25/cs-montenegro-staff-concluding-statement-of-the-2025-article-iv-mission">Misja
+          Artykułu IV 2025: oświadczenie końcowe</a>
+        </li>
+        <li id="z38">
+          <b>Lloyds Bank Trade</b> ·
+          <a href="https://www.lloydsbanktrade.com/en/market-potential/montenegro/work-conditions">Warunki
+          pracy w Czarnogórze: płaca minimalna</a>
+        </li>
+        <li id="z39">
+          <b>Bank Światowy</b> ·
+          <a href="https://databank.worldbank.org/reports.aspx?country=ALB,PAN&amp;series=NY.GDP.MKTP.KD.ZG&amp;source=2">WDI:
+          wzrost PKB Albanii</a>
+        </li>
+        <li id="z40">
+          <b>MONSTAT</b> ·
+          <a href="https://www.monstat.org/uploads/files/publikacije/MONSTAT__ENG_2024.pdf">Montenegro
+          in Figures 2024</a>
+        </li>
+        <li id="z41">
+          <b>PopulationPyramid.net</b> ·
+          <a href="https://www.populationpyramid.net/montenegro/2026/">Czarnogóra 2026 (ONZ WPP
+          2024)</a>
+        </li>
+        <li id="z42">
+          <b>Population-Pyramid.net</b> ·
+          <a href="https://population-pyramid.net/en/pp/montenegro">Struktura wieku i obciążenie
+          demograficzne 2026</a>
+        </li>
+        <li id="z43">
+          <b>MONSTAT</b> · <a href="https://monstat.org/eng/novosti.php?id=4012">Spis 2023: wyznanie
+          i język</a>
+        </li>
+        <li id="z44">
+          <b>The Culture Factor</b> ·
+          <a href="https://www.theculturefactor.com/country-comparison-tool">Country comparison
+          tool</a>
+        </li>
+        <li id="z45">
+          <b>International Trade Administration</b> ·
+          <a href="https://www.trade.gov/country-commercial-guides/montenegro-business-travel">Czarnogóra:
+          praktyki biznesowe i transport</a>
+        </li>
+        <li id="z46">
+          <b>MONSTAT</b> · <a href="https://www.monstat.org/eng/novosti.php?id=4180">Spis 2023:
+          struktura gospodarstw domowych</a>
+        </li>
+        <li id="z47">
+          <b>Eurydice</b> ·
+          <a href="https://eurydice.eacea.ec.europa.eu/eurypedia/montenegro/population-demographic-situation-languages-and-religions">Czarnogóra:
+          ludność, języki, religie</a>
+        </li>
+        <li id="z48">
+          <b>MONSTAT / data.gov.me</b> ·
+          <a href="https://data.gov.me/dataset/upotreba-informaciono-komunikacionih-tehnologija-u-domacinstvima-i-od-strane-pojedinaca">Dostęp
+          gospodarstw domowych do internetu</a>
+        </li>
+        <li id="z49">
+          <b>Montenegro Business / EKIP</b> ·
+          <a href="https://montenegrobusiness.eu/montenegros-mobile-market-march-2025-shows-decrease-in-users-but-yearly-growth/">Rynek
+          mobilny, marzec 2025</a>
+        </li>
+        <li id="z50">
+          <b>Montenegro Business</b> · <a href="https://montenegrobusiness.eu/?p=36253">Crnogorski
+          Telekom: wyniki i sieć</a>
+        </li>
+        <li id="z51">
+          <b>WIPO</b> · <a href="https://www.wipo.int/edocs/gii-ranking/2025/me.pdf">Global
+          Innovation Index 2025: Czarnogóra</a>
+        </li>
+        <li id="z52">
+          <b>CEE Legal Matters</b> ·
+          <a href="https://ceelegalmatters.com/briefings/12837-the-current-status-of-montenegro-s-transportation-sector">Sektor
+          transportu Czarnogóry</a>
+        </li>
+        <li id="z53">
+          <b>Wikipedia</b> ·
+          <a href="https://en.wikipedia.org/wiki/Transport_in_Montenegro">Transport w
+          Czarnogórze</a>
+        </li>
+        <li id="z54">
+          <b>Gradski.me</b> ·
+          <a href="https://gradski.me/en/ekonomija/sezonski-manjak-struje-energija-iz-obnovljivih-izvora-nije-pokrila-potrebe/">Bilans
+          energetyczny 2025</a>
+        </li>
+        <li id="z55">
+          <b>Serbia Energy</b> ·
+          <a href="https://serbia-energy.eu/montenegro-faces-power-deficit-in-2025-as-hydropower-weakens-and-pljevlja-plant-goes-offline/">Struktura
+          produkcji energii 2025</a>
+        </li>
+        <li id="z56">
+          <b>Balkan Green Energy News</b> ·
+          <a href="https://balkangreenenergynews.com/montenegros-state-power-utility-posts-eur-24-5-million-loss-in-h1-2025/">EPCG:
+          wyniki I poł. 2025</a>
+        </li>
+        <li id="z57">
+          <b>CMS</b> ·
+          <a href="https://cms.law/en/int/expert-guides/cms-expert-guide-to-5g-regulation-and-law/montenegro">Regulacje
+          5G w Czarnogórze</a>
+        </li>
+        <li id="z58">
+          <b>WIPO</b> · <a href="https://www.wipo.int/en/web/country-profiles/me">Profil ochrony
+          własności intelektualnej</a>
+        </li>
+        <li id="z59">
+          <b>Bank Światowy</b> ·
+          <a href="https://www.worldbank.org/en/country/montenegro/publication/montenegro-country-climate-and-development-report">Raport
+          o klimacie i rozwoju Czarnogóry</a>
+        </li>
+        <li id="z60">
+          <b>Yale</b> · <a href="https://epi.yale.edu/2026/results/country/MNE">Environmental
+          Performance Index 2026</a>
+        </li>
+        <li id="z61">
+          <b>Energetski portal / IQAir</b> ·
+          <a href="https://www.energetskiportal.com/?p=210680">Najbardziej zanieczyszczone PM2.5
+          miasta Europy 2024</a>
+        </li>
+        <li id="z62">
+          <b>Balkan Green Energy News</b> ·
+          <a href="https://balkangreenenergynews.com/montenegro-publishes-necp-for-public-consultation-sole-coal-plant-planned-for-shutdown-in-2041/">NECP:
+          wyłączenie elektrowni węglowej w 2041 r.</a>
+        </li>
+        <li id="z63">
+          <b>Asanify</b> ·
+          <a href="https://asanify.com/global-employer-of-record/montenegro/employment-laws/">Prawo
+          pracy w Czarnogórze</a>
+        </li>
+        <li id="z64">
+          <b>Komisja Europejska</b> ·
+          <a href="https://taxation-customs.ec.europa.eu/customs/rules-origin-goods/preferential-rules-origin/arrangements-list_en">Preferencyjne
+          reguły pochodzenia</a>
+        </li>
+        <li id="z65">
+          <b>PwC Tax Summaries</b> ·
+          <a href="https://taxsummaries.pwc.com/Montenegro/Corporate/Taxes-on-corporate-income">Podatek
+          dochodowy od osób prawnych</a>
+        </li>
+        <li id="z66">
+          <b>Rząd Czarnogóry</b> ·
+          <a href="https://www.gov.me/clanak/porez-na-dodatu-vrijednost">Podatek od wartości
+          dodanej</a>
+        </li>
+        <li id="z67">
+          <b>PwC Tax Summaries</b> ·
+          <a href="https://taxsummaries.pwc.com/montenegro/individual/taxes-on-personal-income">Podatek
+          dochodowy od osób fizycznych</a>
+        </li>
+        <li id="z68">
+          <b>Heritage Foundation</b> ·
+          <a href="https://static.heritage.org/index/pdf/2025/2025_indexofeconomicfreedom_montenegro.pdf">Index
+          of Economic Freedom 2025: Czarnogóra</a>
+        </li>
+        <li id="z69">
+          <b>Karanović &amp; Partners</b> ·
+          <a href="https://www.karanovicpartners.com/news/recent-changes-in-the-montenegrin-labour-regulations/">Zmiany
+          w prawie pracy 2024</a>
+        </li>
+        <li id="z70">
+          <b>Karanović &amp; Partners</b> ·
+          <a href="https://www.karanovicpartners.com/news/montenegro-labour-law-2026-key-amendments-for-employers/">Nowelizacja
+          prawa pracy 2026</a>
+        </li>
+        <li id="z71">
+          <b>Komisja Europejska</b> ·
+          <a href="https://trade.ec.europa.eu/access-to-markets/en/home">Access2Markets</a>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <!-- ===== Pozostałe rozdziały (wiersze wstawia core.js z rejestru) ===== -->
+  <section class="sec" id="dalej" aria-labelledby="t-next">
+    <div></div>
+    <div>
+      <h2 id="t-next" class="fit rv">Pozostałe rozdziały</h2>
+      <nav class="chnext" aria-label="Pozostałe rozdziały"></nav>
+    </div>
+  </section>
+</div>
+
+<!-- ===== Stopka ===== -->
+<footer class="wrap">Analiza PESTEL · Sinsay w Czarnogórze · 13 listopada 2026</footer>
