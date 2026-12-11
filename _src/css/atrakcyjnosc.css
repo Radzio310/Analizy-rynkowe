@@ -1,5 +1,5 @@
 /* =====================================================================
-   Rozdział 03: Atrakcyjność (analiza sektora wg Portera)
+   Rozdział 03: Atrakcyjność (analiza sektora wg Portera i mapa grup)
    Kolory wyłącznie z tokenów core.css. Odcienie na czarnym pasie są
    mieszanką --paper i --ink (color-mix), nie nowymi barwami.
    ===================================================================== */
@@ -71,36 +71,8 @@
   fill: var(--accent);
 }
 
-.at-ic .at-ic-track {
-  fill: none;
-  stroke: var(--line);
-  stroke-width: 6;
-}
-
-.at-ic .at-ic-score {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-dasharray: 86 150;
-}
-
-.at-ic .at-ic-core {
-  fill: var(--ink);
-}
-
 .at-ic .at-ic-sun {
   fill: var(--accent);
-}
-
-/* Wyjątek od transform/opacity: łuk ikony rysuje się przez stroke-dashoffset. */
-.js .at-ic .at-ic-score {
-  stroke-dashoffset: 86;
-  transition: stroke-dashoffset 1.4s .5s var(--ease);
-}
-
-.js .ready .at-ic .at-ic-score {
-  stroke-dashoffset: 0;
 }
 
 .js .at-ic .at-ic-room,
@@ -477,114 +449,798 @@
   color: var(--accent);
 }
 
-/* ===== A: Mapa grup strategicznych ===== */
+/* ===== Profil pięciu sił (hero, wniosek, strona główna) =====
+   Każda siła na swojej skali: różowe łuki to wynik, szare to reszta skali. */
 
-.at-groups {
-  margin: 28px 0 0;
+.at-answer {
+  margin-top: 30px;
+}
+
+.at-answer-t {
+  max-width: 46ch;
+  font-size: .98rem;
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.at-answer-t b {
+  display: block;
+  margin-bottom: 4px;
+  font: 400 1.7rem/1.1 var(--display);
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+
+.js .at-hero .at-answer {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .9s .5s var(--ease), transform .9s .5s var(--ease);
+}
+
+.js .ready .at-hero .at-answer {
+  opacity: 1;
+  transform: none;
+}
+
+.at-forces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.at-forces a {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 74px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.at-forces svg {
+  width: 56px;
+  height: 56px;
+  overflow: visible;
+  transition: transform .35s var(--ease);
+}
+
+.at-forces a:hover svg,
+.at-forces a:focus-visible svg {
+  transform: translateY(-3px);
+}
+
+.at-fs {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.at-fs-on {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.at-fs-num {
+  font: 400 17px var(--display);
+  fill: var(--ink);
+}
+
+.at-fs-word {
+  font: 400 15px var(--display);
+  fill: var(--ink);
+}
+
+.at-fs-label {
+  font-size: .72rem;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.at-forces a:hover .at-fs-label {
+  color: var(--accent);
+}
+
+/* łuki zapalają się po kolei: siła po sile, odcinek po odcinku */
+.js .at-hero .at-fs-on,
+.js .at-forces-wide .at-fs-on {
+  opacity: 0;
+  transition: opacity .5s;
+  transition-delay: calc(.8s + var(--i) * .12s + var(--k, 0) * .08s);
+}
+
+.js .ready .at-hero .at-fs-on,
+.js .at-forces-wide.in .at-fs-on {
+  opacity: 1;
+}
+
+.at-forces-wide {
+  margin-top: 30px;
+  gap: 10px 26px;
+}
+
+.at-forces-wide a {
+  width: 92px;
+}
+
+.at-forces-wide svg {
+  width: 72px;
+  height: 72px;
+}
+
+.at-forces-wide .at-fs-label {
+  font-size: .8rem;
+}
+
+.at-forces-home {
+  margin: 0;
+  gap: 2px 6px;
+}
+
+.at-forces-home a {
+  width: 62px;
+}
+
+.at-forces-home svg {
+  width: 46px;
+  height: 46px;
+}
+
+.at-forces-home .at-fs-on {
+  animation: at-fade-in .5s backwards;
+  animation-delay: calc(.15s + var(--i) * .1s + var(--k, 0) * .06s);
+}
+
+@keyframes at-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ===== A: Tablica Z.9, przychody czterech spółek ===== */
+
+.at-z9 td.y.v {
+  font: 400 1.25rem/1 var(--display);
+}
+
+.at-z9 tr.at-sumrow th,
+.at-z9 tr.at-sumrow td {
+  border-top: 1px solid var(--ink);
+}
+
+.at-rev {
+  margin: 44px 0 0;
   padding-top: 16px;
   border-top: 1px solid var(--ink);
 }
 
-.at-groups-svg {
+.at-rev figcaption {
+  font: 400 1.3rem/1.2 var(--display);
+}
+
+.at-rev figcaption small {
+  margin-left: 8px;
+  font: 400 .78rem/1 var(--text);
+  color: var(--mute);
+}
+
+.at-rev-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.at-rev-list li {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 148px;
+  gap: 4px 20px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.at-rev-n b {
+  display: block;
+  font: 400 1.2rem/1.1 var(--display);
+  font-weight: 400;
+}
+
+.at-rev-n small {
+  font-size: .74rem;
+  color: var(--mute);
+}
+
+.at-rev-bars {
+  display: grid;
+  gap: 4px;
+}
+
+.at-rev-bars i {
+  display: block;
+  height: 10px;
+  border-radius: 2px;
+  transform-origin: 0 50%;
+}
+
+.at-rev-bars .y24 {
+  width: calc(var(--a) * 100%);
+  border: 1.5px solid var(--ink);
+}
+
+.at-rev-bars .y25 {
+  width: calc(var(--b) * 100%);
+  background: var(--accent);
+}
+
+.at-rev-v {
+  font-size: .86rem;
+  color: var(--mute);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.at-rev-v b {
+  font: 400 1.5rem/1 var(--display);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.at-rev-v em {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+  font-size: .78rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.js .at-rev .at-rev-bars i {
+  transform: scaleX(0);
+  transition: transform 1s var(--ease);
+  transition-delay: calc(var(--i) * .1s);
+}
+
+.js .at-rev .at-rev-bars .y25 {
+  transition-delay: calc(.25s + var(--i) * .1s);
+}
+
+.js .at-rev.in .at-rev-bars i {
+  transform: none;
+}
+
+/* ===== Mapa grup strategicznych: nagłówek i skale ===== */
+
+.at-map {
+  margin-top: 120px;
+}
+
+.at-map-head h2 {
+  font-size: var(--sec-title-size);
+  line-height: .95;
+  white-space: nowrap;
+}
+
+.at-map-head .lede {
+  max-width: 66ch;
+}
+
+.at-rules {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 28px 56px;
+  margin-top: 40px;
+}
+
+.at-rule-t {
+  font-size: .8rem;
+  color: var(--mute);
+}
+
+.at-rule-t b {
+  display: block;
+  margin-bottom: 2px;
+  font: 400 1.25rem/1.1 var(--display);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.at-rule-price {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+}
+
+.at-rule-price li {
+  padding: 8px 6px 0 8px;
+  border-left: 1px solid var(--line);
+}
+
+.at-rule-price li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.at-rule-price b {
+  display: block;
+  font: 400 1.6rem/1 var(--display);
+  font-weight: 400;
+}
+
+.at-rule-price span {
+  font-size: .72rem;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.at-rule-depts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.at-rule-depts li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: .76rem;
+}
+
+.at-rule-depts b {
+  font: 400 .95rem/1 var(--display);
+  font-weight: 400;
+  color: var(--accent);
+}
+
+/* ===== Mapa grup strategicznych: przypięta scena =====
+   .at-story daje długość przewijania (liczba kroków × 55vh), .at-stage stoi
+   przyklejony pod paskiem. Nad sceną nic nie może mieć overflow: hidden. */
+
+.at-story {
+  position: relative;
+  height: calc(100vh - var(--nav) + var(--steps, 8) * 55vh);
+  margin-top: 40px;
+}
+
+.at-stage {
+  position: sticky;
+  top: var(--nav);
+  height: calc(100vh - var(--nav));
+  width: min(var(--w), calc(100% - 64px));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr);
+  gap: 0 56px;
+  align-items: center;
+}
+
+.at-stage-fig {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+  padding: 18px 0;
+}
+
+.at-fig-cap {
+  margin-bottom: 8px;
+  font-size: .8rem;
+  color: var(--mute);
+}
+
+.at-fig-cap .at-tag {
+  font-size: 1em;
+  vertical-align: 0;
+  color: var(--ink);
+}
+
+.at-map-svg {
   display: block;
   width: 100%;
   height: auto;
+  max-height: calc(100vh - var(--nav) - 80px);
   overflow: visible;
+}
+
+.at-stage-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 100%;
+  padding: 28px 0;
+}
+
+.at-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.at-stepb {
+  min-width: 42px;
+  height: 42px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--mute);
+  font: 400 1rem/1 var(--display);
+  cursor: pointer;
+  transition: background .25s, color .25s, border-color .25s, transform .35s var(--ease);
+}
+
+.at-stepb.done {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.at-stepb[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.at-stepb:hover {
+  transform: translateY(-2px);
+}
+
+.at-copy {
+  min-height: 0;
+  margin-top: 24px;
+  overflow-y: auto;
+}
+
+.at-step h3,
+.at-gcard h3 {
+  font: 400 2.1rem/1.05 var(--display);
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+
+.at-step p {
+  max-width: 46ch;
+  margin-top: 14px;
+  font-size: .98rem;
+  line-height: 1.6;
+}
+
+.at-step .at-step-small {
+  font-size: .84rem;
+  color: var(--mute);
+}
+
+.at-step.at-in,
+.at-gcard.at-in {
+  animation: at-panel-in .55s var(--ease);
+}
+
+/* Tryb statyczny (reduce motion, niski ekran): bez przypięcia, gotowa mapa. */
+.at-static .at-story {
+  height: auto;
+}
+
+.at-static .at-stage {
+  position: static;
+  height: auto;
+  padding: 24px 0;
+}
+
+.at-static .at-map-svg {
+  max-height: none;
+}
+
+.at-static .at-copy {
+  overflow: visible;
+}
+
+/* ===== Mapa grup strategicznych: rysunek ===== */
+
+.at-grid {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
 }
 
 .at-axis {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 1.2;
+  stroke-width: 1.4;
 }
 
-.at-axis-label {
-  font: 400 12px var(--text);
+.at-tick-t {
+  font: 400 15px var(--display);
   fill: var(--mute);
 }
 
-.at-axis-label.strong {
+.at-axis-t {
+  font: 500 13px var(--text);
   fill: var(--ink);
-  font-weight: 500;
 }
 
-.at-grp-drift {
-  transition: transform 2.4s var(--ease);
+/* warstwa kroku: ukryta i nieklikalna, dopóki krok jej nie włączy */
+.at-ml {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .6s var(--ease), visibility 0s .6s;
 }
 
-.at-grp {
+.at-ml.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .6s var(--ease), visibility 0s;
+}
+
+.at-cut {
+  fill: var(--fog);
+}
+
+/* krok 5: punkty firm */
+.at-pt,
+.at-cloud {
   cursor: pointer;
-  outline: none;
+  transition: opacity .3s;
+}
+
+.at-pt-dot {
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: 2;
   transform-box: fill-box;
   transform-origin: center;
+  transform: scale(0);
+  transition: transform .7s var(--spring), fill .3s;
+  transition-delay: var(--d);
 }
 
-.at-grp ellipse {
-  fill: var(--fog);
-  stroke: var(--ink);
-  stroke-width: 1.2;
-  transition: fill .3s, stroke .3s;
+.at-ml-points.is-on .at-pt-dot {
+  transform: none;
 }
 
-.at-grp text {
-  font-family: var(--display);
+.at-pt-dot.go {
+  animation: at-blink .9s var(--ease);
+}
+
+@keyframes at-blink {
+  40% {
+    transform: scale(1.6);
+  }
+}
+
+.at-pt-letter {
+  font: italic 400 15px var(--text);
   fill: var(--ink);
   pointer-events: none;
 }
 
-.at-grp-n {
-  font-size: 30px;
+.at-cloud-dot {
+  fill: var(--mute);
+  transition: transform 1.6s var(--ease), fill .3s;
 }
 
-.at-grp-l {
-  font-size: 16px;
-}
-
-.at-grp.at-gap ellipse {
-  fill: none;
-  stroke: var(--accent);
-  stroke-dasharray: 6 6;
-}
-
-.at-grp.at-gap text {
+.at-pt.on .at-pt-dot,
+.at-cloud.on .at-cloud-dot {
   fill: var(--accent);
-  font-size: 18px;
 }
 
-.at-grp:hover ellipse,
-.at-grp:focus-visible ellipse {
+.has-on .at-pt:not(.on),
+.has-on .at-cloud:not(.on) {
+  opacity: .35;
+}
+
+/* krok 6: koła grup (pole = liczba sklepów) */
+.at-grp {
+  cursor: pointer;
+  outline: none;
+  transition: opacity .3s;
+}
+
+.at-grp-disc {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(.4);
+  opacity: 0;
+  transition: transform .9s var(--spring), opacity .6s;
+  transition-delay: calc(var(--i) * .09s);
+}
+
+.at-ml-groups.is-on .at-grp-disc {
+  transform: none;
+  opacity: 1;
+}
+
+.at-grp-disc.go {
+  animation: at-breathe 1.4s var(--ease);
+}
+
+@keyframes at-breathe {
+  45% {
+    transform: scale(1.04);
+  }
+}
+
+.at-grp-c {
+  fill: var(--ink);
+  fill-opacity: .06;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  transition: stroke .3s, fill .3s, fill-opacity .3s;
+}
+
+.at-grp.unknown .at-grp-c {
+  fill-opacity: 0;
+  stroke-dasharray: 5 5;
+}
+
+.at-grp:hover .at-grp-c,
+.at-grp:focus-visible .at-grp-c {
   stroke: var(--accent);
 }
 
-.at-grp.on ellipse {
-  fill: var(--accent-soft);
+.at-grp:focus-visible .at-grp-c {
+  stroke-width: 2.4;
+}
+
+.at-grp.on .at-grp-c {
+  fill: var(--accent);
+  fill-opacity: .12;
   stroke: var(--accent);
+  stroke-width: 2.4;
+}
+
+.has-on .at-grp:not(.on) {
+  opacity: .45;
+}
+
+.at-spoke {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+  opacity: .45;
+}
+
+.at-grp-tag {
+  font: 400 20px var(--display);
+  fill: var(--ink);
+  pointer-events: none;
+}
+
+.at-grp.on .at-grp-tag {
+  fill: var(--accent);
+}
+
+/* krok 9: dzisiejsze koła bledną, grupa 3 się rozpada */
+.at-map-svg[data-state="5"] .at-ml-groups.is-on .at-grp-disc {
+  opacity: .5;
+}
+
+.at-map-svg[data-state="5"] .at-grp.dissolve .at-grp-c,
+.at-map-svg[data-state="7"] .at-grp.dissolve .at-grp-c {
+  fill-opacity: 0;
+  stroke-dasharray: 2 6;
+}
+
+/* krok 7: obszar korzyści strategicznych (kreskowany jak na rys. Z.3) */
+.at-area {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  transition: transform 1s var(--ease);
+}
+
+.at-ml-area.is-on .at-area {
+  transform: none;
+}
+
+.at-area-fill {
+  fill: url(#at-hatch);
+}
+
+.at-hatch-line {
+  stroke: var(--ink);
+  stroke-width: 1;
+  opacity: .35;
+}
+
+.at-area-edge {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+}
+
+.at-area-t {
+  font: 400 15px var(--text);
+  fill: var(--ink);
+}
+
+.at-area-arrow {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+
+/* krok 8: bariera rośnie od lewego górnego końca */
+.at-barrier {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+  transform: scale(0);
+  transition: transform 1.1s var(--ease);
+}
+
+.at-ml-barrier.is-on .at-barrier {
+  transform: none;
+}
+
+.at-barrier-line {
+  fill: none;
+  stroke: var(--ink);
   stroke-width: 2;
 }
 
-.at-sinsay {
-  cursor: pointer;
-  outline: none;
+.at-barrier-t {
+  font: 400 14px var(--text);
+  fill: var(--ink);
 }
 
-.at-sinsay text {
-  font: 400 20px var(--display);
-  fill: var(--accent);
+/* krok 9: położenia ok. 2030 r. */
+.at-ghost {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
 }
 
+.at-move,
+.at-move-head {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.at-ml-future .at-ghost,
+.at-ml-future .at-move,
+.at-ml-future .at-move-head {
+  opacity: 0;
+  transition: opacity .6s .3s;
+}
+
+.at-ml-future.is-on .at-ghost,
+.at-ml-future.is-on .at-move,
+.at-ml-future.is-on .at-move-head {
+  opacity: 1;
+}
+
+/* krok 10: Sinsay */
 .at-sinsay-dot {
   fill: var(--accent);
   stroke: var(--paper);
   stroke-width: 3;
   transform-box: fill-box;
   transform-origin: center;
-  transition: transform .35s var(--ease);
+  transform: scale(0);
+  transition: transform .8s var(--spring) .2s;
 }
 
-.at-sinsay:hover .at-sinsay-dot,
-.at-sinsay:focus-visible .at-sinsay-dot,
-.at-sinsay.on .at-sinsay-dot {
-  transform: scale(1.3);
+.at-ml-sinsay.is-on .at-sinsay-dot {
+  transform: none;
 }
 
 .at-sinsay-ping {
@@ -599,44 +1255,200 @@
   animation: ping 1.8s var(--ease);
 }
 
-.at-sinsay-arrow {
+.at-sinsay-t {
+  font: 400 22px var(--display);
+  fill: var(--accent);
+}
+
+.at-sinsay-ghost {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 3;
+}
+
+.at-sinsay-move {
   fill: none;
   stroke: var(--accent);
   stroke-width: 1.4;
-  stroke-dasharray: 3 5;
+  stroke-dasharray: 2 4;
 }
 
-.js .at-groups .at-grp {
+.at-sinsay-future {
+  font: 500 12px var(--text);
+  fill: var(--accent);
+}
+
+.at-near {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+
+.at-near {
   opacity: 0;
-  transform: scale(.7);
-  transition: opacity .7s, transform 1s var(--ease);
-  transition-delay: calc(var(--i) * .12s);
+  transition: opacity .5s;
+  transition-delay: calc(.4s + var(--i) * .12s);
 }
 
-.js .at-groups.in .at-grp {
-  opacity: 1;
-  transform: none;
+.at-ml-neighbours.is-on .at-near {
+  opacity: .8;
 }
 
-.at-groups-read {
-  min-height: 3.2em;
-  margin-top: 12px;
-  font-size: .9rem;
-  line-height: 1.5;
+/* ===== Mapa grup strategicznych: karta grupy ===== */
+
+.at-gback {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--mute);
-  max-width: 72ch;
+  font: 500 .82rem/1.2 var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: color .2s;
 }
 
-.at-groups-read b {
-  display: block;
-  font: 400 1.25rem/1.2 var(--display);
+.at-gback::before {
+  content: "←";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: border-color .2s, transform .35s var(--ease);
+}
+
+.at-gback:hover {
   color: var(--ink);
-  margin-bottom: 2px;
 }
 
-.at-groups-list {
-  font-size: .86rem;
+.at-gback:hover::before {
+  border-color: var(--accent);
+  transform: translateX(-3px);
+}
+
+.at-gcode {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5em;
+  height: 1.5em;
+  margin-right: .15em;
+  padding: 0 .3em;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--paper);
+  font-size: .72em;
+  vertical-align: .14em;
+}
+
+.at-gmeta {
+  margin-top: 8px;
+  font-size: .8rem;
   color: var(--mute);
+}
+
+.at-gfirms {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.at-gfirms li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .86rem;
+}
+
+.at-gfirms b {
+  font-weight: 500;
+}
+
+.at-gfirms li span:last-child {
+  font-size: .76rem;
+  color: var(--mute);
+}
+
+.at-gfirms li.on b {
+  color: var(--accent);
+}
+
+.at-letter {
+  font: italic 500 .9rem/1 var(--text);
+  color: var(--accent);
+}
+
+.at-gnote {
+  margin-top: 12px;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent);
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+.at-gq {
+  margin: 16px 0 0;
+}
+
+.at-gq div {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.at-gq dt {
+  font: 400 1.02rem/1.2 var(--display);
+}
+
+.at-gq dd {
+  margin: 3px 0 0;
+  font-size: .84rem;
+  line-height: 1.5;
+}
+
+/* ===== Pod mapą: firmy z punktami ===== */
+
+.at-map-after {
+  padding-top: 24px;
+}
+
+.at-map-after h3 {
+  margin: 40px 0 12px;
+  font: 400 1.7rem/1.1 var(--display);
+}
+
+.at-map-note {
+  max-width: 66ch;
+  font-size: .9rem;
+  color: var(--mute);
+}
+
+.at-firms {
+  margin-top: 20px;
+}
+
+.at-firms tbody th {
+  font-weight: 500;
+  min-width: 180px;
+}
+
+.at-firms tr.at-us th,
+.at-firms tr.at-us td {
+  color: var(--accent);
+}
+
+.at-firms tr.at-us {
+  background: linear-gradient(90deg, var(--accent-soft), transparent 70%);
 }
 
 /* ===== Czarny pas: krzyż pięciu sił ===== */
@@ -856,7 +1668,7 @@
   transform: none;
 }
 
-/* środek: sektor */
+/* środek: sektor. Pierścień rywalizacji (trzy stopnie) i miniatura mapy grup */
 .at-core-disc {
   fill: var(--ink);
   transition: fill .35s;
@@ -866,45 +1678,47 @@
   fill: color-mix(in srgb, var(--accent) 22%, var(--ink));
 }
 
-.at-core-track {
-  fill: none;
-  stroke: var(--on-dark-line);
-  stroke-width: 9;
-}
-
-/* Wyjątek od transform/opacity: łuk wyniku to stroke-dashoffset. */
-.at-core-arc {
+.at-core-halo {
   fill: none;
   stroke: var(--accent);
-  stroke-width: 9;
-  stroke-linecap: round;
-  stroke-dasharray: 150 150;
-  stroke-dashoffset: 150;
-  transition: stroke-dashoffset 1s var(--ease);
-}
-
-.at-core:hover .at-core-track,
-.at-core:focus-visible .at-core-track {
-  stroke: var(--on-dark-dim);
-}
-
-.at-tick {
-  fill: var(--on-dark-soft);
+  stroke-width: 1.5;
+  opacity: 0;
   transform-box: fill-box;
-  transform-origin: 50% 100%;
-  transform: scaleY(var(--s, 0));
-  transition: transform .7s var(--ease);
-  transition-delay: calc(var(--i) * 25ms);
+  transform-origin: center;
+  transform: scale(.92);
+  transition: opacity .3s, transform .45s var(--ease);
 }
 
-.at-tick.go {
-  animation: at-tick-flick .9s var(--ease);
+.at-core:hover .at-core-halo,
+.at-core:focus-visible .at-core-halo {
+  opacity: 1;
+  transform: none;
 }
 
-@keyframes at-tick-flick {
-  35% {
-    transform: scaleY(calc(var(--s, 0) * 1.5 + .12));
-  }
+.at-core-ring .at-seg {
+  stroke-width: 9;
+}
+
+.at-core-axis {
+  fill: none;
+  stroke: var(--on-dark-dim);
+  stroke-width: 1.2;
+}
+
+.at-core-dot {
+  fill: var(--paper);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .8s var(--ease);
+}
+
+.js .at-core-dot {
+  opacity: 0;
+  transition: opacity .5s calc(.4s + var(--i) * 40ms), transform .8s var(--ease);
+}
+
+.js .at-live .at-core-dot {
+  opacity: 1;
 }
 
 .at-core-label {
@@ -912,24 +1726,14 @@
   fill: var(--on-dark-soft);
 }
 
-.at-core-num {
-  font-size: 72px;
+.at-core-word {
+  font-size: 30px;
   fill: var(--paper);
-  font-variant-numeric: tabular-nums;
 }
 
-.at-core-max {
-  font-size: 17px;
-  fill: var(--on-dark-soft);
-}
-
-.at-core-who {
+.at-core-sub {
   font: 500 13px var(--text);
-  fill: var(--accent);
-}
-
-.at-core-who.moved {
-  fill: var(--paper);
+  fill: var(--on-dark-soft);
 }
 
 /* ===== Czarny pas: panele ===== */
@@ -1350,429 +2154,6 @@
   white-space: nowrap;
 }
 
-/* ===== Tablica Z.10: suwaki i dok z wynikiem ===== */
-
-.at-dock {
-  position: sticky;
-  top: calc(var(--nav) + 28px);
-  align-self: start;
-  display: grid;
-  justify-items: start;
-  gap: 8px;
-}
-
-.at-mini {
-  width: 168px;
-  height: 168px;
-  overflow: visible;
-  cursor: pointer;
-}
-
-.at-mini.go {
-  animation: at-mini-beat .6s var(--ease);
-}
-
-@keyframes at-mini-beat {
-  40% {
-    transform: scale(1.04);
-  }
-}
-
-.at-mini-arm {
-  stroke: var(--line);
-  stroke-width: 1.5;
-}
-
-.at-mini-node {
-  fill: var(--paper);
-  stroke: var(--ink);
-  stroke-width: 1.6;
-}
-
-.at-mini-track {
-  fill: var(--paper);
-  stroke: var(--line);
-  stroke-width: 7;
-}
-
-/* Wyjątek od transform/opacity: łuk wyniku to stroke-dashoffset. */
-.at-mini-arc {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 7;
-  stroke-linecap: round;
-  stroke-dasharray: 150 150;
-  stroke-dashoffset: 150;
-  transition: stroke-dashoffset .8s var(--ease);
-}
-
-.at-score.moved .at-mini-arc {
-  stroke: var(--ink);
-}
-
-.at-dock-num {
-  font: 400 1.4rem/1 var(--display);
-  color: var(--mute);
-}
-
-.at-dock-num b {
-  font-size: 4.2rem;
-  font-weight: 400;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.at-score.moved .at-dock-num b {
-  color: var(--ink);
-}
-
-.at-dock-who {
-  font-size: .8rem;
-  color: var(--mute);
-}
-
-.at-dock-who b {
-  color: var(--accent);
-  font-weight: 500;
-}
-
-.at-reset {
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--ink);
-  border-radius: 999px;
-  background: var(--paper);
-  color: var(--ink);
-  font: 500 .8rem/1 var(--text);
-  cursor: pointer;
-  transition: background .25s, color .25s, opacity .3s, transform .35s var(--ease);
-}
-
-.at-reset:hover:not(:disabled) {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.at-reset:disabled {
-  opacity: .35;
-  cursor: default;
-}
-
-.at-how {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  margin-top: 18px;
-  font-size: .86rem;
-  color: var(--mute);
-}
-
-.at-how-mark {
-  flex: none;
-  width: 3px;
-  height: 26px;
-  border-radius: 2px;
-  background: var(--accent);
-}
-
-.at-z10 {
-  margin-top: 26px;
-}
-
-.at-z10 th,
-.at-z10 td {
-  vertical-align: middle;
-}
-
-.at-z10 tbody th {
-  font-weight: 500;
-}
-
-.at-z10 .at-why {
-  display: block;
-  margin-top: 4px;
-  font-size: .74rem;
-  line-height: 1.4;
-  font-weight: 400;
-  color: var(--mute);
-  max-width: 52ch;
-}
-
-.at-lp {
-  width: 36px;
-  color: var(--mute);
-}
-
-.at-weight {
-  width: 86px;
-  white-space: nowrap;
-}
-
-.at-wdots {
-  display: inline-flex;
-  gap: 3px;
-  margin-right: 8px;
-  vertical-align: middle;
-}
-
-.at-wdots i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: 1px solid var(--faint);
-}
-
-.at-wdots i.on {
-  background: var(--ink);
-  border-color: var(--ink);
-}
-
-.at-wnum {
-  font: 400 1.2rem/1 var(--display);
-  vertical-align: middle;
-}
-
-.at-wlabel {
-  display: none;
-}
-
-.at-value {
-  width: 300px;
-  white-space: nowrap;
-}
-
-.at-value > * {
-  vertical-align: middle;
-}
-
-.at-range {
-  --thumb: 26px;
-  position: relative;
-  display: inline-block;
-  width: 200px;
-  height: 44px;
-}
-
-.at-rail {
-  position: absolute;
-  left: calc(var(--thumb) / 2);
-  right: calc(var(--thumb) / 2);
-  top: 50%;
-  height: 2px;
-  margin-top: -1px;
-  background: var(--line);
-}
-
-.at-fill {
-  position: absolute;
-  inset: 0;
-  background: var(--ink);
-  transform-origin: 0 50%;
-  transform: scaleX(calc((var(--value) - 1) / 4));
-  transition: transform .35s var(--ease);
-}
-
-.at-notch {
-  position: absolute;
-  top: 50%;
-  left: calc(var(--k) * 25%);
-  width: 7px;
-  height: 7px;
-  margin: -3.5px 0 0 -3.5px;
-  border-radius: 50%;
-  background: var(--paper);
-  border: 1.5px solid var(--faint);
-}
-
-/* ocena autora: różowa kreska wystająca nad i pod uchwyt */
-.at-author {
-  position: absolute;
-  top: -17px;
-  left: calc((var(--author) - 1) * 25%);
-  width: 3px;
-  height: 36px;
-  margin-left: -1.5px;
-  border-radius: 2px;
-  background: var(--accent);
-}
-
-.at-range input {
-  -webkit-appearance: none;
-  appearance: none;
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 44px;
-  margin: 0;
-  background: transparent;
-  cursor: pointer;
-  touch-action: pan-y;
-}
-
-.at-range input:focus-visible {
-  outline: none;
-}
-
-.at-range input::-webkit-slider-runnable-track {
-  height: 44px;
-  background: transparent;
-}
-
-.at-range input::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: var(--thumb);
-  height: var(--thumb);
-  margin-top: 9px;
-  border-radius: 50%;
-  background: var(--ink);
-  border: 3px solid var(--paper);
-  box-shadow: 0 0 0 1px var(--ink);
-  transition: transform .2s var(--ease), box-shadow .2s;
-}
-
-.at-range input:active::-webkit-slider-thumb {
-  transform: scale(1.15);
-}
-
-.at-range input:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 1px var(--ink), 0 0 0 6px var(--accent-soft), 0 0 0 7px var(--accent);
-}
-
-.at-range input::-moz-range-track {
-  height: 44px;
-  background: transparent;
-}
-
-.at-range input::-moz-range-thumb {
-  box-sizing: border-box;
-  width: var(--thumb);
-  height: var(--thumb);
-  border-radius: 50%;
-  background: var(--ink);
-  border: 3px solid var(--paper);
-  box-shadow: 0 0 0 1px var(--ink);
-}
-
-.at-range input:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 1px var(--ink), 0 0 0 6px var(--accent-soft), 0 0 0 7px var(--accent);
-}
-
-.at-out {
-  display: inline-block;
-  min-width: 1.2em;
-  margin-left: 12px;
-  font: 400 1.6rem/1 var(--display);
-  color: var(--accent);
-}
-
-tr.moved .at-out {
-  color: var(--ink);
-}
-
-.at-was {
-  display: inline-block;
-  margin-left: 8px;
-  font-size: .72rem;
-  font-weight: 500;
-  color: var(--accent);
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity .25s, transform .35s var(--ease);
-}
-
-tr.moved .at-was {
-  opacity: 1;
-  transform: none;
-}
-
-.at-ws {
-  width: 110px;
-  position: relative;
-}
-
-.at-ws output {
-  font: 400 1.6rem/1 var(--display);
-}
-
-.at-wbar {
-  display: block;
-  height: 3px;
-  margin: 0 0 6px auto;
-  width: 60px;
-  background: var(--accent);
-  border-radius: 2px;
-  transform-origin: 100% 50%;
-  transform: scaleX(var(--w, 0));
-  transition: transform .45s var(--ease);
-}
-
-tr.moved .at-wbar {
-  background: var(--ink);
-}
-
-.at-z10 tfoot th,
-.at-z10 tfoot td {
-  border-top: 1px solid var(--ink);
-  border-bottom: 0;
-  padding-top: 18px;
-}
-
-.at-z10 tfoot th {
-  font: 400 1.5rem/1 var(--display);
-}
-
-.at-sum {
-  font-size: .86rem;
-  color: var(--mute);
-}
-
-.at-sum b {
-  font: 400 2.2rem/1 var(--display);
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.at-score.moved .at-sum b {
-  color: var(--ink);
-}
-
-/* ===== Strona główna: wynik w panelu rozdziału ===== */
-
-.at-res {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-}
-
-.at-res svg {
-  width: 40px;
-  height: 40px;
-}
-
-.at-res-track {
-  fill: none;
-  stroke: var(--line);
-  stroke-width: 5;
-}
-
-.at-res-arc {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 5;
-  stroke-linecap: round;
-}
-
-.at-res b {
-  font: 400 2.3rem/1 var(--display);
-  font-weight: 400;
-}
-
-.at-res span {
-  font: 400 1.2rem/1 var(--display);
-  color: var(--mute);
-}
-
 /* ===== Strona główna: warstwa mapy (galerie, konkurenci, Sinsay) ===== */
 
 .at-l-pin .dot {
@@ -1832,23 +2213,6 @@ tr.moved .at-wbar {
   animation: ping 1.8s var(--ease);
 }
 
-.layer .at-l-gap {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.2;
-  stroke-dasharray: 4 5;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(.6);
-  transition: opacity .8s var(--d), transform 1.2s var(--ease) var(--d);
-}
-
-.layer.on .at-l-gap {
-  opacity: .8;
-  transform: none;
-}
-
 .at-l-zoom {
   fill: none;
   stroke: var(--ink);
@@ -1890,21 +2254,12 @@ tr.moved .at-wbar {
     gap: 28px 36px;
   }
 
-  .at-value {
-    width: 250px;
+  .at-stage {
+    gap: 0 32px;
   }
 
-  .at-range {
-    width: 160px;
-  }
-
-  .at-mini {
-    width: 110px;
-    height: 110px;
-  }
-
-  .at-dock-num b {
-    font-size: 3rem;
+  .at-rev-list li {
+    grid-template-columns: 180px minmax(0, 1fr) 130px;
   }
 }
 
@@ -1973,21 +2328,176 @@ tr.moved .at-wbar {
     grid-column: 1;
   }
 
-  .at-groups-svg {
-    margin-inline: -6px;
-    width: calc(100% + 12px);
+  /* przychody: nazwa nad paskami */
+  .at-rev-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
-  .at-axis-label {
-    font-size: 17px;
+  .at-rev-n {
+    grid-column: 1 / -1;
   }
 
-  .at-grp-l {
-    font-size: 21px;
+  .at-answer-t b {
+    font-size: 1.45rem;
   }
 
-  .at-grp-n {
-    font-size: 34px;
+  .at-forces {
+    gap: 4px 2px;
+  }
+
+  .at-forces a {
+    width: 66px;
+  }
+
+  .at-forces svg {
+    width: 50px;
+    height: 50px;
+  }
+
+  .at-forces-wide a {
+    width: 66px;
+  }
+
+  .at-forces-wide svg {
+    width: 54px;
+    height: 54px;
+  }
+
+  .at-forces-home a {
+    width: 58px;
+  }
+
+  .at-forces-home svg {
+    width: 42px;
+    height: 42px;
+  }
+
+  /* mapa grup: rysunek nad tekstem kroku, rysunek ok. 55% skali, więc większe napisy */
+  .at-map {
+    margin-top: 80px;
+  }
+
+  .at-rules {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .at-story {
+    height: calc(100vh - var(--nav) + var(--steps, 8) * 50vh);
+    margin-top: 28px;
+  }
+
+  .at-stage {
+    width: calc(100% - 40px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0;
+  }
+
+  .at-stage-fig {
+    height: auto;
+    padding: 8px 0 0;
+  }
+
+  .at-fig-cap {
+    margin-bottom: 2px;
+    font-size: .72rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .at-map-svg {
+    max-height: 47vh;
+    margin-inline: auto;
+  }
+
+  .at-stage-side {
+    padding: 6px 0 12px;
+  }
+
+  .at-stepb {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 6px;
+    font-size: .9rem;
+  }
+
+  .at-copy {
+    margin-top: 10px;
+  }
+
+  .at-step h3,
+  .at-gcard h3 {
+    font-size: 1.45rem;
+  }
+
+  .at-step p {
+    margin-top: 6px;
+    font-size: .88rem;
+    line-height: 1.5;
+  }
+
+  .at-step .at-step-small {
+    font-size: .8rem;
+  }
+
+  .at-static .at-stage {
+    width: calc(100% - 40px);
+  }
+
+  .at-tick-t {
+    font-size: 22px;
+  }
+
+  .at-axis-t {
+    font-size: 19px;
+  }
+
+  .at-pt-letter {
+    font-size: 22px;
+  }
+
+  .at-pt-dot {
+    r: 7.5px;
+  }
+
+  .at-grp-tag {
+    font-size: 28px;
+  }
+
+  .at-area-t {
+    font-size: 19px;
+  }
+
+  .at-barrier-t {
+    font-size: 15px;
+  }
+
+  .at-sinsay-t {
+    font-size: 28px;
+  }
+
+  .at-sinsay-future {
+    font-size: 16px;
+  }
+
+  /* firmy na mapie: grupa, cena i asortyment w jednym rzędzie, reszta pod spodem */
+  table.at-firms tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px 10px;
+  }
+
+  table.at-firms tbody th {
+    grid-column: 1 / -1;
+    min-width: 0;
+    font: 400 1.1rem/1.25 var(--display);
+  }
+
+  table.at-firms td:nth-of-type(n + 4) {
+    grid-column: 1 / -1;
   }
 
   /* czarny pas: krzyż nad panelem */
@@ -2024,12 +2534,12 @@ tr.moved .at-wbar {
   }
 
   .at-core-label,
-  .at-core-max {
+  .at-core-sub {
     font-size: 20px;
   }
 
-  .at-core-who {
-    font-size: 16px;
+  .at-core-word {
+    font-size: 36px;
   }
 
   /* panel pod krzyżem: odstęp od podpisu „Substytuty” */
@@ -2112,174 +2622,9 @@ tr.moved .at-wbar {
   .at-online div {
     grid-template-columns: 1fr 56px 92px;
   }
-
-  /* Z.10: wiersz kryterium jako blok, dok przyklejony do dołu ekranu */
-  .sec.at-score {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .at-dock {
-    order: 2;
-    position: sticky;
-    top: auto;
-    bottom: calc(10px + env(safe-area-inset-bottom));
-    z-index: 5;
-    align-self: stretch; /* podkładka na całą szerokość treści, nie węższa od wierszy pod nią */
-    margin-inline: -6px;
-    display: grid;
-    grid-template-columns: 52px 1fr auto;
-    align-items: center;
-    gap: 2px 12px;
-    margin-top: 24px;
-    padding: 8px 10px 8px 12px;
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    background: color-mix(in srgb, var(--paper) 96%, transparent);
-    -webkit-backdrop-filter: saturate(1.6) blur(14px);
-    backdrop-filter: saturate(1.6) blur(14px);
-  }
-
-  .at-mini {
-    width: 52px;
-    height: 52px;
-  }
-
-  .at-dock-num {
-    font-size: 1rem;
-  }
-
-  .at-dock-num b {
-    font-size: 2.2rem;
-  }
-
-  .at-dock-who {
-    font-size: .7rem;
-    line-height: 1.3;
-  }
-
-  .at-reset {
-    padding: 0 12px;
-    font-size: .74rem;
-    max-width: 118px;
-    line-height: 1.15;
-  }
-
-  .at-z10 thead {
-    display: none;
-  }
-
-  .at-z10 tr {
-    display: grid;
-    grid-template-columns: 26px 1fr auto;
-    grid-template-areas:
-      "lp name weight"
-      ".  value sum";
-    gap: 2px 8px;
-    align-items: center;
-    padding: 14px 0 10px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .at-z10 th,
-  .at-z10 td {
-    display: block;
-    padding: 0;
-    border: 0;
-  }
-
-  .at-z10 .at-lp {
-    grid-area: lp;
-    align-self: start;
-    width: auto;
-    text-align: left;
-    padding-top: 2px;
-  }
-
-  .at-z10 tbody th {
-    grid-area: name;
-  }
-
-  .at-z10 .at-weight {
-    grid-area: weight;
-    align-self: start;
-    width: auto;
-    text-align: right;
-  }
-
-  .at-wdots {
-    display: none;
-  }
-
-  .at-wlabel {
-    display: inline;
-    font: 400 .7rem/1 var(--text);
-    color: var(--mute);
-  }
-
-  .at-wnum {
-    font-size: 1.1rem;
-  }
-
-  .at-z10 .at-value {
-    grid-area: value;
-    width: auto;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-
-  .at-range {
-    flex: 1;
-    width: auto;
-    min-width: 150px;
-  }
-
-  .at-out {
-    margin-left: 10px;
-  }
-
-  .at-was {
-    flex-basis: 100%;
-    margin: 0;
-  }
-
-  .at-z10 .at-ws {
-    grid-area: sum;
-    width: auto;
-  }
-
-  .at-wbar {
-    width: 40px;
-  }
-
-  .at-z10 tfoot tr {
-    grid-template-areas: "lp name sum";
-    border: 0;
-    border-top: 1px solid var(--ink);
-  }
-
-  .at-z10 tfoot td:first-child {
-    grid-area: lp;
-  }
-
-  .at-z10 tfoot th {
-    grid-area: name;
-    border: 0;
-  }
-
-  .at-z10 tfoot td:nth-child(3),
-  .at-z10 tfoot td:nth-child(4) {
-    display: none;
-  }
-
-  .at-z10 tfoot .at-sum {
-    grid-area: sum;
-    border: 0;
-  }
 }
 
-/* ===== Druk: wszystkie panele sił widoczne ===== */
+/* ===== Druk: wszystkie panele sił widoczne, mapa grup gotowa ===== */
 
 @media print {
   .at-band {
@@ -2291,9 +2636,27 @@ tr.moved .at-wbar {
     display: block;
   }
 
-  .at-dock,
   .at-back,
-  .at-years {
+  .at-years,
+  .at-steps,
+  .at-gback {
     display: none;
+  }
+
+  .at-story {
+    height: auto;
+  }
+
+  .at-stage {
+    position: static;
+    height: auto;
+  }
+
+  .at-step[hidden] {
+    display: block;
+  }
+
+  .at-copy {
+    overflow: visible;
   }
 }

@@ -159,11 +159,22 @@ function createBrandStory(view) {
   }
 
   const counter = findOne(".cnt b", section);
-  let litWords = -1;
-  let litDots = -1;
+  let litWords = 0;
+  let litDots = 0;
+
+  /* Przełącza klasę tylko elementów między starą a nową liczbą zapalonych
+     (przy scrollu to zwykle kilka sztuk, nie wszystkie 270 kropek). */
+  function lightRange(items, from, to, apply) {
+    const first = Math.min(from, to);
+    const last = Math.max(from, to);
+    for (let index = first; index < last; index++) {
+      apply(items[index], index < to);
+    }
+  }
 
   function update() {
-    if (section.offsetParent === null) {
+    updateQueued = false;
+    if (P.current !== "pestel") {
       return; // widok ukryty
     }
     const box = section.getBoundingClientRect();
@@ -172,15 +183,14 @@ function createBrandStory(view) {
 
     const wordCount = Math.round(Math.min(1, progress / 0.7) * words.length);
     if (wordCount !== litWords) {
-      words.forEach((word, index) => word.classList.toggle("on", index < wordCount));
+      lightRange(words, litWords, wordCount, (word, on) => word.classList.toggle("on", on));
       litWords = wordCount;
     }
 
     const dotProgress = Math.min(1, Math.max(0, (progress - 0.05) / 0.85));
     const dotsOn = Math.round(dotProgress * dotCount);
     if (dotsOn !== litDots) {
-      fillOrder.forEach((dot, index) => {
-        const on = index < dotsOn;
+      lightRange(fillOrder, litDots, dotsOn, (dot, on) => {
         dot.classList.toggle("on", on);
         dot.classList.toggle("hot", on && marketDots.has(dot));
       });
@@ -189,7 +199,14 @@ function createBrandStory(view) {
     }
   }
 
-  addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+  // scroll zbiera się do jednej aktualizacji na klatkę (jak updateBar w core.js)
+  let updateQueued = false;
+  addEventListener("scroll", () => {
+    if (!updateQueued && P.current === "pestel") {
+      updateQueued = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
   return { update };
 }
 

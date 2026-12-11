@@ -1,35 +1,35 @@
 # HANDOFF: Sinsay w Czarnogórze, panel analiz
 
-Stan na 27.11.2026, ok. 13:20. Zasady projektu i struktura plików są w `CLAUDE.md`.
+Stan na 11.12.2026. Zasady projektu i struktura plików są w `CLAUDE.md`.
 
 ## Co jest zrobione
-- `sinsay-czarnogora.html` (ok. 990 KB, jeden plik z czcionkami): panel z czterema widokami, składany przez `python _src/build.py` ze źródeł w `_src/`. Wyniku nie edytować ręcznie.
-- Strona główna: tytuł i lista rozdziałów po lewej, mapa Czarnogóry po prawej; wybrany rozdział zmienia warstwę mapy. Rejestr rozdziałów w `_src/js/registry.js`, układ mieści 3–8 pozycji.
-- 01 PESTEL: przeniesiony w całości ze starej strony. Tabela „Scenariusze pierwszego sezonu” zastąpiona przejściem do rozdziału 02.
-- 02 Scenariusze: metoda stanów otoczenia, 4 scenariusze, 20 trendów w 6 sferach, przełącznik przerysowujący cały widok, sekcja „Metoda” z uzasadnieniem rodzaju, modelu i liczby. Dane: `_src/dane/scenariusze.md`.
-- 03 Atrakcyjność: krzyż pięciu sił, tablica 15 kryteriów z suwakami (ocena własna 86/150), tablica firm, mapa grup strategicznych. Dane: `_src/dane/porter.md`.
-- Kod przeformatowany na czytelny. `sinsay-pestel.html` to nietknięta kopia sprzed panelu.
-
-## Poprawki po przeglądzie krytycznym (zrobione, zgłoszone przez agenta)
-- Jeden rozmiar tytułów sekcji we wszystkich rozdziałach: zmienna `--sec-title-size` w `css/core.css` (ok. 74 px na komputerze, ok. 32 px w 390 px). Skrócone tytuły: „Otoczenie społeczne” (było „społeczno-kulturowe”) i „Ocena atrakcyjności” (było „Schemat oceny atrakcyjności sektora”).
-- Strona główna: podpisy warstw mapy z marginesem, na telefonie pod mapą; etykiety miast odsunięte od okręgów i brzegu.
-- Atrakcyjność na 390 px: krzyż mieści „Nabywcy”, czytelne osie wykresu udziałów, dok na całą szerokość.
-- Pasek górny ma pełne białe tło. Opis rozdziału 02 poprawiony (cztery scenariusze, lata 2027–2029). „Ocena własna” wszędzie poza suwakami. Literówki, marginesy, długie linie w kodzie.
-- Sprawdzone automatycznie: build, czysta konsola w 4 widokach, zrzuty map i Atrakcyjności. Nie obejrzane na zrzucie: „Pozostałe rozdziały” po ostatniej zmianie (zmiana `.row::before` dotyczy też listy w hero PESTEL).
+- `sinsay-czarnogora.html` (ok. 1,04 MB, jeden plik z czcionkami): strona główna z mapą i trzy rozdziały. Składa się przez `python _src/build.py` ze źródeł w `_src/`. Wyniku nie edytować ręcznie. Zmiany nie są commitowane (repozytorium git istnieje).
+- 01 PESTEL, 02 Scenariusze (4 stany otoczenia, 20 trendów): bez zmian merytorycznych od 27.11.
+- 03 Atrakcyjność, przebudowana 11.12 pod polecenie zaliczeniowe („analiza wg Portera oraz jedna mapa grup strategicznych wg przykładów, bez punktowej oceny ze s. 213”):
+  - usunięta tablica Z.10, suwaki i wynik 86/150 ze wszystkich miejsc (sprawdzone wyszukiwaniem w wyniku: 0 trafień);
+  - werdykt to profil pięciu sił: nowi konkurenci średnia, substytuty średnia, dostawcy 2,4/5, nabywcy 2,25/5, rywalizacja średnia; hero „Tak, w skromnej skali.”;
+  - mapa grup strategicznych (rys. Z.3): osie cena produktów × szerokość asortymentu w skali 0–5, 18 punktów firm a–r, siedem kół, przypięty pas budujący mapę krokami 4–10 Załącznika 4, karta grupy z oceną z kroku 9;
+  - Tablica Z.9 z przychodami czterech spółek 2024–2025 (Inditex Montenegro, BDS.ME, Fashion Company, Donator), udziały „bd.”;
+  - korekty faktów: Inditex działa przez spółkę-córkę; New Yorker jest już w Bijelo Polje i Radanovićiach.
+- Dane: `_src/dane/porter.md`, `_src/dane/mapa-grup.md` (źródła MAPA-S1..S18), `_src/dane/scenariusze.md`.
+- Płynność: animacje i timery stoją poza ekranem i w ukrytych widokach (`P.watchVisible`, `P.isOnScreen` w `js/core.js`), scroll scalany do jednej klatki.
 
 ## Otwarte
-- Mapa w hero rozdziału PESTEL: podpis „Radanovići” dotyka brzegu. Wykresy 720 px w PESTEL i Scenariuszach mają na telefonie drobne osie (poprawiony tylko wykres udziałów w Atrakcyjności).
-- Wydajność na słabszych telefonach (wdrożono tylko puls stolicy w PESTEL): zatrzymywać animacje i timery poza ekranem i w ukrytych widokach, scalać zdarzenia scroll i ruch suwaków do jednej klatki, odciążyć wejście tarczy 1000 kropek.
-- Porter: udziały rynkowe i liczby sklepów konkurentów to „bd.”; listy najemców galerii ze słabych źródeł.
-- Scenariusze: metoda opisana za trzema opracowaniami, nie za samym podręcznikiem Gierszewskiej i Romanowskiej. Porównać kroki z książką.
-- PESTEL: PKB per capita PPP, Gini i DNB porównać z Bankiem Światowym.
+- Mapa grup: koło 1A (Zara, Mango) nie obejmuje swoich punktów, bo jest małe (2 sklepy) i stoi między nimi. Do decyzji: większe koło, elipsa albo przesunięcie.
+- Mapa grup: tor przewijania ok. 5 ekranów (`55vh` na krok); tablica firm na telefonie ok. 4300 px, do zwinięcia w `<details>`.
+- Rozdziału 03 po przebudowie nie przeglądał krytyk. Do sprawdzenia znaczniki ocena własna / szacunek własny w kartach grup.
+- Słabe dane: ceny i liczba działów to ocena własna (koszyka cen nie zmierzono), liczby sklepów z katalogu firm i list galerii, tożsamość BDS.ME i Donator nieznana, sklepy New Yorkera bez potwierdzenia na stronie marki.
+- Scenariusze: metoda opisana za trzema opracowaniami, nie za podręcznikiem Gierszewskiej i Romanowskiej.
+- PESTEL: PKB per capita PPP, Gini i DNB porównać z Bankiem Światowym; drobne osie wykresów na telefonie.
+- `prefers-reduced-motion` niesprawdzone w przeglądarce po zmianach płynności.
 
 ## Decyzje właściciela
 - Mapa-scena jako strona główna, rozdziałów będzie więcej (co tydzień nowy temat).
-- 4 scenariusze stanów otoczenia; krzyż Portera na żywo z suwakami; jeden plik HTML.
-- Kod czytelny, bez minifikacji. Bez zamykania procesów na komputerze bez prośby.
+- 4 scenariusze stanów otoczenia. Porter bez oceny punktowej. Jedna mapa grup: cena × szerokość asortymentu, budowana krok po kroku.
+- Wielkość kół: prawdziwe udziały, a gdy ich brak, liczba sklepów opisana jako szacunek własny.
+- Jeden plik HTML, kod czytelny, bez minifikacji. Bez zamykania procesów na komputerze bez prośby.
 
 ## Co sprawdzić na telefonie
-- Przełączanie rozdziałów (arkusz od dołu), pinezki na mapie, płynność animacji.
-- Scenariusze: przełącznik 2×2, drganie strun, czytelność mapy.
-- Atrakcyjność: suwaki pod palcem, przyklejony dok, czytelność krzyża.
+- Mapa grup: przypięta scena w Safari (chowający się pasek), przewijanie karty grupy, czytelność liter a–r.
+- Krzyż pięciu sił i hero rozdziału 03 po przebudowie.
+- Przełączanie rozdziałów, pinezki na mapie, płynność w Scenariuszach.

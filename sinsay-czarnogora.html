@@ -453,6 +453,13 @@ sup a:hover, sup a.on {
   animation: orbit 9s linear infinite;
 }
 
+/* Hero poza kadrem (klasę ustawia core.js): nieskończone pętle (orbita, puls
+   stolicy) stoją, żeby nie malować tego, czego nie widać. */
+.js .ready .off-screen .ic .sat,
+.js .ready .off-screen .map .cap .halo {
+  animation-play-state: paused;
+}
+
 @keyframes orbit {
   to {
     transform: rotate(360deg);
@@ -2574,7 +2581,7 @@ html[data-view="home"] .bar {
    ---------------------------------------------------------------- */
 
 /* =====================================================================
-   Rozdział 03: Atrakcyjność (analiza sektora wg Portera)
+   Rozdział 03: Atrakcyjność (analiza sektora wg Portera i mapa grup)
    Kolory wyłącznie z tokenów core.css. Odcienie na czarnym pasie są
    mieszanką --paper i --ink (color-mix), nie nowymi barwami.
    ===================================================================== */
@@ -2646,36 +2653,8 @@ html[data-view="home"] .bar {
   fill: var(--accent);
 }
 
-.at-ic .at-ic-track {
-  fill: none;
-  stroke: var(--line);
-  stroke-width: 6;
-}
-
-.at-ic .at-ic-score {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-dasharray: 86 150;
-}
-
-.at-ic .at-ic-core {
-  fill: var(--ink);
-}
-
 .at-ic .at-ic-sun {
   fill: var(--accent);
-}
-
-/* Wyjątek od transform/opacity: łuk ikony rysuje się przez stroke-dashoffset. */
-.js .at-ic .at-ic-score {
-  stroke-dashoffset: 86;
-  transition: stroke-dashoffset 1.4s .5s var(--ease);
-}
-
-.js .ready .at-ic .at-ic-score {
-  stroke-dashoffset: 0;
 }
 
 .js .at-ic .at-ic-room,
@@ -3052,114 +3031,798 @@ html[data-view="home"] .bar {
   color: var(--accent);
 }
 
-/* ===== A: Mapa grup strategicznych ===== */
+/* ===== Profil pięciu sił (hero, wniosek, strona główna) =====
+   Każda siła na swojej skali: różowe łuki to wynik, szare to reszta skali. */
 
-.at-groups {
-  margin: 28px 0 0;
+.at-answer {
+  margin-top: 30px;
+}
+
+.at-answer-t {
+  max-width: 46ch;
+  font-size: .98rem;
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.at-answer-t b {
+  display: block;
+  margin-bottom: 4px;
+  font: 400 1.7rem/1.1 var(--display);
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+
+.js .at-hero .at-answer {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .9s .5s var(--ease), transform .9s .5s var(--ease);
+}
+
+.js .ready .at-hero .at-answer {
+  opacity: 1;
+  transform: none;
+}
+
+.at-forces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.at-forces a {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 74px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.at-forces svg {
+  width: 56px;
+  height: 56px;
+  overflow: visible;
+  transition: transform .35s var(--ease);
+}
+
+.at-forces a:hover svg,
+.at-forces a:focus-visible svg {
+  transform: translateY(-3px);
+}
+
+.at-fs {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.at-fs-on {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.at-fs-num {
+  font: 400 17px var(--display);
+  fill: var(--ink);
+}
+
+.at-fs-word {
+  font: 400 15px var(--display);
+  fill: var(--ink);
+}
+
+.at-fs-label {
+  font-size: .72rem;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.at-forces a:hover .at-fs-label {
+  color: var(--accent);
+}
+
+/* łuki zapalają się po kolei: siła po sile, odcinek po odcinku */
+.js .at-hero .at-fs-on,
+.js .at-forces-wide .at-fs-on {
+  opacity: 0;
+  transition: opacity .5s;
+  transition-delay: calc(.8s + var(--i) * .12s + var(--k, 0) * .08s);
+}
+
+.js .ready .at-hero .at-fs-on,
+.js .at-forces-wide.in .at-fs-on {
+  opacity: 1;
+}
+
+.at-forces-wide {
+  margin-top: 30px;
+  gap: 10px 26px;
+}
+
+.at-forces-wide a {
+  width: 92px;
+}
+
+.at-forces-wide svg {
+  width: 72px;
+  height: 72px;
+}
+
+.at-forces-wide .at-fs-label {
+  font-size: .8rem;
+}
+
+.at-forces-home {
+  margin: 0;
+  gap: 2px 6px;
+}
+
+.at-forces-home a {
+  width: 62px;
+}
+
+.at-forces-home svg {
+  width: 46px;
+  height: 46px;
+}
+
+.at-forces-home .at-fs-on {
+  animation: at-fade-in .5s backwards;
+  animation-delay: calc(.15s + var(--i) * .1s + var(--k, 0) * .06s);
+}
+
+@keyframes at-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ===== A: Tablica Z.9, przychody czterech spółek ===== */
+
+.at-z9 td.y.v {
+  font: 400 1.25rem/1 var(--display);
+}
+
+.at-z9 tr.at-sumrow th,
+.at-z9 tr.at-sumrow td {
+  border-top: 1px solid var(--ink);
+}
+
+.at-rev {
+  margin: 44px 0 0;
   padding-top: 16px;
   border-top: 1px solid var(--ink);
 }
 
-.at-groups-svg {
+.at-rev figcaption {
+  font: 400 1.3rem/1.2 var(--display);
+}
+
+.at-rev figcaption small {
+  margin-left: 8px;
+  font: 400 .78rem/1 var(--text);
+  color: var(--mute);
+}
+
+.at-rev-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.at-rev-list li {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 148px;
+  gap: 4px 20px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.at-rev-n b {
+  display: block;
+  font: 400 1.2rem/1.1 var(--display);
+  font-weight: 400;
+}
+
+.at-rev-n small {
+  font-size: .74rem;
+  color: var(--mute);
+}
+
+.at-rev-bars {
+  display: grid;
+  gap: 4px;
+}
+
+.at-rev-bars i {
+  display: block;
+  height: 10px;
+  border-radius: 2px;
+  transform-origin: 0 50%;
+}
+
+.at-rev-bars .y24 {
+  width: calc(var(--a) * 100%);
+  border: 1.5px solid var(--ink);
+}
+
+.at-rev-bars .y25 {
+  width: calc(var(--b) * 100%);
+  background: var(--accent);
+}
+
+.at-rev-v {
+  font-size: .86rem;
+  color: var(--mute);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.at-rev-v b {
+  font: 400 1.5rem/1 var(--display);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.at-rev-v em {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+  font-size: .78rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.js .at-rev .at-rev-bars i {
+  transform: scaleX(0);
+  transition: transform 1s var(--ease);
+  transition-delay: calc(var(--i) * .1s);
+}
+
+.js .at-rev .at-rev-bars .y25 {
+  transition-delay: calc(.25s + var(--i) * .1s);
+}
+
+.js .at-rev.in .at-rev-bars i {
+  transform: none;
+}
+
+/* ===== Mapa grup strategicznych: nagłówek i skale ===== */
+
+.at-map {
+  margin-top: 120px;
+}
+
+.at-map-head h2 {
+  font-size: var(--sec-title-size);
+  line-height: .95;
+  white-space: nowrap;
+}
+
+.at-map-head .lede {
+  max-width: 66ch;
+}
+
+.at-rules {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 28px 56px;
+  margin-top: 40px;
+}
+
+.at-rule-t {
+  font-size: .8rem;
+  color: var(--mute);
+}
+
+.at-rule-t b {
+  display: block;
+  margin-bottom: 2px;
+  font: 400 1.25rem/1.1 var(--display);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.at-rule-price {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+}
+
+.at-rule-price li {
+  padding: 8px 6px 0 8px;
+  border-left: 1px solid var(--line);
+}
+
+.at-rule-price li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.at-rule-price b {
+  display: block;
+  font: 400 1.6rem/1 var(--display);
+  font-weight: 400;
+}
+
+.at-rule-price span {
+  font-size: .72rem;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.at-rule-depts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.at-rule-depts li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: .76rem;
+}
+
+.at-rule-depts b {
+  font: 400 .95rem/1 var(--display);
+  font-weight: 400;
+  color: var(--accent);
+}
+
+/* ===== Mapa grup strategicznych: przypięta scena =====
+   .at-story daje długość przewijania (liczba kroków × 55vh), .at-stage stoi
+   przyklejony pod paskiem. Nad sceną nic nie może mieć overflow: hidden. */
+
+.at-story {
+  position: relative;
+  height: calc(100vh - var(--nav) + var(--steps, 8) * 55vh);
+  margin-top: 40px;
+}
+
+.at-stage {
+  position: sticky;
+  top: var(--nav);
+  height: calc(100vh - var(--nav));
+  width: min(var(--w), calc(100% - 64px));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr);
+  gap: 0 56px;
+  align-items: center;
+}
+
+.at-stage-fig {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+  padding: 18px 0;
+}
+
+.at-fig-cap {
+  margin-bottom: 8px;
+  font-size: .8rem;
+  color: var(--mute);
+}
+
+.at-fig-cap .at-tag {
+  font-size: 1em;
+  vertical-align: 0;
+  color: var(--ink);
+}
+
+.at-map-svg {
   display: block;
   width: 100%;
   height: auto;
+  max-height: calc(100vh - var(--nav) - 80px);
   overflow: visible;
+}
+
+.at-stage-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 100%;
+  padding: 28px 0;
+}
+
+.at-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.at-stepb {
+  min-width: 42px;
+  height: 42px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--mute);
+  font: 400 1rem/1 var(--display);
+  cursor: pointer;
+  transition: background .25s, color .25s, border-color .25s, transform .35s var(--ease);
+}
+
+.at-stepb.done {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.at-stepb[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.at-stepb:hover {
+  transform: translateY(-2px);
+}
+
+.at-copy {
+  min-height: 0;
+  margin-top: 24px;
+  overflow-y: auto;
+}
+
+.at-step h3,
+.at-gcard h3 {
+  font: 400 2.1rem/1.05 var(--display);
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+
+.at-step p {
+  max-width: 46ch;
+  margin-top: 14px;
+  font-size: .98rem;
+  line-height: 1.6;
+}
+
+.at-step .at-step-small {
+  font-size: .84rem;
+  color: var(--mute);
+}
+
+.at-step.at-in,
+.at-gcard.at-in {
+  animation: at-panel-in .55s var(--ease);
+}
+
+/* Tryb statyczny (reduce motion, niski ekran): bez przypięcia, gotowa mapa. */
+.at-static .at-story {
+  height: auto;
+}
+
+.at-static .at-stage {
+  position: static;
+  height: auto;
+  padding: 24px 0;
+}
+
+.at-static .at-map-svg {
+  max-height: none;
+}
+
+.at-static .at-copy {
+  overflow: visible;
+}
+
+/* ===== Mapa grup strategicznych: rysunek ===== */
+
+.at-grid {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
 }
 
 .at-axis {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 1.2;
+  stroke-width: 1.4;
 }
 
-.at-axis-label {
-  font: 400 12px var(--text);
+.at-tick-t {
+  font: 400 15px var(--display);
   fill: var(--mute);
 }
 
-.at-axis-label.strong {
+.at-axis-t {
+  font: 500 13px var(--text);
   fill: var(--ink);
-  font-weight: 500;
 }
 
-.at-grp-drift {
-  transition: transform 2.4s var(--ease);
+/* warstwa kroku: ukryta i nieklikalna, dopóki krok jej nie włączy */
+.at-ml {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .6s var(--ease), visibility 0s .6s;
 }
 
-.at-grp {
+.at-ml.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .6s var(--ease), visibility 0s;
+}
+
+.at-cut {
+  fill: var(--fog);
+}
+
+/* krok 5: punkty firm */
+.at-pt,
+.at-cloud {
   cursor: pointer;
-  outline: none;
+  transition: opacity .3s;
+}
+
+.at-pt-dot {
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: 2;
   transform-box: fill-box;
   transform-origin: center;
+  transform: scale(0);
+  transition: transform .7s var(--spring), fill .3s;
+  transition-delay: var(--d);
 }
 
-.at-grp ellipse {
-  fill: var(--fog);
-  stroke: var(--ink);
-  stroke-width: 1.2;
-  transition: fill .3s, stroke .3s;
+.at-ml-points.is-on .at-pt-dot {
+  transform: none;
 }
 
-.at-grp text {
-  font-family: var(--display);
+.at-pt-dot.go {
+  animation: at-blink .9s var(--ease);
+}
+
+@keyframes at-blink {
+  40% {
+    transform: scale(1.6);
+  }
+}
+
+.at-pt-letter {
+  font: italic 400 15px var(--text);
   fill: var(--ink);
   pointer-events: none;
 }
 
-.at-grp-n {
-  font-size: 30px;
+.at-cloud-dot {
+  fill: var(--mute);
+  transition: transform 1.6s var(--ease), fill .3s;
 }
 
-.at-grp-l {
-  font-size: 16px;
-}
-
-.at-grp.at-gap ellipse {
-  fill: none;
-  stroke: var(--accent);
-  stroke-dasharray: 6 6;
-}
-
-.at-grp.at-gap text {
+.at-pt.on .at-pt-dot,
+.at-cloud.on .at-cloud-dot {
   fill: var(--accent);
-  font-size: 18px;
 }
 
-.at-grp:hover ellipse,
-.at-grp:focus-visible ellipse {
+.has-on .at-pt:not(.on),
+.has-on .at-cloud:not(.on) {
+  opacity: .35;
+}
+
+/* krok 6: koła grup (pole = liczba sklepów) */
+.at-grp {
+  cursor: pointer;
+  outline: none;
+  transition: opacity .3s;
+}
+
+.at-grp-disc {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(.4);
+  opacity: 0;
+  transition: transform .9s var(--spring), opacity .6s;
+  transition-delay: calc(var(--i) * .09s);
+}
+
+.at-ml-groups.is-on .at-grp-disc {
+  transform: none;
+  opacity: 1;
+}
+
+.at-grp-disc.go {
+  animation: at-breathe 1.4s var(--ease);
+}
+
+@keyframes at-breathe {
+  45% {
+    transform: scale(1.04);
+  }
+}
+
+.at-grp-c {
+  fill: var(--ink);
+  fill-opacity: .06;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  transition: stroke .3s, fill .3s, fill-opacity .3s;
+}
+
+.at-grp.unknown .at-grp-c {
+  fill-opacity: 0;
+  stroke-dasharray: 5 5;
+}
+
+.at-grp:hover .at-grp-c,
+.at-grp:focus-visible .at-grp-c {
   stroke: var(--accent);
 }
 
-.at-grp.on ellipse {
-  fill: var(--accent-soft);
+.at-grp:focus-visible .at-grp-c {
+  stroke-width: 2.4;
+}
+
+.at-grp.on .at-grp-c {
+  fill: var(--accent);
+  fill-opacity: .12;
   stroke: var(--accent);
+  stroke-width: 2.4;
+}
+
+.has-on .at-grp:not(.on) {
+  opacity: .45;
+}
+
+.at-spoke {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+  opacity: .45;
+}
+
+.at-grp-tag {
+  font: 400 20px var(--display);
+  fill: var(--ink);
+  pointer-events: none;
+}
+
+.at-grp.on .at-grp-tag {
+  fill: var(--accent);
+}
+
+/* krok 9: dzisiejsze koła bledną, grupa 3 się rozpada */
+.at-map-svg[data-state="5"] .at-ml-groups.is-on .at-grp-disc {
+  opacity: .5;
+}
+
+.at-map-svg[data-state="5"] .at-grp.dissolve .at-grp-c,
+.at-map-svg[data-state="7"] .at-grp.dissolve .at-grp-c {
+  fill-opacity: 0;
+  stroke-dasharray: 2 6;
+}
+
+/* krok 7: obszar korzyści strategicznych (kreskowany jak na rys. Z.3) */
+.at-area {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  transition: transform 1s var(--ease);
+}
+
+.at-ml-area.is-on .at-area {
+  transform: none;
+}
+
+.at-area-fill {
+  fill: url(#at-hatch);
+}
+
+.at-hatch-line {
+  stroke: var(--ink);
+  stroke-width: 1;
+  opacity: .35;
+}
+
+.at-area-edge {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+}
+
+.at-area-t {
+  font: 400 15px var(--text);
+  fill: var(--ink);
+}
+
+.at-area-arrow {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+
+/* krok 8: bariera rośnie od lewego górnego końca */
+.at-barrier {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+  transform: scale(0);
+  transition: transform 1.1s var(--ease);
+}
+
+.at-ml-barrier.is-on .at-barrier {
+  transform: none;
+}
+
+.at-barrier-line {
+  fill: none;
+  stroke: var(--ink);
   stroke-width: 2;
 }
 
-.at-sinsay {
-  cursor: pointer;
-  outline: none;
+.at-barrier-t {
+  font: 400 14px var(--text);
+  fill: var(--ink);
 }
 
-.at-sinsay text {
-  font: 400 20px var(--display);
-  fill: var(--accent);
+/* krok 9: położenia ok. 2030 r. */
+.at-ghost {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
 }
 
+.at-move,
+.at-move-head {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.at-ml-future .at-ghost,
+.at-ml-future .at-move,
+.at-ml-future .at-move-head {
+  opacity: 0;
+  transition: opacity .6s .3s;
+}
+
+.at-ml-future.is-on .at-ghost,
+.at-ml-future.is-on .at-move,
+.at-ml-future.is-on .at-move-head {
+  opacity: 1;
+}
+
+/* krok 10: Sinsay */
 .at-sinsay-dot {
   fill: var(--accent);
   stroke: var(--paper);
   stroke-width: 3;
   transform-box: fill-box;
   transform-origin: center;
-  transition: transform .35s var(--ease);
+  transform: scale(0);
+  transition: transform .8s var(--spring) .2s;
 }
 
-.at-sinsay:hover .at-sinsay-dot,
-.at-sinsay:focus-visible .at-sinsay-dot,
-.at-sinsay.on .at-sinsay-dot {
-  transform: scale(1.3);
+.at-ml-sinsay.is-on .at-sinsay-dot {
+  transform: none;
 }
 
 .at-sinsay-ping {
@@ -3174,44 +3837,200 @@ html[data-view="home"] .bar {
   animation: ping 1.8s var(--ease);
 }
 
-.at-sinsay-arrow {
+.at-sinsay-t {
+  font: 400 22px var(--display);
+  fill: var(--accent);
+}
+
+.at-sinsay-ghost {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 3;
+}
+
+.at-sinsay-move {
   fill: none;
   stroke: var(--accent);
   stroke-width: 1.4;
-  stroke-dasharray: 3 5;
+  stroke-dasharray: 2 4;
 }
 
-.js .at-groups .at-grp {
+.at-sinsay-future {
+  font: 500 12px var(--text);
+  fill: var(--accent);
+}
+
+.at-near {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+
+.at-near {
   opacity: 0;
-  transform: scale(.7);
-  transition: opacity .7s, transform 1s var(--ease);
-  transition-delay: calc(var(--i) * .12s);
+  transition: opacity .5s;
+  transition-delay: calc(.4s + var(--i) * .12s);
 }
 
-.js .at-groups.in .at-grp {
-  opacity: 1;
-  transform: none;
+.at-ml-neighbours.is-on .at-near {
+  opacity: .8;
 }
 
-.at-groups-read {
-  min-height: 3.2em;
-  margin-top: 12px;
-  font-size: .9rem;
-  line-height: 1.5;
+/* ===== Mapa grup strategicznych: karta grupy ===== */
+
+.at-gback {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--mute);
-  max-width: 72ch;
+  font: 500 .82rem/1.2 var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: color .2s;
 }
 
-.at-groups-read b {
-  display: block;
-  font: 400 1.25rem/1.2 var(--display);
+.at-gback::before {
+  content: "←";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: border-color .2s, transform .35s var(--ease);
+}
+
+.at-gback:hover {
   color: var(--ink);
-  margin-bottom: 2px;
 }
 
-.at-groups-list {
-  font-size: .86rem;
+.at-gback:hover::before {
+  border-color: var(--accent);
+  transform: translateX(-3px);
+}
+
+.at-gcode {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5em;
+  height: 1.5em;
+  margin-right: .15em;
+  padding: 0 .3em;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--paper);
+  font-size: .72em;
+  vertical-align: .14em;
+}
+
+.at-gmeta {
+  margin-top: 8px;
+  font-size: .8rem;
   color: var(--mute);
+}
+
+.at-gfirms {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.at-gfirms li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .86rem;
+}
+
+.at-gfirms b {
+  font-weight: 500;
+}
+
+.at-gfirms li span:last-child {
+  font-size: .76rem;
+  color: var(--mute);
+}
+
+.at-gfirms li.on b {
+  color: var(--accent);
+}
+
+.at-letter {
+  font: italic 500 .9rem/1 var(--text);
+  color: var(--accent);
+}
+
+.at-gnote {
+  margin-top: 12px;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent);
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+.at-gq {
+  margin: 16px 0 0;
+}
+
+.at-gq div {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.at-gq dt {
+  font: 400 1.02rem/1.2 var(--display);
+}
+
+.at-gq dd {
+  margin: 3px 0 0;
+  font-size: .84rem;
+  line-height: 1.5;
+}
+
+/* ===== Pod mapą: firmy z punktami ===== */
+
+.at-map-after {
+  padding-top: 24px;
+}
+
+.at-map-after h3 {
+  margin: 40px 0 12px;
+  font: 400 1.7rem/1.1 var(--display);
+}
+
+.at-map-note {
+  max-width: 66ch;
+  font-size: .9rem;
+  color: var(--mute);
+}
+
+.at-firms {
+  margin-top: 20px;
+}
+
+.at-firms tbody th {
+  font-weight: 500;
+  min-width: 180px;
+}
+
+.at-firms tr.at-us th,
+.at-firms tr.at-us td {
+  color: var(--accent);
+}
+
+.at-firms tr.at-us {
+  background: linear-gradient(90deg, var(--accent-soft), transparent 70%);
 }
 
 /* ===== Czarny pas: krzyż pięciu sił ===== */
@@ -3431,7 +4250,7 @@ html[data-view="home"] .bar {
   transform: none;
 }
 
-/* środek: sektor */
+/* środek: sektor. Pierścień rywalizacji (trzy stopnie) i miniatura mapy grup */
 .at-core-disc {
   fill: var(--ink);
   transition: fill .35s;
@@ -3441,45 +4260,47 @@ html[data-view="home"] .bar {
   fill: color-mix(in srgb, var(--accent) 22%, var(--ink));
 }
 
-.at-core-track {
-  fill: none;
-  stroke: var(--on-dark-line);
-  stroke-width: 9;
-}
-
-/* Wyjątek od transform/opacity: łuk wyniku to stroke-dashoffset. */
-.at-core-arc {
+.at-core-halo {
   fill: none;
   stroke: var(--accent);
-  stroke-width: 9;
-  stroke-linecap: round;
-  stroke-dasharray: 150 150;
-  stroke-dashoffset: 150;
-  transition: stroke-dashoffset 1s var(--ease);
-}
-
-.at-core:hover .at-core-track,
-.at-core:focus-visible .at-core-track {
-  stroke: var(--on-dark-dim);
-}
-
-.at-tick {
-  fill: var(--on-dark-soft);
+  stroke-width: 1.5;
+  opacity: 0;
   transform-box: fill-box;
-  transform-origin: 50% 100%;
-  transform: scaleY(var(--s, 0));
-  transition: transform .7s var(--ease);
-  transition-delay: calc(var(--i) * 25ms);
+  transform-origin: center;
+  transform: scale(.92);
+  transition: opacity .3s, transform .45s var(--ease);
 }
 
-.at-tick.go {
-  animation: at-tick-flick .9s var(--ease);
+.at-core:hover .at-core-halo,
+.at-core:focus-visible .at-core-halo {
+  opacity: 1;
+  transform: none;
 }
 
-@keyframes at-tick-flick {
-  35% {
-    transform: scaleY(calc(var(--s, 0) * 1.5 + .12));
-  }
+.at-core-ring .at-seg {
+  stroke-width: 9;
+}
+
+.at-core-axis {
+  fill: none;
+  stroke: var(--on-dark-dim);
+  stroke-width: 1.2;
+}
+
+.at-core-dot {
+  fill: var(--paper);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .8s var(--ease);
+}
+
+.js .at-core-dot {
+  opacity: 0;
+  transition: opacity .5s calc(.4s + var(--i) * 40ms), transform .8s var(--ease);
+}
+
+.js .at-live .at-core-dot {
+  opacity: 1;
 }
 
 .at-core-label {
@@ -3487,24 +4308,14 @@ html[data-view="home"] .bar {
   fill: var(--on-dark-soft);
 }
 
-.at-core-num {
-  font-size: 72px;
+.at-core-word {
+  font-size: 30px;
   fill: var(--paper);
-  font-variant-numeric: tabular-nums;
 }
 
-.at-core-max {
-  font-size: 17px;
-  fill: var(--on-dark-soft);
-}
-
-.at-core-who {
+.at-core-sub {
   font: 500 13px var(--text);
-  fill: var(--accent);
-}
-
-.at-core-who.moved {
-  fill: var(--paper);
+  fill: var(--on-dark-soft);
 }
 
 /* ===== Czarny pas: panele ===== */
@@ -3925,429 +4736,6 @@ html[data-view="home"] .bar {
   white-space: nowrap;
 }
 
-/* ===== Tablica Z.10: suwaki i dok z wynikiem ===== */
-
-.at-dock {
-  position: sticky;
-  top: calc(var(--nav) + 28px);
-  align-self: start;
-  display: grid;
-  justify-items: start;
-  gap: 8px;
-}
-
-.at-mini {
-  width: 168px;
-  height: 168px;
-  overflow: visible;
-  cursor: pointer;
-}
-
-.at-mini.go {
-  animation: at-mini-beat .6s var(--ease);
-}
-
-@keyframes at-mini-beat {
-  40% {
-    transform: scale(1.04);
-  }
-}
-
-.at-mini-arm {
-  stroke: var(--line);
-  stroke-width: 1.5;
-}
-
-.at-mini-node {
-  fill: var(--paper);
-  stroke: var(--ink);
-  stroke-width: 1.6;
-}
-
-.at-mini-track {
-  fill: var(--paper);
-  stroke: var(--line);
-  stroke-width: 7;
-}
-
-/* Wyjątek od transform/opacity: łuk wyniku to stroke-dashoffset. */
-.at-mini-arc {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 7;
-  stroke-linecap: round;
-  stroke-dasharray: 150 150;
-  stroke-dashoffset: 150;
-  transition: stroke-dashoffset .8s var(--ease);
-}
-
-.at-score.moved .at-mini-arc {
-  stroke: var(--ink);
-}
-
-.at-dock-num {
-  font: 400 1.4rem/1 var(--display);
-  color: var(--mute);
-}
-
-.at-dock-num b {
-  font-size: 4.2rem;
-  font-weight: 400;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.at-score.moved .at-dock-num b {
-  color: var(--ink);
-}
-
-.at-dock-who {
-  font-size: .8rem;
-  color: var(--mute);
-}
-
-.at-dock-who b {
-  color: var(--accent);
-  font-weight: 500;
-}
-
-.at-reset {
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--ink);
-  border-radius: 999px;
-  background: var(--paper);
-  color: var(--ink);
-  font: 500 .8rem/1 var(--text);
-  cursor: pointer;
-  transition: background .25s, color .25s, opacity .3s, transform .35s var(--ease);
-}
-
-.at-reset:hover:not(:disabled) {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.at-reset:disabled {
-  opacity: .35;
-  cursor: default;
-}
-
-.at-how {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  margin-top: 18px;
-  font-size: .86rem;
-  color: var(--mute);
-}
-
-.at-how-mark {
-  flex: none;
-  width: 3px;
-  height: 26px;
-  border-radius: 2px;
-  background: var(--accent);
-}
-
-.at-z10 {
-  margin-top: 26px;
-}
-
-.at-z10 th,
-.at-z10 td {
-  vertical-align: middle;
-}
-
-.at-z10 tbody th {
-  font-weight: 500;
-}
-
-.at-z10 .at-why {
-  display: block;
-  margin-top: 4px;
-  font-size: .74rem;
-  line-height: 1.4;
-  font-weight: 400;
-  color: var(--mute);
-  max-width: 52ch;
-}
-
-.at-lp {
-  width: 36px;
-  color: var(--mute);
-}
-
-.at-weight {
-  width: 86px;
-  white-space: nowrap;
-}
-
-.at-wdots {
-  display: inline-flex;
-  gap: 3px;
-  margin-right: 8px;
-  vertical-align: middle;
-}
-
-.at-wdots i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: 1px solid var(--faint);
-}
-
-.at-wdots i.on {
-  background: var(--ink);
-  border-color: var(--ink);
-}
-
-.at-wnum {
-  font: 400 1.2rem/1 var(--display);
-  vertical-align: middle;
-}
-
-.at-wlabel {
-  display: none;
-}
-
-.at-value {
-  width: 300px;
-  white-space: nowrap;
-}
-
-.at-value > * {
-  vertical-align: middle;
-}
-
-.at-range {
-  --thumb: 26px;
-  position: relative;
-  display: inline-block;
-  width: 200px;
-  height: 44px;
-}
-
-.at-rail {
-  position: absolute;
-  left: calc(var(--thumb) / 2);
-  right: calc(var(--thumb) / 2);
-  top: 50%;
-  height: 2px;
-  margin-top: -1px;
-  background: var(--line);
-}
-
-.at-fill {
-  position: absolute;
-  inset: 0;
-  background: var(--ink);
-  transform-origin: 0 50%;
-  transform: scaleX(calc((var(--value) - 1) / 4));
-  transition: transform .35s var(--ease);
-}
-
-.at-notch {
-  position: absolute;
-  top: 50%;
-  left: calc(var(--k) * 25%);
-  width: 7px;
-  height: 7px;
-  margin: -3.5px 0 0 -3.5px;
-  border-radius: 50%;
-  background: var(--paper);
-  border: 1.5px solid var(--faint);
-}
-
-/* ocena autora: różowa kreska wystająca nad i pod uchwyt */
-.at-author {
-  position: absolute;
-  top: -17px;
-  left: calc((var(--author) - 1) * 25%);
-  width: 3px;
-  height: 36px;
-  margin-left: -1.5px;
-  border-radius: 2px;
-  background: var(--accent);
-}
-
-.at-range input {
-  -webkit-appearance: none;
-  appearance: none;
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 44px;
-  margin: 0;
-  background: transparent;
-  cursor: pointer;
-  touch-action: pan-y;
-}
-
-.at-range input:focus-visible {
-  outline: none;
-}
-
-.at-range input::-webkit-slider-runnable-track {
-  height: 44px;
-  background: transparent;
-}
-
-.at-range input::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: var(--thumb);
-  height: var(--thumb);
-  margin-top: 9px;
-  border-radius: 50%;
-  background: var(--ink);
-  border: 3px solid var(--paper);
-  box-shadow: 0 0 0 1px var(--ink);
-  transition: transform .2s var(--ease), box-shadow .2s;
-}
-
-.at-range input:active::-webkit-slider-thumb {
-  transform: scale(1.15);
-}
-
-.at-range input:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 1px var(--ink), 0 0 0 6px var(--accent-soft), 0 0 0 7px var(--accent);
-}
-
-.at-range input::-moz-range-track {
-  height: 44px;
-  background: transparent;
-}
-
-.at-range input::-moz-range-thumb {
-  box-sizing: border-box;
-  width: var(--thumb);
-  height: var(--thumb);
-  border-radius: 50%;
-  background: var(--ink);
-  border: 3px solid var(--paper);
-  box-shadow: 0 0 0 1px var(--ink);
-}
-
-.at-range input:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 1px var(--ink), 0 0 0 6px var(--accent-soft), 0 0 0 7px var(--accent);
-}
-
-.at-out {
-  display: inline-block;
-  min-width: 1.2em;
-  margin-left: 12px;
-  font: 400 1.6rem/1 var(--display);
-  color: var(--accent);
-}
-
-tr.moved .at-out {
-  color: var(--ink);
-}
-
-.at-was {
-  display: inline-block;
-  margin-left: 8px;
-  font-size: .72rem;
-  font-weight: 500;
-  color: var(--accent);
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity .25s, transform .35s var(--ease);
-}
-
-tr.moved .at-was {
-  opacity: 1;
-  transform: none;
-}
-
-.at-ws {
-  width: 110px;
-  position: relative;
-}
-
-.at-ws output {
-  font: 400 1.6rem/1 var(--display);
-}
-
-.at-wbar {
-  display: block;
-  height: 3px;
-  margin: 0 0 6px auto;
-  width: 60px;
-  background: var(--accent);
-  border-radius: 2px;
-  transform-origin: 100% 50%;
-  transform: scaleX(var(--w, 0));
-  transition: transform .45s var(--ease);
-}
-
-tr.moved .at-wbar {
-  background: var(--ink);
-}
-
-.at-z10 tfoot th,
-.at-z10 tfoot td {
-  border-top: 1px solid var(--ink);
-  border-bottom: 0;
-  padding-top: 18px;
-}
-
-.at-z10 tfoot th {
-  font: 400 1.5rem/1 var(--display);
-}
-
-.at-sum {
-  font-size: .86rem;
-  color: var(--mute);
-}
-
-.at-sum b {
-  font: 400 2.2rem/1 var(--display);
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.at-score.moved .at-sum b {
-  color: var(--ink);
-}
-
-/* ===== Strona główna: wynik w panelu rozdziału ===== */
-
-.at-res {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-}
-
-.at-res svg {
-  width: 40px;
-  height: 40px;
-}
-
-.at-res-track {
-  fill: none;
-  stroke: var(--line);
-  stroke-width: 5;
-}
-
-.at-res-arc {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 5;
-  stroke-linecap: round;
-}
-
-.at-res b {
-  font: 400 2.3rem/1 var(--display);
-  font-weight: 400;
-}
-
-.at-res span {
-  font: 400 1.2rem/1 var(--display);
-  color: var(--mute);
-}
-
 /* ===== Strona główna: warstwa mapy (galerie, konkurenci, Sinsay) ===== */
 
 .at-l-pin .dot {
@@ -4407,23 +4795,6 @@ tr.moved .at-wbar {
   animation: ping 1.8s var(--ease);
 }
 
-.layer .at-l-gap {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.2;
-  stroke-dasharray: 4 5;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(.6);
-  transition: opacity .8s var(--d), transform 1.2s var(--ease) var(--d);
-}
-
-.layer.on .at-l-gap {
-  opacity: .8;
-  transform: none;
-}
-
 .at-l-zoom {
   fill: none;
   stroke: var(--ink);
@@ -4465,21 +4836,12 @@ tr.moved .at-wbar {
     gap: 28px 36px;
   }
 
-  .at-value {
-    width: 250px;
+  .at-stage {
+    gap: 0 32px;
   }
 
-  .at-range {
-    width: 160px;
-  }
-
-  .at-mini {
-    width: 110px;
-    height: 110px;
-  }
-
-  .at-dock-num b {
-    font-size: 3rem;
+  .at-rev-list li {
+    grid-template-columns: 180px minmax(0, 1fr) 130px;
   }
 }
 
@@ -4548,21 +4910,176 @@ tr.moved .at-wbar {
     grid-column: 1;
   }
 
-  .at-groups-svg {
-    margin-inline: -6px;
-    width: calc(100% + 12px);
+  /* przychody: nazwa nad paskami */
+  .at-rev-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
-  .at-axis-label {
-    font-size: 17px;
+  .at-rev-n {
+    grid-column: 1 / -1;
   }
 
-  .at-grp-l {
-    font-size: 21px;
+  .at-answer-t b {
+    font-size: 1.45rem;
   }
 
-  .at-grp-n {
-    font-size: 34px;
+  .at-forces {
+    gap: 4px 2px;
+  }
+
+  .at-forces a {
+    width: 66px;
+  }
+
+  .at-forces svg {
+    width: 50px;
+    height: 50px;
+  }
+
+  .at-forces-wide a {
+    width: 66px;
+  }
+
+  .at-forces-wide svg {
+    width: 54px;
+    height: 54px;
+  }
+
+  .at-forces-home a {
+    width: 58px;
+  }
+
+  .at-forces-home svg {
+    width: 42px;
+    height: 42px;
+  }
+
+  /* mapa grup: rysunek nad tekstem kroku, rysunek ok. 55% skali, więc większe napisy */
+  .at-map {
+    margin-top: 80px;
+  }
+
+  .at-rules {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .at-story {
+    height: calc(100vh - var(--nav) + var(--steps, 8) * 50vh);
+    margin-top: 28px;
+  }
+
+  .at-stage {
+    width: calc(100% - 40px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0;
+  }
+
+  .at-stage-fig {
+    height: auto;
+    padding: 8px 0 0;
+  }
+
+  .at-fig-cap {
+    margin-bottom: 2px;
+    font-size: .72rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .at-map-svg {
+    max-height: 47vh;
+    margin-inline: auto;
+  }
+
+  .at-stage-side {
+    padding: 6px 0 12px;
+  }
+
+  .at-stepb {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 6px;
+    font-size: .9rem;
+  }
+
+  .at-copy {
+    margin-top: 10px;
+  }
+
+  .at-step h3,
+  .at-gcard h3 {
+    font-size: 1.45rem;
+  }
+
+  .at-step p {
+    margin-top: 6px;
+    font-size: .88rem;
+    line-height: 1.5;
+  }
+
+  .at-step .at-step-small {
+    font-size: .8rem;
+  }
+
+  .at-static .at-stage {
+    width: calc(100% - 40px);
+  }
+
+  .at-tick-t {
+    font-size: 22px;
+  }
+
+  .at-axis-t {
+    font-size: 19px;
+  }
+
+  .at-pt-letter {
+    font-size: 22px;
+  }
+
+  .at-pt-dot {
+    r: 7.5px;
+  }
+
+  .at-grp-tag {
+    font-size: 28px;
+  }
+
+  .at-area-t {
+    font-size: 19px;
+  }
+
+  .at-barrier-t {
+    font-size: 15px;
+  }
+
+  .at-sinsay-t {
+    font-size: 28px;
+  }
+
+  .at-sinsay-future {
+    font-size: 16px;
+  }
+
+  /* firmy na mapie: grupa, cena i asortyment w jednym rzędzie, reszta pod spodem */
+  table.at-firms tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px 10px;
+  }
+
+  table.at-firms tbody th {
+    grid-column: 1 / -1;
+    min-width: 0;
+    font: 400 1.1rem/1.25 var(--display);
+  }
+
+  table.at-firms td:nth-of-type(n + 4) {
+    grid-column: 1 / -1;
   }
 
   /* czarny pas: krzyż nad panelem */
@@ -4599,12 +5116,12 @@ tr.moved .at-wbar {
   }
 
   .at-core-label,
-  .at-core-max {
+  .at-core-sub {
     font-size: 20px;
   }
 
-  .at-core-who {
-    font-size: 16px;
+  .at-core-word {
+    font-size: 36px;
   }
 
   /* panel pod krzyżem: odstęp od podpisu „Substytuty” */
@@ -4687,174 +5204,9 @@ tr.moved .at-wbar {
   .at-online div {
     grid-template-columns: 1fr 56px 92px;
   }
-
-  /* Z.10: wiersz kryterium jako blok, dok przyklejony do dołu ekranu */
-  .sec.at-score {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .at-dock {
-    order: 2;
-    position: sticky;
-    top: auto;
-    bottom: calc(10px + env(safe-area-inset-bottom));
-    z-index: 5;
-    align-self: stretch; /* podkładka na całą szerokość treści, nie węższa od wierszy pod nią */
-    margin-inline: -6px;
-    display: grid;
-    grid-template-columns: 52px 1fr auto;
-    align-items: center;
-    gap: 2px 12px;
-    margin-top: 24px;
-    padding: 8px 10px 8px 12px;
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    background: color-mix(in srgb, var(--paper) 96%, transparent);
-    -webkit-backdrop-filter: saturate(1.6) blur(14px);
-    backdrop-filter: saturate(1.6) blur(14px);
-  }
-
-  .at-mini {
-    width: 52px;
-    height: 52px;
-  }
-
-  .at-dock-num {
-    font-size: 1rem;
-  }
-
-  .at-dock-num b {
-    font-size: 2.2rem;
-  }
-
-  .at-dock-who {
-    font-size: .7rem;
-    line-height: 1.3;
-  }
-
-  .at-reset {
-    padding: 0 12px;
-    font-size: .74rem;
-    max-width: 118px;
-    line-height: 1.15;
-  }
-
-  .at-z10 thead {
-    display: none;
-  }
-
-  .at-z10 tr {
-    display: grid;
-    grid-template-columns: 26px 1fr auto;
-    grid-template-areas:
-      "lp name weight"
-      ".  value sum";
-    gap: 2px 8px;
-    align-items: center;
-    padding: 14px 0 10px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .at-z10 th,
-  .at-z10 td {
-    display: block;
-    padding: 0;
-    border: 0;
-  }
-
-  .at-z10 .at-lp {
-    grid-area: lp;
-    align-self: start;
-    width: auto;
-    text-align: left;
-    padding-top: 2px;
-  }
-
-  .at-z10 tbody th {
-    grid-area: name;
-  }
-
-  .at-z10 .at-weight {
-    grid-area: weight;
-    align-self: start;
-    width: auto;
-    text-align: right;
-  }
-
-  .at-wdots {
-    display: none;
-  }
-
-  .at-wlabel {
-    display: inline;
-    font: 400 .7rem/1 var(--text);
-    color: var(--mute);
-  }
-
-  .at-wnum {
-    font-size: 1.1rem;
-  }
-
-  .at-z10 .at-value {
-    grid-area: value;
-    width: auto;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-
-  .at-range {
-    flex: 1;
-    width: auto;
-    min-width: 150px;
-  }
-
-  .at-out {
-    margin-left: 10px;
-  }
-
-  .at-was {
-    flex-basis: 100%;
-    margin: 0;
-  }
-
-  .at-z10 .at-ws {
-    grid-area: sum;
-    width: auto;
-  }
-
-  .at-wbar {
-    width: 40px;
-  }
-
-  .at-z10 tfoot tr {
-    grid-template-areas: "lp name sum";
-    border: 0;
-    border-top: 1px solid var(--ink);
-  }
-
-  .at-z10 tfoot td:first-child {
-    grid-area: lp;
-  }
-
-  .at-z10 tfoot th {
-    grid-area: name;
-    border: 0;
-  }
-
-  .at-z10 tfoot td:nth-child(3),
-  .at-z10 tfoot td:nth-child(4) {
-    display: none;
-  }
-
-  .at-z10 tfoot .at-sum {
-    grid-area: sum;
-    border: 0;
-  }
 }
 
-/* ===== Druk: wszystkie panele sił widoczne ===== */
+/* ===== Druk: wszystkie panele sił widoczne, mapa grup gotowa ===== */
 
 @media print {
   .at-band {
@@ -4866,10 +5218,28 @@ tr.moved .at-wbar {
     display: block;
   }
 
-  .at-dock,
   .at-back,
-  .at-years {
+  .at-years,
+  .at-steps,
+  .at-gback {
     display: none;
+  }
+
+  .at-story {
+    height: auto;
+  }
+
+  .at-stage {
+    position: static;
+    height: auto;
+  }
+
+  .at-step[hidden] {
+    display: block;
+  }
+
+  .at-copy {
+    overflow: visible;
   }
 }
 
@@ -6953,11 +7323,12 @@ tr.moved .at-wbar {
 
 <div class="view view-atrakcyjnosc" data-view="atrakcyjnosc" hidden>
 
-<!-- ===== Rozdział 03: Atrakcyjność (analiza sektora wg Portera) ===== -->
-<!-- Kotwice mają przedrostek at- (at-a, at-sily, at-b … at-e, at-tab, at-z1–at-z29).
+<!-- ===== Rozdział 03: Atrakcyjność (analiza sektora wg Portera i mapa grup strategicznych) ===== -->
+<!-- Kotwice mają przedrostek at- (at-a, at-mapa, at-sily, at-b … at-e, at-wniosek, at-z1–at-z47).
      Znaczniki w tekście piszemy jak w notatce: [Z, S11] dana ze źródła z przypisem,
      [S] szacunek własny, [O] ocena własna, [S15] sam przypis. atrakcyjnosc.js
-     zamienia je przy starcie w znaczniki i przypisy, a „bd.” w wyróżniony brak danych. -->
+     zamienia je przy starcie w znaczniki i przypisy, a „bd.” w wyróżniony brak danych.
+     Źródła S1–S29 to PORT-S1–S29 (porter.md), S30–S47 to MAPA-S1–S18 (mapa-grup.md). -->
 
 <!-- ===== Nawigacja rozdziału w pasku (router przenosi ją do paska) ===== -->
 <template class="bar-nav">
@@ -6970,24 +7341,39 @@ tr.moved .at-wbar {
       <li><a href="#at-e" data-pv="Nabywcy|Średnia siła 2,25/5, zerowy koszt zmiany.">E</a></li>
     </ul>
   </nav>
-  <div class="side"><a href="#at-tab">Z.10</a><a href="#at-wniosek">Wniosek</a><a href="#at-zrodla">Źródła</a></div>
+  <div class="side">
+    <a href="#at-mapa">Mapa grup</a>
+    <a href="#at-wniosek">Wniosek</a>
+    <a href="#at-zrodla">Źródła</a>
+  </div>
 </template>
 
-<!-- ===== Hero: tytuł, pytanie, 4 fakty, tarcza obrotu detalicznego ===== -->
+<!-- ===== Hero: tytuł, pytanie, odpowiedź z pięciu sił, 4 fakty, tarcza obrotu =====
+     Odpowiedź to profil pięciu sił: każda na swojej skali, bez sumy punktów.
+     Pierścienie wstawia atrakcyjnosc.js do listy .at-forces. -->
 <section class="hero wrap at-hero" aria-labelledby="at-h1">
   <div class="hero-l">
     <h1 id="at-h1" class="fit"><span class="w">Analiza</span> <em class="w">atrakcyjności</em></h1>
     <p class="q fit">Czy handel odzieżą w Czarnogórze jest wart wejścia?</p>
+    <div class="at-answer">
+      <p class="at-answer-t">
+        <b>Tak, w skromnej skali.</b> Żadna z pięciu sił nie jest duża, a na mapie grup
+        zostaje luka: tanio i szeroko [O].
+      </p>
+      <ul class="at-forces" data-forces="hero" aria-label="Pięć sił Portera, wyniki z rys. Z.2"></ul>
+    </div>
     <ul class="hfacts">
       <li>
         <svg class="ic at-ic" viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="32" cy="34" r="22" class="at-ic-track" pathLength="150"/>
-          <circle cx="32" cy="34" r="22" class="at-ic-score" pathLength="150" transform="rotate(-90 32 34)"/>
-          <circle cx="32" cy="34" r="4" class="at-ic-core"/>
+          <path d="M6 56h52" class="at-ic-line"/>
+          <rect x="9" y="20" width="9" height="36" rx="2" class="at-ic-fill at-ic-bar" style="--i:0"/>
+          <rect x="22" y="18" width="9" height="38" rx="2" class="at-ic-line at-ic-bar" style="--i:1"/>
+          <rect x="35" y="29" width="9" height="27" rx="2" class="at-ic-line at-ic-bar" style="--i:2"/>
+          <rect x="48" y="30" width="9" height="26" rx="2" class="at-ic-line at-ic-bar" style="--i:3"/>
         </svg>
         <div>
-          <b>86/150</b><span>atrakcyjność sektora w tablicy Z.10, ocena
-          własna [O]</span>
+          <b>140,5 mln EUR</b><span>przychodu czterech największych znanych spółek w
+          2025 r., +11,1% r/r [Z, S30]</span>
         </div>
       </li>
       <li>
@@ -7145,7 +7531,7 @@ tr.moved .at-wbar {
         </p>
       </figure>
 
-      <!-- ===== Tablica Z.9: sprzedawcy i udziały (same bd.) ===== -->
+      <!-- ===== Tablica Z.9: sprzedawcy, przychody z rejestru, udziały bd. ===== -->
       <h3 class="rv"><span class="at-tag">Tablica Z.9.</span> Producenci (sprzedawcy) sektora, udziały w rynku (w %)</h3>
       <p class="at-gapline rv">
         <svg class="at-gapline-ic" viewBox="0 0 120 24" aria-hidden="true">
@@ -7155,19 +7541,19 @@ tr.moved .at-wbar {
           <circle cx="96" cy="12" r="8" class="at-bd-ring" style="--i:3"/>
         </svg>
         <span>
-          Brak publicznych udziałów w rynku poszczególnych firm. Tablicę wypełniamy więc nazwami
-          graczy potwierdzonymi w źródłach, a udziały jako bd. (zgodnie z regułą prowadzącego; nie
-          szacujemy ich na siłę).
+          Udziałów w % brak: nie ma wartości rynku za lata 2024–2025, a Monstat 2023 i przychody
+          spółek to inne lata i być może inne podstawy (z VAT i bez). W kolumnach lat są więc
+          przychody czterech spółek ze sprawozdań rocznych, w mln EUR [Z, S30].
         </span>
       </p>
       <table class="stk at-z9 rv">
         <thead>
           <tr>
             <th class="num">Lp.</th>
-            <th>Podmiot (kolejność nie jest rankingiem, brak danych o obrotach)</th>
+            <th>Podmiot (wiersze 1–4 od największego przychodu w 2025 r.)</th>
             <th class="num">2023</th>
-            <th class="num">2024</th>
-            <th class="num">2025</th>
+            <th class="num">2024, mln EUR</th>
+            <th class="num">2025, mln EUR</th>
             <th class="num">2026</th>
             <th>Podstawa [źródło]</th>
           </tr>
@@ -7175,100 +7561,70 @@ tr.moved .at-wbar {
         <tbody>
           <tr>
             <td class="num lp">1</td>
-            <th>
-              Inditex (Zara, Bershka, Pull&amp;Bear, Stradivarius, Massimo Dutti, Oysho); operator w
-              CG: Delta Sport Group (franczyza, informacja starsza, niepotwierdzona na dziś)
-            </th>
+            <th>BDS.ME (detal obuwia i wyrobów skórzanych); marki bd., hipoteza: sport [O]</th>
             <td class="num y">bd.</td>
+            <td class="num y v">35,5</td>
+            <td class="num y v">40,2</td>
             <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td>Zara w BIG Fashion, sklep 2 400+ m² na 2 piętrach, odnowiony 4.09.2025 [Z, S11, S12]</td>
+            <td>Sprawozdanie roczne [Z, S30]; powiązanie z Sport Vision tylko przez profil BDS.rs [S45]</td>
           </tr>
           <tr>
             <td class="num lp">2</td>
-            <th>Fashion&amp;Friends (Fashion Company, Belgrad; multimarki)</th>
+            <th>Inditex Montenegro (Zara, Bershka, Pull&amp;Bear, Stradivarius i in.), spółka-córka Inditex</th>
             <td class="num y">bd.</td>
+            <td class="num y v">37,5</td>
+            <td class="num y v">39,9</td>
             <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td>Sklep w BIG Fashion i w Budvie [Z, S13, S14]</td>
+            <td>[Z, S30, S32]; Zara w BIG Fashion, 2 400+ m², odnowiona 4.09.2025 [Z, S11]</td>
           </tr>
           <tr>
             <td class="num lp">3</td>
-            <th>Mango</th>
+            <th>Fashion Company (hurt; Fashion&amp;Friends, od 2024 r. Sportina)</th>
             <td class="num y">bd.</td>
+            <td class="num y v">25,7</td>
+            <td class="num y v">30,7</td>
             <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td>Delta City / BIG Fashion [Z, S15, S16]</td>
+            <td>[Z, S30]; grupa w całym regionie ok. 100 mln EUR w 2023 r. [Z, S46]</td>
           </tr>
           <tr>
             <td class="num lp">4</td>
-            <th>Tommy Hilfiger</th>
+            <th>Donator (detal odzieży); marki bd.</th>
             <td class="num y">bd.</td>
+            <td class="num y v">27,8</td>
+            <td class="num y v">29,7</td>
             <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td>j.w.</td>
+            <td>[Z, S30]</td>
           </tr>
           <tr>
             <td class="num lp">5</td>
-            <th>New Yorker</th>
+            <th>Mango, Tommy Hilfiger, New Yorker, Piazza Italia, Monsoon, Guess i inne sieci</th>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
-            <td>Delta City (lista z Wikipedii, bez daty) [Z, S15]</td>
+            <td>Sklepy z katalogów i list galerii [S34, S37, S39]</td>
           </tr>
           <tr>
             <td class="num lp">6</td>
-            <th>Tally Weijl / Esprit / Mexx / Guess</th>
+            <th>Sport: Sport Vision, Intersport, Beosport, Nike</th>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
-            <td>j.w. (lista dawna, status dziś niepewny)</td>
+            <td>[S41, S42, S43]</td>
           </tr>
           <tr>
             <td class="num lp">7</td>
-            <th>Sportowe: Nike, Intersport, Beosport, Skechers</th>
+            <th>Premium: Boss, Bogner, Gant, Diesel, Max Mara, Zegna</th>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
-            <td>[S14, S17]</td>
-          </tr>
-          <tr>
-            <td class="num lp">8</td>
-            <th>Levi's, Sergio Tacchini, Office Shoes (Mall of Montenegro)</th>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td>[S18]</td>
-          </tr>
-          <tr>
-            <td class="num lp">9</td>
-            <th>Marki dziecięce i średnie: Accessorize, Monsoon Children, City Moda Kids, Legend, Bonatti</th>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td>[S14]</td>
-          </tr>
-          <tr>
-            <td class="num lp">10</td>
-            <th>Segment premium (Hugo Boss, Max Mara, Zegna, ul. Dżordża Waszyngtona)</th>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td>[S19]</td>
+            <td>[S44]</td>
           </tr>
           <tr>
             <td class="num lp"></td>
-            <th>Pozostali (lokalne butiki, import, odzież używana, online zagraniczny)</th>
+            <th>Pozostali (butiki, import, odzież używana, online zagraniczny)</th>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
@@ -7287,21 +7643,44 @@ tr.moved .at-wbar {
             <td class="num y">0</td>
             <td>[S4]</td>
           </tr>
+          <tr class="at-sumrow">
+            <td class="num lp"></td>
+            <th>Suma czterech spółek 1–4 [S]</th>
+            <td class="num y">bd.</td>
+            <td class="num y v">126,5</td>
+            <td class="num y v">140,5</td>
+            <td class="num y">bd.</td>
+            <td>+11,1% w 2025 r. [S]</td>
+          </tr>
         </tbody>
       </table>
       <p class="note">
-        Pozycja badanej firmy: poza pierwszą dziesiątką, udział 0% (nowy gracz). Zakładany cel po
-        wejściu: bd.
+        Pozycja badanej firmy: poza zestawieniem, udział 0% (nowy gracz). Zakładany cel po
+        wejściu: bd. W Top 100 nie ma Sportiny, Beosportu, Intersportu, Pepco ani Delty: są poniżej
+        progu listy (próg bd.), co nie znaczy, że nie mają przychodów [S30].
       </p>
+
+      <!-- ===== Przychody czterech spółek 2024 → 2025 (paski rysuje atrakcyjnosc.js) ===== -->
+      <figure class="at-rev rv" aria-label="Przychody czterech spółek w 2024 i 2025 r., mln EUR">
+        <figcaption>Przychody czterech spółek, mln EUR <small>2024 r. kontur, 2025 r. róż</small></figcaption>
+        <ul class="at-rev-list"></ul>
+        <p class="note">
+          Dwa punkty zamiast trendu: przychodów za 2023 r. i wcześniej nie znaleziono (bd.). Dla
+          orientacji: przychód Inditex Montenegro w 2024 r. to rząd wielkości 43% obrotu odzieżą
+          według Monstatu z 2023 r. [S]. To nie jest udział w rynku: inne lata, inna podstawa.
+          Realny obrót detaliczny ogółem wzrósł w Q4 2025 r. o 3,2% [Z, S5]; cztery spółki rosły
+          szybciej, ale nominalnie.
+        </p>
+      </figure>
+
       <details>
-        <summary>Liczba sklepów (potwierdzone)</summary>
+        <summary>Liczba sklepów</summary>
         <p>
-          Zara Podgorica 1 [Z, S11]; Delta City przy otwarciu (2008) 75 sklepów, 24 000 m² GLA
-          [Z, S15], dziś bd.; Inditex ogółem w CG: bd. (agregator Statbase pokazuje wartość tylko w
-          płatnej części) [S20]; LC Waikiki: nie znaleziono potwierdzenia sklepu w CG; H&amp;M: nie
-          znaleziono potwierdzenia (H&amp;M jest w Bośni od 2019 i w Macedonii Płn., ale nie w
-          wynikach dla CG) [S21, S22]; Koton, DeFacto, Terranova, Takko, Pepco: nie znaleziono
-          potwierdzenia w CG. Pozostałe sieci: liczba sklepów bd.
+          Sklepy każdej sieci z katalogów i list galerii są w tablicy pod mapą grup. Zara Podgorica 1
+          [Z, S11]; Delta City przy otwarciu (2008) 75 sklepów, 24 000 m² GLA [Z, S15], dziś bd.;
+          Inditex poza Podgoricą: bd. [S20]. New Yorker ma sklepy także w Radanovićiach i Bijelo
+          Polje [Z, S37], więc sieci międzynarodowe nie są wyłącznie w stolicy. LC Waikiki, H&amp;M,
+          Koton, DeFacto, Terranova, Takko, Pepco: nie znaleziono potwierdzenia w CG [S21, S22].
         </p>
       </details>
 
@@ -7351,52 +7730,204 @@ tr.moved .at-wbar {
         </li>
       </ul>
 
-      <!-- ===== Mapa grup strategicznych (rysuje atrakcyjnosc.js) ===== -->
-      <h3 class="rv">Mapa grup strategicznych</h3>
-      <p class="rv">
-        Osie: pozycjonowanie cenowe × zasięg / model; ocena własna [O], bez danych o udziałach.
-        Stuknij grupę, żeby zobaczyć jej skład.
-      </p>
-      <figure class="at-groups rv">
-        <svg
-          class="at-groups-svg"
-          viewBox="0 0 680 440"
-          role="group"
-          aria-label="Mapa grup strategicznych: cztery grupy, Sinsay i luka rynkowa">
-        </svg>
-        <figcaption class="at-groups-read" aria-live="polite"></figcaption>
-      </figure>
-      <ol class="at-list at-groups-list rv">
-        <li>
-          Grupa „masowe międzynarodowe fast fashion”: Zara, Bershka, Pull&amp;Bear, Stradivarius,
-          Mango, New Yorker, Tally Weijl. Średnia cena, galerie Podgorica, silna marka. Tu wchodzi
-          też Sinsay, ale w dolnym, tańszym rogu grupy.
-        </li>
-        <li>
-          Grupa „niskie ceny, masowa”: lokalny import, Pepco (nie potwierdzono), odzież używana,
-          Temu/Shein/AliExpress online. Sinsay konkuruje przede wszystkim z nią ceną.
-        </li>
-        <li>Grupa „sport i obuwie”: Nike, Intersport, Beosport, Skechers.</li>
-        <li>Grupa „premium/ulica”: Hugo Boss, Max Mara, Zegna, Fashion&amp;Friends (multimarki).</li>
-      </ol>
-      <blockquote class="rv">
-        Luka: tania moda z szerokim asortymentem (damska, męska, dziecięca) w mniejszych miastach
-        (Bijelo Polje, Tuzi, Ulcinj), gdzie galerie międzynarodowych sieci nie sięgają [O].
-      </blockquote>
     </div>
   </section>
 </div>
 
+<!-- ===== Mapa grup strategicznych (rys. Z.3, Załącznik 4) =====
+     Przypięta scena: przy przewijaniu mapa buduje się krokami załącznika.
+     .at-story jest wysoki (liczba kroków × ok. 60vh), .at-stage przykleja się do góry.
+     Scena jest na poziomie ekranu (poza .sec), a nad nią nic nie ma overflow: hidden,
+     inaczej sticky przestaje działać. Przy reduce motion i na niskim ekranie scena
+     nie jest przypięta: od razu gotowa mapa, kroki przełączają przyciski.
+     Rysunek, przyciski kroków i karty grup tworzy atrakcyjnosc.js. -->
+<section class="at-map" id="at-mapa" aria-labelledby="at-t-mapa">
+  <div class="wrap at-map-head">
+    <h2 id="at-t-mapa" class="rv">Mapa grup strategicznych</h2>
+    <p class="lede rv">
+      Jedna mapa według Załącznika 4: cena produktów × szerokość asortymentu, skala 0–5, zero
+      w początku układu oznacza najniższą wartość w sektorze. Para kryteriów i położenia firm to
+      ocena własna [O]. Przewiń, a mapa zbuduje się krok po kroku; przyciski kroków działają także
+      bez przewijania.
+    </p>
+    <div class="at-rules rv">
+      <div class="at-rule">
+        <p class="at-rule-t"><b>Cena produktów</b> mediana koszyka 4 rzeczy, EUR</p>
+        <ol class="at-rule-price" aria-label="Progi skali ceny"></ol>
+      </div>
+      <div class="at-rule">
+        <p class="at-rule-t"><b>Szerokość asortymentu</b> liczba działów z 10, podzielona przez 2</p>
+        <ol class="at-rule-depts" aria-label="Dziesięć działów asortymentu"></ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="at-story">
+    <div class="at-stage">
+      <figure class="at-stage-fig">
+        <figcaption class="at-fig-cap">
+          <span class="at-tag">Rysunek Z.3.</span> Mapa grup strategicznych w sektorze handlu odzieżą w Czarnogórze
+        </figcaption>
+        <svg
+          class="at-map-svg"
+          viewBox="0 0 660 600"
+          role="group"
+          aria-label="Mapa grup strategicznych: cena produktów na osi poziomej, szerokość asortymentu na osi pionowej">
+        </svg>
+      </figure>
+
+      <div class="at-stage-side">
+        <div class="at-steps" role="group" aria-label="Kroki budowy mapy według Załącznika 4"></div>
+
+        <div class="at-copy" aria-live="polite">
+          <article class="at-step" data-step="0" data-label="4" data-name="Para kryteriów">
+            <h3>Para kryteriów</h3>
+            <p>
+              Kryterium A to szerokość asortymentu: liczba działów z listy dziesięciu, podzielona
+              przez 2. Kryterium B to cena produktów: mediana koszyka czterech rzeczy (T-shirt,
+              jeansy, sukienka, kurtka lub bluza) w EUR, bez promocji. Obie osie da się zmierzyć z
+              zewnątrz, bez danych wewnętrznych firm, których w CG nie ma.
+            </p>
+            <p class="at-step-small">
+              Odrzucone: zasięg geograficzny (prawie wszyscy są w Podgoricy), jakość (brak miary),
+              model własności (to raczej bariera niż strategia) [O].
+            </p>
+          </article>
+
+          <article class="at-step" data-step="1" data-label="5" data-name="Punkt dla każdej firmy">
+            <h3>Punkt dla każdej firmy</h3>
+            <p>
+              Osiemnaście pozycji: marki, klaster butików, platformy i odzież używana. Cen nie udało
+              się zmierzyć (sklepy online odrzucają automat), więc punkty cenowe to ocena własna [O]
+              oparta na średnich cenach w Europie: H&amp;M ok. 26,2 EUR, Zara ok. 35,9 EUR, Mango
+              ok. 39,8 EUR [Z, S31].
+            </p>
+            <p class="at-step-small">
+              Liczba działów też jest oceną własną [O]; na stronie marki sprawdzona tylko u Sinsay
+              [Z, S4]. Lokalne butiki (co najmniej 25 sklepów) to chmura kropek.
+            </p>
+          </article>
+
+          <article class="at-step" data-step="2" data-label="6" data-name="Koła grup strategicznych">
+            <h3>Koła grup strategicznych</h3>
+            <p>
+              Siedem grup. Pole koła jest proporcjonalne do liczby sklepów [S], bo udziałów w rynku
+              nie ma (bd.). Ta miara myli: marki Inditex to 11% sklepów, a Inditex Montenegro ma ok.
+              30% przychodu czterech znanych spółek [S, S30].
+            </p>
+            <p class="at-step-small">
+              Platformy i odzież używana mają koła przerywane: ich skala to bd. Inditex jest w dwóch
+              grupach (Zara w 1A, trzy marki w 1B). Koła 2 i 3 zachodzą na siebie: tak jest naprawdę.
+              Stuknij koło, żeby zobaczyć firmy grupy i ocenę jej pozycji.
+            </p>
+          </article>
+
+          <article class="at-step" data-step="3" data-label="7" data-name="Obszar korzyści strategicznych">
+            <h3>Obszar korzyści strategicznych</h3>
+            <p>
+              Cena 1,5–3,5 i asortyment 3,5–5,0 [O]. Na rynku 623 tys. mieszkańców mieszkańcy
+              Podgoricy i turyści kupują tam, gdzie jeden sklep obsłuży wszystkich. Ceny od ok. 38 EUR
+              za rzecz to nisza, a poniżej ok. 18 EUR rządzą platformy i odzież używana.
+            </p>
+            <p class="at-step-small">
+              Jedyna marka w obszarze to Zara, flagowy format spółki o jednym z dwóch największych
+              znanych przychodów [Z, S30].
+            </p>
+          </article>
+
+          <article class="at-step" data-step="4" data-label="8" data-name="Bariera mobilności wewnątrzsektorowej">
+            <h3>Bariera mobilności wewnątrzsektorowej</h3>
+            <p>
+              Prosta y = 4,0 − 0,75x [O] odcina tani i wąski róg. Wyjście z niego wymaga skali
+              zakupów i własnego łańcucha, dużej powierzchni (ok. 88 000 m² nowoczesnego handlu w
+              Podgoricy, najlepsze lokale zajęte [Z, S10]) i kapitału na zapasy oraz sklep online.
+            </p>
+            <p class="at-step-small">
+              Pod linią: New Yorker, Stradivarius, Monsoon, odzież używana. Platformy obchodzą barierę
+              brakiem sklepów, ale nie mają zaufania: płatność przy odbiorze, spór o zwroty [Z, S28].
+            </p>
+          </article>
+
+          <article class="at-step" data-step="5" data-label="9" data-name="Mapa za kilka lat">
+            <h3>Mapa za kilka lat</h3>
+            <p>
+              Ok. 2030 r. [O]: grupa 1A idzie w górę asortymentu (rozbudowa BIG Fashion [Z, S23],
+              Nikšić [Z, S26]), 1B lekko w dół pod presją Sinsay, sport poszerza się o odzież
+              codzienną, a grupa 3 rozpada się (Sportina przejęta [Z, S46]). Platformy drożeją po VAT
+              [Z, S28]. Bariera słabnie, bo sklep online zmniejsza wagę lokalu.
+            </p>
+            <p class="at-step-small">
+              Mogą wejść Pepco, LC Waikiki, H&amp;M, Koton, DeFacto (w CG bez potwierdzenia; Pepco
+              w Macedonii Płn. od czerwca 2026 r. [Z, S47]) i zająć to samo miejsce co Sinsay.
+            </p>
+          </article>
+
+          <article class="at-step" data-step="6" data-label="10" data-name="Wejście Sinsay">
+            <h3>Wejście Sinsay</h3>
+            <p>
+              Sinsay (1,0; 3,5) [O] staje nad barierą, 0,5 na lewo od obszaru korzyści, w luce
+              tanio i szeroko, gdzie dziś są tylko platformy i odzież używana. Najbliżsi sąsiedzi:
+              Piazza Italia i odzież używana (1,12), Bershka, New Yorker i platformy (1,58) [S].
+            </p>
+            <p class="at-step-small">
+              Przy zmianie progów ceny o ±0,5 sąsiedzi zostają ci sami, więc to oni są najgroźniejsi,
+              nie Zara ani sport. Ok. 2030 r.: (1,5; 4,0), ok. 10 sklepów, wejście do obszaru [O].
+            </p>
+          </article>
+
+          <article class="at-step" data-step="7" data-label="Z.3" data-name="Mapa gotowa">
+            <h3>Mapa gotowa</h3>
+            <p>
+              Dziś pełne koła, za kilka lat koła przerywane, Sinsay na skraju obszaru korzyści.
+              Główni konkurenci Sinsay to grupa 1B oraz platformy i odzież używana [O].
+            </p>
+            <p class="at-step-small">
+              Stuknij koło, żeby zobaczyć firmy grupy i odpowiedzi na pytania z kroku 9: obszar,
+              udział, bariery, zagrożenie, symetria barier, kierunek ruchu.
+            </p>
+          </article>
+
+          <article class="at-gcard" hidden></article>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Pod mapą: firmy z punktami (tablicę wypełnia atrakcyjnosc.js) ===== -->
+  <div class="wrap at-map-after">
+    <h3 class="rv">Firmy na mapie</h3>
+    <p class="at-map-note rv">
+      Cena i asortyment według skal wyżej, ocena własna [O]. Sklepy w CG z katalogów i list
+      galerii; poza Podgoricą liczba często bd. New Yorker jest też w Radanovićiach i Bijelo
+      Polje [Z, S37], w dwóch z pięciu miast pierwszych Sinsay.
+    </p>
+    <table class="stk at-firms rv">
+      <thead>
+        <tr>
+          <th>Firma / marka</th>
+          <th class="num">Grupa</th>
+          <th class="num">Cena</th>
+          <th class="num">Asortyment (działy)</th>
+          <th>Sklepy w CG</th>
+          <th>Operator</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
 <!-- ===== Czarny pas: krzyż pięciu sił na żywo =====
      Krzyż rysuje atrakcyjnosc.js. Panel po prawej (na telefonie pod krzyżem) pokazuje
-     zestawienie wyników (rys. Z.2) albo rozwiniętą siłę: sekcje B–E i sektor. -->
+     zestawienie wyników (rys. Z.2) albo rozwiniętą siłę: sekcje B–E i sektor.
+     W środku krzyża sektor: firmy z mapy grup w miniaturze i ostrość rywalizacji. -->
 <section class="at-band" id="at-sily" aria-labelledby="at-t-sily">
   <div class="wrap at-band-in">
     <div class="at-band-head">
       <h2 id="at-t-sily" class="fit">Pięć sił Portera</h2>
       <p>
         Handel detaliczny odzieżą w Czarnogórze. Stuknij siłę, żeby rozwinąć jej grupy, czynniki i
-        oceny. W środku sektor z wynikiem z tablicy Z.10.
+        oceny. W środku sektor: firmy z mapy grup w miniaturze i ostrość rywalizacji.
       </p>
     </div>
 
@@ -7447,8 +7978,8 @@ tr.moved .at-wbar {
               <th>
                 <button type="button" data-open="sektor">Sektor (rywalizacja): liczba konkurentów, struktura udziałów, strategie</button>
               </th>
-              <td>rozdrobniony, brak danych o udziałach; ostrość walki średnia [O]</td>
-              <td>sekcje A, tabl. Z.10 poz. 4-5</td>
+              <td>rozdrobniony, udziały bd.; 7 grup strategicznych; ostrość walki średnia [O]</td>
+              <td>sekcja A, mapa grup</td>
             </tr>
           </tbody>
         </table>
@@ -7540,9 +8071,10 @@ tr.moved .at-wbar {
         </p>
         <div class="at-factors" data-set="suppliers"></div>
         <p class="at-final">
-          Najsilniejsi: marki-franczyzodawcy (4) i właściciele galerii (3). Można zmienić lub
-          zdominować: producentów azjatyckich, importerów, usługi. Dla Sinsay (własny łańcuch LPP)
-          grupa S2 nie dotyczy, rośnie znaczenie S4 (galerie).
+          Najsilniejsi: właściciele marek (4) i właściciele galerii (3). Inditex prowadzi sklepy przez
+          własną spółkę-córkę, nie przez franczyzę [Z, S32]. Można zmienić lub zdominować: producentów
+          azjatyckich, importerów, usługi. Dla Sinsay (własny łańcuch LPP) grupa S2 nie dotyczy, rośnie
+          znaczenie S4 (galerie).
         </p>
       </section>
 
@@ -7575,26 +8107,41 @@ tr.moved .at-wbar {
       <section class="at-panel" id="at-sektor" data-force="sektor" aria-labelledby="at-t-sektor" hidden>
         <button class="at-back" type="button" data-open="rys">Zestawienie wyników</button>
         <h3 id="at-t-sektor">Sektor (rywalizacja)</h3>
-        <p class="at-small">Liczba konkurentów, struktura udziałów, strategie.</p>
-        <p class="at-final">
-          Rozdrobniony, brak danych o udziałach; ostrość walki średnia [O].
-        </p>
+        <p class="at-verdict"><span class="at-scale" data-level="2"><i>MAŁA</i><i>ŚREDNIA</i><i>DUŻA</i></span> ostrość walki [O]</p>
         <dl class="at-sector-read">
           <div>
-            <dt><a href="#at-k4">Stopień koncentracji sektora</a></dt>
-            <dd data-criterion="3"></dd>
+            <dt>Liczba konkurentów</dt>
+            <dd>18 pozycji na mapie</dd>
           </div>
           <div>
-            <dt><a href="#at-k5">Ostrość walki konkurencyjnej</a></dt>
-            <dd data-criterion="4"></dd>
+            <dt>Struktura udziałów</dt>
+            <dd>bd.</dd>
           </div>
           <div>
-            <dt><a href="#at-tab">Łączna ocena, tablica Z.10</a></dt>
-            <dd data-criterion="total"></dd>
+            <dt><a href="#at-mapa">Strategie: grupy strategiczne</a></dt>
+            <dd>7</dd>
           </div>
         </dl>
+        <ol class="at-points">
+          <li>
+            <b>Koncentracja:</b> żaden gracz nie ma potwierdzonej przewagi. Cztery znane spółki mają
+            zbliżone przychody, 29,7–40,2 mln EUR w 2025 r. [Z, S30]; udziały w rynku bd.
+          </li>
+          <li>
+            <b>Ostrość walki:</b> kilka silnych sieci w jednym centrum (Podgorica), walka ceną i
+            lokalizacją; niewielka liczba graczy ją łagodzi [O].
+          </li>
+          <li>
+            <b>Strategie:</b> siedem grup na mapie; najciaśniej jest między młodzieżowym fast fashion
+            (1B), sportem (2) i multimarkami (3), których koła zachodzą na siebie [O].
+          </li>
+        </ol>
+        <p class="at-final">
+          Rozdrobniony, ostrość walki średnia [O]. Najostrzej zrobi się w luce, w którą wchodzi
+          Sinsay: obok grupy 1B i platform.
+        </p>
         <p class="at-small">
-          Podstawa: sekcja <a href="#at-a">A</a>, tablica Z.10 poz. 4-5.
+          Podstawa: sekcja <a href="#at-a">A</a>, <a href="#at-mapa">mapa grup strategicznych</a>.
         </p>
       </section>
 
@@ -7603,85 +8150,41 @@ tr.moved .at-wbar {
 </section>
 
 <div class="wrap">
-  <!-- ===== Tablica Z.10: schemat oceny z suwakami =====
-       Wiersze tablicy i mały krzyż w doku rysuje atrakcyjnosc.js. -->
-  <section class="sec at-score" id="at-tab" aria-labelledby="at-t-tab">
-    <aside class="at-dock" aria-label="Łączna ocena sektora">
-      <svg class="at-mini" viewBox="0 0 200 200" aria-hidden="true"></svg>
-      <div class="at-dock-txt">
-        <p class="at-dock-num"><b data-total>86</b><span>/150</span></p>
-        <p class="at-dock-who" aria-live="polite">ocena autora</p>
-      </div>
-      <button class="at-reset" type="button" disabled>Przywróć ocenę autora</button>
-    </aside>
-    <div>
-      <h2 id="at-t-tab" class="fit rv">Ocena atrakcyjności</h2>
-      <p class="lede rv">
-        <span class="at-tag">Tablica Z.10.</span> Waga 1-3 (z szablonu, suma 30), ocena 1-5
-        (wyższa = korzystniejszy wpływ na sektor), ocena ważona = waga × ocena. Obliczone skryptem
-        Python.
-      </p>
-      <p class="at-how rv">
-        <i class="at-how-mark" aria-hidden="true"></i>
-        <span>
-          Różowa kreska to ocena autora [O]. Przesuń suwak, a łączna ocena policzy się na nowo w
-          tablicy i w środku krzyża; jeden przycisk przywraca ocenę autora.
-        </span>
-      </p>
-      <table class="at-z10 rv">
-        <thead>
-          <tr>
-            <th class="num">Lp.</th>
-            <th>Kryterium</th>
-            <th>Waga</th>
-            <th>Wartość w sektorze (1-5) [O]</th>
-            <th class="num">Ocena ważona</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-        <tfoot>
-          <tr>
-            <td></td>
-            <th>Łączna ocena</th>
-            <td class="num"><b>30</b></td>
-            <td></td>
-            <td class="num at-sum"><b data-total>86</b> z 150 (<span data-percent>57,3%</span>)</td>
-          </tr>
-        </tfoot>
-      </table>
-      <p class="note">
-        Kolejność wag jak w szablonie (waga 2 przy poz. 4 jest z szablonu:
-        3,3,3,2,3,2,1,2,3,1,2,1,1,1,2, suma 30; sprawdzone).
-      </p>
-    </div>
-  </section>
-
-  <!-- ===== Wniosek końcowy ===== -->
+  <!-- ===== Wniosek końcowy =====
+       Profil pięciu sił (.at-forces) wstawia atrakcyjnosc.js; bez sumy punktów. -->
   <section class="sec" id="at-wniosek" aria-labelledby="at-t-wniosek">
     <div></div>
     <div>
       <h2 id="at-t-wniosek" class="fit rv">Wniosek końcowy</h2>
       <blockquote class="rv">
-        Sektor uzyskał 86/150 pkt (57,3%): umiarkowanie atrakcyjny, mały i dojrzały, ale
-        rozdrobniony i otwarty.
+        Sektor umiarkowanie atrakcyjny: żadna z pięciu sił nie jest duża, a dla Sinsay zostaje luka
+        tanio i szeroko.
       </blockquote>
+      <ul class="at-forces at-forces-wide rv" data-forces="wniosek" aria-label="Pięć sił Portera, wyniki z rys. Z.2"></ul>
       <p class="lede rv">
-        Największą siłę w sektorze mają marki-franczyzodawcy i właściciele galerii (4/5 i 3/5):
-        kontrolują niepowtarzalne marki i dostęp do ograniczonej powierzchni (ok. 88 000 m² w
-        Podgoricy). Nabywcy są rozproszeni, lecz przy zerowym koszcie zmiany zmuszają do
-        konkurowania ceną, szczególnie Podgorica i klienci online. Rozwój sektora zależy od klientów
+        Najsilniej naciskają właściciele marek i galerii (4/5 i 3/5): kontrolują niepowtarzalne
+        marki i dostęp do ograniczonej powierzchni (ok. 88 000 m² w Podgoricy). Inditex działa tu
+        przez własną spółkę-córkę i ma jeden z dwóch największych znanych przychodów (39,9 mln EUR
+        w 2025 r. [Z, S30]). Nabywcy są rozproszeni, lecz przy zerowym koszcie zmiany zmuszają do
+        konkurowania ceną, szczególnie w Podgoricy i online. Rozwój sektora zależy od klientów
         stolicy i od turystów sezonowych.
       </p>
       <p class="rv">
-        Wejście Sinsay jest uzasadnione jako tania wartość w segmencie masowym, pod warunkiem
-        skromnej skali (plan 5 lokali, docelowo ok. 10) i lokalizacji także poza Podgoricą, gdzie
-        sieci są nieobecne. Główne ryzyka: mały rynek, sezonowość, presja platform online i rosnąca
-        podaż galerii. Wniosek jest oceną własną [O].
+        Mapa grup pokazuje, z kim Sinsay naprawdę konkuruje: z młodzieżowym fast fashion (grupa 1B)
+        oraz z platformami i odzieżą używaną, a nie z Zarą ani ze sportem. Stoi nad barierą
+        mobilności, na skraju obszaru korzyści strategicznych, i do ok. 2030 r. może do niego wejść.
+      </p>
+      <p class="rv">
+        Wejście jest uzasadnione jako tania wartość w segmencie masowym, pod warunkiem skromnej skali
+        (plan 5 lokali, docelowo ok. 10) i lokalizacji także poza Podgoricą. Tam Sinsay nie będzie
+        sam: New Yorker ma sklepy w Bijelo Polje i Radanovićiach [Z, S37]. Główne ryzyka: odpowiedź
+        grupy 1B w tych samych miastach, presja platform online, mały rynek, sezonowość i nowa podaż
+        galerii. Wniosek jest oceną własną [O].
       </p>
     </div>
   </section>
 
-  <!-- ===== Źródła (at-z1–at-z29 = PORT-S1–PORT-S29) i braki danych ===== -->
+  <!-- ===== Źródła (at-z1–at-z29 = PORT-S1–S29, at-z30–at-z47 = MAPA-S1–S18) i braki danych ===== -->
   <section class="sec" id="at-zrodla" aria-labelledby="at-t-zrodla">
     <div></div>
     <div>
@@ -7689,15 +8192,19 @@ tr.moved .at-wbar {
       <details>
         <summary>Czego nie znaleziono / dane słabe</summary>
         <ul class="at-list">
-          <li>Udziały rynkowe firm (Tablica Z.9): bd., całość.</li>
-          <li>Liczba sklepów poza Zara Podgorica (1): bd. dla Inditex ogółem, F&amp;F, Mango i innych.</li>
+          <li>Udziały rynkowe firm (Tablica Z.9): bd., brak wartości rynku za lata 2024–2025.</li>
+          <li>Przychody: tylko cztery spółki i tylko lata 2024–2025 (dwa punkty zamiast trendu); tożsamość marek Donator i BDS.ME: bd.</li>
+          <li>Ceny koszyka na mapie grup: niezmierzone (sklepy online odrzucają automat), położenia na osi ceny to ocena własna; kotwice cen z jednego źródła wtórnego, dane europejskie.</li>
+          <li>Liczba działów asortymentu: ocena własna, na stronach marek sprawdzona tylko u Sinsay.</li>
+          <li>Liczba sklepów: z katalogu planplus i list galerii (daty wpisów bd.), nie z lokalizatorów marek; Inditex poza Podgoricą i Mango: bd.; Sport Vision ok. 8 to liczba wpisów, nie potwierdzenie.</li>
+          <li>Inditex Montenegro jako spółka-córka: z katalogu biur Inditex i wpisu w Top 100; potwierdzenie w rejestrze CRPS do zrobienia.</li>
           <li>LC Waikiki, H&amp;M, Koton, DeFacto, Terranova, Takko, Pepco w CG: brak potwierdzenia (nie znaczy, że nie ma).</li>
           <li>Czynsze i pustostany w galeriach, rentowność sektora, koszt wejścia: bd.</li>
           <li>Odzież używana, Shein, skala zakupów online z platform: bd. (Monstat/Poczta/Administracja Celna nie ewidencjonują).</li>
           <li>Obrót handlu detalicznego odzieżą w 2024-2025 i serii całkowitego obrotu 2014/2017/2020 (tylko wykres w PDF): bd.</li>
           <li>
             Słabe źródła: listy najemców z Wikipedii i portali turystycznych (bez dat), SeeNews o
-            franczyzie Delta Sport (nieaktualna), wielkość Mall of Montenegro 17 000 vs 15 000 m², plan
+            franczyzie Delta Sport (nieaktualna: dziś spółka-córka Inditex Montenegro), wielkość Mall of Montenegro 17 000 vs 15 000 m², plan
             Sinsay z jednego artykułu (biznesradar), konflikt VAT/cło 21%.
           </li>
           <li>Współrzędne punktów galerii przybliżone, do sprawdzenia na mapie.</li>
@@ -7763,7 +8270,7 @@ tr.moved .at-wbar {
         <li id="at-z12">
           <b>SeeNews</b> ·
           <a href="https://seenews.com/news/serbias-delta-holding-fashion-division-to-open-10-zara-stores-194740">Delta
-          Holding fashion/Zara</a> (franczyza Serbia i CG, bez daty)
+          Holding fashion/Zara</a> (franczyza Serbia i CG, bez daty; dla CG nieaktualne, por. źródło 32)
         </li>
         <li id="at-z13">
           <b>Fashion Company</b> ·
@@ -7843,6 +8350,100 @@ tr.moved .at-wbar {
           <a href="https://www.postacg.me/wp-content/uploads/Carinjenje-za-fizicka-i-pravna-lica.pdf.pdf">Odprawa
           celna</a>; <a href="https://pe.usps.com/text/Imm/mo_014.htm">USPS</a>
         </li>
+        <li id="at-z30">
+          <b>Top 100 firm Czarnogóry</b> ·
+          <a href="https://top-cg-firme.com/">Zestawienie wg przychodów, sprawozdania za 2025 r. (2024 jako
+          rok poprzedni)</a> (aktualizacja 6.12.2026; dane z IRMS, Uprava prihoda i carina)
+        </li>
+        <li id="at-z31">
+          <b>Apartstyle / Layers of Beauty</b> ·
+          <a href="https://www.apartstyle.com/post/zara-vs-h-and-m-uniqlo-shein-mango">Porównanie cen H&amp;M,
+          Zara, Mango</a> (średnie ceny w Europie, źródło wtórne, niezweryfikowane u źródła;
+          także layersofbeauty.com, dostęp 11.12.2026)
+        </li>
+        <li id="at-z32">
+          <b>PlanPlus / Inditex</b> ·
+          <a href="https://www.planplus.rs/crna-gora/inditex-montenegro/83879">Inditex Montenegro, Svetog Petra
+          Cetinjskog 120, Podgorica</a>; biura Inditex na zara.com (Czarnogóra jako filia)
+        </li>
+        <li id="at-z33">
+          <b>BIG Shopping Centers</b> ·
+          <a href="https://www.bigcenters.rs/podgorica/en/events/zara-brings-a-new-shopping-experience-to-big-fashion-center-podgorica-in-step-with-fashion-trends/">Zara
+          w BIG Fashion, 4.09.2025</a> (por. źródło 11)
+        </li>
+        <li id="at-z34">
+          <b>BIG Fashion Podgorica</b> ·
+          <a href="https://www.bigcenters.rs/podgorica/en/stores/">Lista sklepów</a> (Mango, F&amp;F,
+          Skechers, Beosport, City Moda Kids)
+        </li>
+        <li id="at-z35">
+          <b>PlanPlus</b> ·
+          <a href="https://www.planplus.rs/en/montenegro/bershka-fashion-clothing-accessories/66755">Bershka
+          Podgorica</a>
+        </li>
+        <li id="at-z36">
+          <b>PlanPlus</b> ·
+          <a href="https://www.planplus.rs/en/montenegro/pull-bear-fashion-clothing-accessories/66854">Pull&amp;Bear</a>;
+          <a href="https://www.planplus.rs/en/montenegro/stradivarius-fashion-clothing-accessories/66855">Stradivarius</a>
+        </li>
+        <li id="at-z37">
+          <b>PlanPlus</b> ·
+          <a href="https://www.planplus.rs/crna-gora/new-yorker/66765">New Yorker w CG: Podgorica, Radanovići,
+          Bijelo Polje</a> (wpisy katalogu, niezweryfikowane lokalizatorem marki)
+        </li>
+        <li id="at-z38">
+          <b>Textilwirtschaft</b> ·
+          <a href="https://www.textilwirtschaft.de/fashion-management/new-yorker-eroeffnet-ersten-store-in-montenegro-86703">New
+          Yorker otwiera pierwszy sklep w Podgoricy</a> (17.05.2010, 600 m²)
+        </li>
+        <li id="at-z39">
+          <b>PlanPlus</b> ·
+          <a href="https://www.planplus.rs/en/montenegro/podgorica/women-s-clothing">Odzież damska, Podgorica</a>;
+          <a href="https://www.planplus.rs/en/montenegro/podgorica/children-s-clothing">odzież dziecięca</a>
+          (Piazza Italia, Monsoon, Gant, Cortefiel i in.)
+        </li>
+        <li id="at-z40">
+          <b>PlanPlus</b> ·
+          <a href="https://www.planplus.rs/crna-gora/fashion-friends/39623">Fashion&amp;Friends, wpisy w CG</a>
+          (por. źródło 13)
+        </li>
+        <li id="at-z41">
+          <b>PlanPlus</b> ·
+          <a href="https://www.planplus.rs/crna-gora/sport-vision/119874">Sport Vision</a> oraz wpisy 83537,
+          76480, 78316, 119875, 148826, 148824, 78517; Intersport: wyszukiwanie w katalogu (Podgorica,
+          Nikšić, Ulcinj)
+        </li>
+        <li id="at-z42">
+          <b>BIG Fashion Podgorica</b> ·
+          <a href="https://www.bigcenters.rs/podgorica/en/stores/">Beosport i City Moda Kids na liście
+          sklepów</a> (por. źródło 34)
+        </li>
+        <li id="at-z43">
+          <b>Nike</b> ·
+          <a href="https://www.nike.com/retail/directory/montenegro">Katalog sklepów w CG</a> (2 sklepy
+          partnerskie)
+        </li>
+        <li id="at-z44">
+          <b>PlanPlus</b> ·
+          <a href="https://www.planplus.rs/en/montenegro/podgorica/women-s-clothing">Lokale premium i butiki,
+          Podgorica</a> (Boss, Bogner, Diesel, Max Mara, Zegna; butiki lokalne)
+        </li>
+        <li id="at-z45">
+          <b>EMIS</b> ·
+          <a href="https://www.emis.com/php/company-profile/YU/Bdsrs_DOO_en_2128374.html">BDS.rs (Serbia), profil
+          spółki</a> (powiązanie z Sport Vision; źródło wtórne)
+        </li>
+        <li id="at-z46">
+          <b>Forbes Srbija / Investitor.me</b> ·
+          <a href="https://forbes.n1info.rs/biznis/nezvanicno-srpski-fashion-company-preuzeo-poslovanje-sportine-na-balkanu/">Fashion
+          Company przejmuje Sportinę (26.07.2024)</a>;
+          <a href="https://investitor.me/2024/07/28/sportina-dobija-novog-vlasnika/">investitor.me, 28.07.2024</a>
+        </li>
+        <li id="at-z47">
+          <b>ESM Magazine</b> ·
+          <a href="https://www.esmmagazine.com/retail/pepco-enters-north-macedonia-with-two-store-openings-in-skopje-315888">Pepco
+          w Macedonii Północnej</a> (czerwiec 2026)
+        </li>
       </ol>
     </div>
   </section>
@@ -7858,7 +8459,7 @@ tr.moved .at-wbar {
 </div>
 
 <!-- ===== Stopka ===== -->
-<footer class="wrap">Analiza atrakcyjności · Sinsay w Czarnogórze · 27 listopada 2026</footer>
+<footer class="wrap">Analiza atrakcyjności · Sinsay w Czarnogórze · 11 grudnia 2026</footer>
 
 </div>
 
@@ -10551,6 +11152,72 @@ function renderNextChapters() {
   });
 }
 
+/* ===== Widoczność: czy element jest teraz w kadrze =====
+   Jeden wspólny IntersectionObserver zamiast odczytów układu. Ukryty widok
+   (display: none) też daje „poza kadrem”, więc osobno nie trzeba go sprawdzać.
+   P.watchVisible(element, onChange?)  zaczyna śledzenie; onChange(visible) przy każdej
+                                       zmianie, także pierwszej (po klatce od startu)
+   P.isOnScreen(element)               true/false z ostatniej obserwacji; element
+                                       dotąd nieśledzony zaczyna być śledzony,
+                                       a do pierwszej obserwacji jest „poza kadrem”
+   Mikroruch (iskry, pingi, struny) odpalaj tylko, gdy P.isOnScreen(...) === true. */
+
+const visibilityState = new Map();   // element -> { visible, listeners }
+let visibilityObserver = null;
+
+function onVisibilityChange(entries) {
+  entries.forEach((entry) => {
+    const state = visibilityState.get(entry.target);
+    if (!state) {
+      return;
+    }
+    const wasVisible = state.visible;
+    state.visible = entry.isIntersecting;
+    if (state.visible !== wasVisible || !state.reported) {
+      state.reported = true;
+      state.listeners.forEach((listener) => listener(state.visible));
+    }
+  });
+}
+
+P.watchVisible = function (element, onChange) {
+  if (!("IntersectionObserver" in window)) {
+    visibilityState.set(element, { visible: true, listeners: [], reported: true });
+    if (onChange) {
+      onChange(true);
+    }
+    return;
+  }
+  let state = visibilityState.get(element);
+  if (!state) {
+    state = { visible: false, listeners: [], reported: false };
+    visibilityState.set(element, state);
+    if (!visibilityObserver) {
+      visibilityObserver = new IntersectionObserver(onVisibilityChange);
+    }
+    visibilityObserver.observe(element);
+  }
+  if (onChange) {
+    state.listeners.push(onChange);
+  }
+};
+
+P.isOnScreen = function (element) {
+  if (!visibilityState.has(element)) {
+    P.watchVisible(element);
+  }
+  return visibilityState.get(element).visible;
+};
+
+/* Nieskończone animacje hero (orbita, puls) stoją, gdy hero jest poza kadrem. */
+function pauseHeroesOffScreen() {
+  findAll(".hero").forEach((hero) => {
+    P.watchVisible(hero, (visible) => {
+      hero.classList.toggle("off-screen", !visible);
+    });
+  });
+}
+
 /* ===== Ujawnianie przy scrollu (.rv -> .in) ===== */
 
 let revealObserver = null;
@@ -10833,6 +11500,7 @@ P.boot = function () {
   renderNextChapters();
   labelStackedTables();
   P.reveal(document);
+  pauseHeroesOffScreen();
   findAll("sup a, .bar-sub .letters a").forEach((link) => P.bindPreview(link));
   addEventListener("hashchange", P.route);
   addEventListener("resize", onResize);
@@ -10868,7 +11536,7 @@ P.chapters=[
     n: "03",
     name: "Atrakcyjność",
     title: "Analiza atrakcyjności",
-    line: "Atrakcyjność rynku odzieży w Czarnogórze według pięciu sił Portera."
+    line: "Pięć sił Portera i mapa grup strategicznych: z kim Sinsay naprawdę konkuruje."
   }
 ];
 
@@ -10922,7 +11590,10 @@ function createScene(group) {
       const schedule = () => {
         const timer = setTimeout(() => {
           timers.delete(timer);
-          action();
+          // poza kadrem (przewinięta mapa) mikroruch nie odpala
+          if (P.isOnScreen(home.svg)) {
+            action();
+          }
           schedule();
         }, minDelay + Math.random() * (maxDelay - minDelay));
         timers.add(timer);
@@ -10934,9 +11605,12 @@ function createScene(group) {
       if (REDUCED_MOTION) {
         return;
       }
+      // restart bez wymuszania układu: klasa wraca w następnej klatce
       element.classList.remove("go");
-      void element.getBoundingClientRect(); // restart animacji
-      element.classList.add("go");
+      cancelAnimationFrame(element.pulseFrame);
+      element.pulseFrame = requestAnimationFrame(() => {
+        element.classList.add("go");
+      });
     },
 
     card(element, html) {
@@ -11267,10 +11941,11 @@ P.chapter("home", {
    ---------------------------------------------------------------- */
 
 /* =====================================================================
-   Rozdział 03: Atrakcyjność (analiza sektora wg Portera)
-   Znaczniki [Z]/[S]/[O] i przypisy, tarcza obrotu w hero, wykres udziałów,
-   mapa grup strategicznych, krzyż pięciu sił z panelami, tablica Z.10
-   z suwakami, wynik i warstwa mapy na stronie głównej.
+   Rozdział 03: Atrakcyjność (analiza sektora wg Portera i mapa grup)
+   Znaczniki [Z]/[S]/[O] i przypisy, profil pięciu sił (hero, wniosek,
+   strona główna), tarcza obrotu w hero, wykres udziałów, przychody
+   czterech spółek, mapa grup strategicznych budowana krokami Załącznika 4,
+   krzyż pięciu sił z panelami, warstwa mapy na stronie głównej.
    Dane: atrakcyjnosc.dane.js (P.data.atrakcyjnosc).
    ===================================================================== */
 
@@ -11283,33 +11958,50 @@ const AT_MARK_NAMES = {
 };
 
 /* Krzyż: układ jak na rysunku Portera (nowi konkurenci u góry, substytuty
-   u dołu, dostawcy po lewej, nabywcy po prawej). Oceny B i C to słowo
-   z notatki (ŚREDNIA [O]), więc pokazujemy je na skali trzech stopni. */
+   u dołu, dostawcy po lewej, nabywcy po prawej). Wyniki sił są w danych
+   (forces); tu tylko położenie węzłów. */
 const AT_CROSS = {
-  width: 680,
-  height: 760,
   centerX: 340,
   centerY: 380,
   nodeRadius: 50,
   coreRadius: 124,
 };
 
-const AT_FORCES = [
-  { id: "b", label: "Nowi konkurenci", x: 340, y: 120, labelY: 50,
-    spoken: "Groźba pojawienia się nowych konkurentów: średnia",
-    segments: 3, value: 2, text: "średnia" },
-  { id: "d", label: "Dostawcy", x: 80, y: 380, labelY: 470,
-    spoken: "Siła oddziaływania dostawców: średnio 2,4 na 5",
-    segments: 5, value: 2.4, text: "2,4", unit: "/5" },
-  { id: "e", label: "Nabywcy", x: 600, y: 380, labelY: 470,
-    spoken: "Siła oddziaływania nabywców: średnio 2,25 na 5",
-    segments: 5, value: 2.25, text: "2,25", unit: "/5" },
-  { id: "c", label: "Substytuty", x: 340, y: 640, labelY: 736,
-    spoken: "Groźba pojawienia się substytutów: średnia",
-    segments: 3, value: 2, text: "średnia" },
-];
+const AT_CROSS_PLACES = {
+  b: { x: 340, y: 120, labelY: 50 },
+  d: { x: 80, y: 380, labelY: 470 },
+  e: { x: 600, y: 380, labelY: 470 },
+  c: { x: 340, y: 640, labelY: 736 },
+};
 
 const AT_PANEL_IDS = ["rys", "b", "c", "d", "e", "sektor"];
+
+/* Mapa grup: rysunek 660 × 600, 1 jednostka skali 0–5 = 100 jednostek rysunku.
+   Promień koła grupy = GROUP_SCALE × √(udział w liczbie sklepów), więc pole
+   koła jest proporcjonalne do liczby sklepów. Koła bez danych mają stały
+   promień i przerywany kontur. */
+const AT_MAP = {
+  left: 70,
+  bottom: 530,
+  unit: 100,
+  groupScale: 145,
+  unknownRadius: 30,
+};
+
+/* Stany sceny mapy: kroki Załącznika 4 plus „mapa gotowa”. */
+const AT_MAP_STATES = 8;
+const AT_MAP_FINAL = AT_MAP_STATES - 1;
+
+/* Gdzie stoi kod grupy względem koła. */
+const AT_GROUP_TAGS = {
+  "1A": "right",
+  "1B": "top",
+  "2": "bottomRight",
+  "3": "bottom",
+  "4": "top",
+  "5": "bottom",
+  "6": "bottom",
+};
 
 /* ===== Pomocnicze ===== */
 
@@ -11325,16 +12017,16 @@ function escapeHtml(text) {
     .replace(/"/g, "&quot;");
 }
 
-/* Liczba po polsku z przecinkiem: 57.33 -> „57,3”. */
-function formatDecimal(value, digits) {
+/* Liczba po polsku z przecinkiem: 3.25 -> „3,25”, 2 -> „2,0”. */
+function formatDecimal(value, digits, maxDigits = digits) {
   return value.toLocaleString("pl-PL", {
     minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
+    maximumFractionDigits: maxDigits,
   });
 }
 
-function formatPercent(total, maximum) {
-  return formatDecimal(total / maximum * 100, 1) + "%";
+function formatPoint(x, y) {
+  return "(" + formatDecimal(x, 1, 2) + "; " + formatDecimal(y, 1, 2) + ")";
 }
 
 function sourceSupHtml(numbers) {
@@ -11342,12 +12034,6 @@ function sourceSupHtml(numbers) {
     '<a href="#at-z' + number + '" aria-label="Źródło ' + number + '">' + number + "</a>"
   ));
   return "<sup>" + links.join(",") + "</sup>";
-}
-
-/* Element jest choć trochę na ekranie (mikroruchy poza ekranem nie mają sensu). */
-function isOnScreen(element) {
-  const box = element.getBoundingClientRect();
-  return box.bottom > 0 && box.top < innerHeight && box.width > 0;
 }
 
 /* Łuk okręgu od kąta do kąta (stopnie, 0 = godzina 12, zgodnie z zegarem). */
@@ -11363,6 +12049,19 @@ function arcPath(centerX, centerY, radius, startAngle, endAngle) {
   const [endX, endY] = toPoint(endAngle);
   const largeArc = endAngle - startAngle > 180 ? 1 : 0;
   return "M" + startX + " " + startY + "A" + radius + " " + radius + " 0 " + largeArc + " 1 " + endX + " " + endY;
+}
+
+/* Jednorazowa animacja klasy .go bez wymuszania układu: klasa wraca w następnej klatce. */
+function replayClass(element) {
+  element.classList.remove("go");
+  cancelAnimationFrame(element.replayFrame);
+  element.replayFrame = requestAnimationFrame(() => {
+    element.classList.add("go");
+  });
+}
+
+function pickRandom(list) {
+  return list[Math.floor(Math.random() * list.length)];
 }
 
 /* Powtarzanie akcji w losowych odstępach; wszystko kasuje stop().
@@ -11492,10 +12191,11 @@ function renderMarks(root) {
   textNodes.forEach(renderMarksInTextNode);
 }
 
-/* Przypisy rozdziału: karta źródła i przejście do listy. Źródło bez adresu
-   (wyszukiwanie własne) dostaje własną kartę, bo karta z core.js wymaga linku. */
-function bindSourceLinks(view) {
-  findAll("sup a", view).forEach((link) => {
+/* Przypisy: karta źródła i przejście do listy. Źródło bez adresu
+   (wyszukiwanie własne) dostaje własną kartę, bo karta z core.js wymaga linku.
+   scope: gdzie szukać przypisów; view: gdzie leży lista źródeł. */
+function bindSourceLinks(scope, view) {
+  findAll("sup a", scope).forEach((link) => {
     const source = findOne('[id="' + link.getAttribute("href").slice(1) + '"]', view);
     if (source && !findOne("a[href^='http']", source)) {
       link.cardHtml = () => (
@@ -11505,6 +12205,61 @@ function bindSourceLinks(view) {
       );
     }
     P.bindPreview(link);
+  });
+}
+
+/* ===== Profil pięciu sił: werdykt bez sumy punktów =====
+   Każda siła na własnej skali: groźby i rywalizacja na trzech stopniach
+   (MAŁA / ŚREDNIA / DUŻA), dostawcy i nabywcy na pięciu (średnia 0–5).
+   Ten sam pierścień rysuje krzyż (SVG z elementów) i lista .at-forces (HTML). */
+
+function gaugeSegments(force, centerX, centerY, radius) {
+  const gap = force.segments === 3 ? 10 : 8;
+  const span = 360 / force.segments;
+  const segments = [];
+  for (let segment = 0; segment < force.segments; segment++) {
+    const start = segment * span + gap / 2;
+    const end = (segment + 1) * span - gap / 2;
+    segments.push({ d: arcPath(centerX, centerY, radius, start, end), lit: false });
+    const lit = Math.max(0, Math.min(1, force.value - segment));
+    if (lit > 0) {
+      segments.push({ d: arcPath(centerX, centerY, radius, start, start + (end - start) * lit), lit: true, order: segment });
+    }
+  }
+  return segments;
+}
+
+function forceHref(force, prefix) {
+  return prefix + "at-" + force.id;
+}
+
+/* Lista .at-forces: pierścień, wartość w środku, nazwa pod spodem.
+   prefix: "#" w rozdziale, "#/atrakcyjnosc/" na stronie głównej. */
+function forceStripHtml(prefix) {
+  return atData().forces.map((force, index) => {
+    const paths = gaugeSegments(force, 32, 32, 26).map((segment) => (
+      '<path class="' + (segment.lit ? "at-fs-on" : "at-fs") + '" d="' + segment.d + '"' +
+        (segment.lit ? ' style="--k:' + segment.order + '"' : "") + "/>"
+    ));
+    const value = force.unit ? force.text : "śr.";
+    return (
+      '<li style="--i:' + index + '">' +
+        '<a href="' + forceHref(force, prefix) + '" aria-label="' + escapeHtml(force.spoken) + '">' +
+          '<svg viewBox="0 0 64 64" aria-hidden="true">' +
+            paths.join("") +
+            '<text x="32" y="' + (force.unit ? 38 : 37) + '" text-anchor="middle"' +
+              ' class="' + (force.unit ? "at-fs-num" : "at-fs-word") + '">' + value + "</text>" +
+          "</svg>" +
+          '<span class="at-fs-label">' + force.short + "</span>" +
+        "</a>" +
+      "</li>"
+    );
+  }).join("");
+}
+
+function renderForceStrips(view) {
+  findAll(".at-forces", view).forEach((list) => {
+    list.innerHTML = forceStripHtml("#");
   });
 }
 
@@ -11535,6 +12290,7 @@ function createMarketDisc(view) {
   }
 
   let yearIndex = retail.years.length - 1;
+  let pinkDots = [];
 
   function readout(key, html) {
     findOne('[data-read="' + key + '"]', figure).innerHTML = html;
@@ -11556,6 +12312,7 @@ function createMarketDisc(view) {
       }
       dot.setAttribute("class", "at-dot " + kind);
     });
+    pinkDots = dots.slice(0, clothing);
 
     readout("clothing", formatDecimal(retail.clothing[index], 1) + "%");
     readout("shoes", formatDecimal(retail.shoes[index], 1) + "%");
@@ -11584,21 +12341,17 @@ function createMarketDisc(view) {
 
   // mikroruch: pojedyncze kropki odzieży „mrugają” w losowych chwilach
   function twinkle() {
-    if (!isOnScreen(svg)) {
+    if (!P.isOnScreen(svg) || !pinkDots.length) {
       return;
     }
-    const pinkDots = dots.filter((dot) => dot.classList.contains("pk"));
-    const dot = pinkDots[Math.floor(Math.random() * pinkDots.length)];
-    dot.classList.remove("go");
-    void dot.getBoundingClientRect();
-    dot.classList.add("go");
+    replayClass(pickRandom(pinkDots));
   }
   svg.addEventListener("animationend", (event) => event.target.classList.remove("go"));
 
   return {
     start(ticker) {
       ticker.every(twinkle, 700, 2600);
-      ticker.every(twinkle, 1500, 4200);
+      ticker.every(twinkle, 1600, 4200);
     },
   };
 }
@@ -11627,166 +12380,736 @@ function drawSharesChart() {
   });
 }
 
-/* ===== Mapa grup strategicznych [O] ===== */
+/* ===== Przychody czterech spółek: 2024 (kontur) i 2025 (wypełnienie) ===== */
 
-function createGroupMap(view) {
-  const figure = findOne(".at-groups", view);
-  const svg = findOne(".at-groups-svg", figure);
-  const readout = findOne(".at-groups-read", figure);
-  const data = atData();
-  const plot = { left: 78, right: 660, top: 24, bottom: 372 };
-  const xAt = (value) => plot.left + value * (plot.right - plot.left);
-  const yAt = (value) => plot.bottom - value * (plot.bottom - plot.top);
-  const items = [];
+function renderRevenues(view) {
+  const list = findOne(".at-rev-list", view);
+  const rows = atData().revenues;
+  const largest = Math.max(...rows.map((row) => row.y2025));
+  list.innerHTML = rows.map((row, index) => (
+    '<li style="--a:' + (row.y2024 / largest).toFixed(3) + "; --b:" + (row.y2025 / largest).toFixed(3) + "; --i:" + index + '">' +
+      '<span class="at-rev-n"><b>' + escapeHtml(row.name) + "</b><small>" + escapeHtml(row.note) + "</small></span>" +
+      '<span class="at-rev-bars" aria-hidden="true"><i class="y24"></i><i class="y25"></i></span>' +
+      '<span class="at-rev-v">' +
+        formatDecimal(row.y2024, 1) + " → <b>" + formatDecimal(row.y2025, 1) + "</b>" +
+        '<em>' + row.change + "</em>" +
+      "</span>" +
+    "</li>"
+  )).join("");
+}
 
-  // osie ze strzałkami
-  svgElement("path", {
-    class: "at-axis",
-    d: "M" + plot.left + " " + plot.bottom + "H" + (plot.right + 8) + "M" + plot.left + " " + plot.bottom + "V" + (plot.top - 8),
-  }, svg);
-  svgElement("path", {
-    class: "at-axis",
-    d: "M" + (plot.right + 1) + " " + (plot.bottom - 5) + "l7 5-7 5M" + (plot.left - 5) + " " + (plot.top - 7) + "l5-7 5 7",
-  }, svg);
-  const axisLabels = [
-    { text: "cena niska", x: plot.left, y: plot.bottom + 30, anchor: "start" },
-    { text: "cena wysoka", x: plot.right, y: plot.bottom + 30, anchor: "end" },
-    { text: "pozycjonowanie cenowe", x: (plot.left + plot.right) / 2, y: plot.bottom + 30, anchor: "middle", strong: true },
-    { text: "sieci w galeriach", x: plot.left - 14, y: plot.top + 6, anchor: "end", vertical: true },
-    { text: "lokalnie i online", x: plot.left - 14, y: plot.bottom, anchor: "start", vertical: true },
-  ];
-  axisLabels.forEach((label) => {
-    const text = svgElement("text", {
-      class: "at-axis-label" + (label.strong ? " strong" : ""),
-      x: label.x,
-      y: label.y,
-      "text-anchor": label.anchor,
-    }, svg);
-    if (label.vertical) {
-      text.setAttribute("transform", "rotate(-90 " + label.x + " " + label.y + ")");
+/* ===== Skale mapy: progi ceny i dziesięć działów ===== */
+
+function renderMapRules(view) {
+  const data = atData().strategicMap;
+  findOne(".at-rule-price", view).innerHTML = data.priceSteps.map((step) => (
+    "<li><b>" + step.score + "</b><span>" + step.range + "</span></li>"
+  )).join("");
+  findOne(".at-rule-depts", view).innerHTML = data.departments.map((name, index) => (
+    '<li style="--i:' + index + '"><b>' + (index + 1) + "</b><span>" + escapeHtml(name) + "</span></li>"
+  )).join("");
+}
+
+/* ===== Tablica firm pod mapą ===== */
+
+function firmLetter(index) {
+  return String.fromCharCode(97 + index); // a, b, c … jak na rysunku Z.3
+}
+
+function renderFirmTable(view) {
+  const data = atData().strategicMap;
+  const labels = ["Firma / marka", "Grupa", "Cena", "Asortyment (działy)", "Sklepy w CG", "Operator"];
+  const cell = (index, html, className) => (
+    '<td class="' + (className || "") + '" data-l="' + labels[index] + '">' + html + "</td>"
+  );
+  const rows = data.firms.map((firm, index) => (
+    "<tr>" +
+      "<th>" +
+        '<span class="at-letter">' + firmLetter(index) + "</span> " + escapeHtml(firm.name) +
+        (firm.sources.length ? " " + sourceSupHtml(firm.sources) : "") +
+      "</th>" +
+      cell(1, firm.group, "num") +
+      cell(2, formatDecimal(firm.x, 1), "num") +
+      cell(3, formatDecimal(firm.y, 1) + " (" + firm.departments + ")", "num") +
+      cell(4, escapeHtml(firm.stores)) +
+      cell(5, escapeHtml(firm.operator)) +
+    "</tr>"
+  ));
+  const sinsay = data.sinsay;
+  rows.push(
+    '<tr class="at-us">' +
+      "<th>" + escapeHtml(sinsay.name) + ", planowany 2027 " + sourceSupHtml(sinsay.sources) + "</th>" +
+      cell(1, "luka", "num") +
+      cell(2, formatDecimal(sinsay.x, 1), "num") +
+      cell(3, formatDecimal(sinsay.y, 1) + " (" + sinsay.departments + ")", "num") +
+      cell(4, escapeHtml(sinsay.stores)) +
+      cell(5, escapeHtml(sinsay.operator)) +
+    "</tr>"
+  );
+  findOne(".at-firms tbody", view).innerHTML = rows.join("");
+}
+
+/* ===== Mapa grup strategicznych: rysunek ===== */
+
+function mapX(value) {
+  return AT_MAP.left + value * AT_MAP.unit;
+}
+
+function mapY(value) {
+  return AT_MAP.bottom - value * AT_MAP.unit;
+}
+
+function groupRadius(group) {
+  if (group.unknown) {
+    return AT_MAP.unknownRadius;
+  }
+  return AT_MAP.groupScale * Math.sqrt(group.storeShare / 100);
+}
+
+/* Kropki firm o tym samym położeniu rozsuwamy w małym pierścieniu. */
+function firmOffsets(firms) {
+  const buckets = {};
+  firms.forEach((firm) => {
+    if (firm.cloud) {
+      return;
     }
-    text.textContent = label.text;
+    const key = firm.x + ":" + firm.y;
+    (buckets[key] = buckets[key] || []).push(firm);
+  });
+  const offsets = {};
+  Object.values(buckets).forEach((bucket) => {
+    bucket.forEach((firm, index) => {
+      if (bucket.length === 1) {
+        offsets[firm.id] = [0, 0];
+        return;
+      }
+      const angle = -Math.PI / 2 + index * 2 * Math.PI / bucket.length;
+      offsets[firm.id] = [Math.cos(angle) * 8, Math.sin(angle) * 8];
+    });
+  });
+  return offsets;
+}
+
+function groupTagPosition(group, radius) {
+  const centerX = mapX(group.x);
+  const centerY = mapY(group.y);
+  const place = AT_GROUP_TAGS[group.id] || "top";
+  if (place === "right") {
+    return { x: centerX + radius + 8, y: centerY + 6, anchor: "start" };
+  }
+  if (place === "bottom") {
+    return { x: centerX, y: centerY + radius + 20, anchor: "middle" };
+  }
+  if (place === "bottomRight") {
+    return { x: centerX + radius * 0.72 + 6, y: centerY + radius * 0.72 + 18, anchor: "start" };
+  }
+  return { x: centerX, y: centerY - radius - 9, anchor: "middle" };
+}
+
+/* Rysuje całą mapę raz; kroki tylko włączają warstwy (klasa .is-on). */
+function drawStrategicMap(svg) {
+  const data = atData().strategicMap;
+  const layers = [];
+  const firmsById = {};
+  data.firms.forEach((firm, index) => {
+    firmsById[firm.id] = Object.assign({ letter: firmLetter(index) }, firm);
   });
 
-  function addItem(group, describe) {
-    group.setAttribute("tabindex", "0");
-    group.setAttribute("role", "button");
-    group.setAttribute("aria-pressed", "false");
-    items.push({ group, describe });
-    group.addEventListener("click", () => select(group));
-    group.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        select(group);
-      }
-    });
+  function layer(className, from, to, extra) {
+    const group = svgElement("g", Object.assign({ class: "at-ml " + className }, extra || {}), svg);
+    layers.push({ element: group, from, to: to === undefined ? AT_MAP_FINAL : to });
+    return group;
   }
 
-  // luka rynkowa: przerywany kontur
-  const gap = data.strategicGap;
-  const gapGroup = svgElement("g", { class: "at-grp-drift" }, svg);
-  const gapInner = svgElement("g", { class: "at-grp at-gap", style: "--i:4", "aria-label": "Luka rynkowa, ocena własna" }, gapGroup);
-  svgElement("ellipse", {
-    cx: xAt(gap.x),
-    cy: yAt(gap.y),
-    rx: gap.radiusX * (plot.right - plot.left),
-    ry: gap.radiusY * (plot.bottom - plot.top),
-  }, gapInner);
-  svgElement("text", { x: xAt(gap.x), y: yAt(gap.y) + 6, "text-anchor": "middle" }, gapInner).textContent = "luka";
-  addItem(gapInner, () => (
-    "<b>Luka [O]</b> Tania moda z szerokim asortymentem (damska, męska, dziecięca) w mniejszych " +
-    "miastach (Bijelo Polje, Tuzi, Ulcinj), gdzie galerie międzynarodowych sieci nie sięgają."
-  ));
+  // wzór kreskowania obszaru korzyści (jak kreskowany prostokąt na rysunku Z.3)
+  const defs = svgElement("defs", {}, svg);
+  const pattern = svgElement("pattern", {
+    id: "at-hatch",
+    width: 9,
+    height: 9,
+    patternUnits: "userSpaceOnUse",
+    patternTransform: "rotate(45)",
+  }, defs);
+  svgElement("line", { class: "at-hatch-line", x1: 0, y1: 0, x2: 0, y2: 9 }, pattern);
 
-  // cztery grupy
-  data.strategicGroups.forEach((group, index) => {
-    const drift = svgElement("g", { class: "at-grp-drift" }, svg);
-    const inner = svgElement("g", {
-      class: "at-grp",
+  // siatka i osie z podziałką 0–5
+  const axes = svgElement("g", { class: "at-axes" }, svg);
+  for (let tick = 0; tick <= 5; tick++) {
+    if (tick > 0) {
+      svgElement("path", { class: "at-grid", d: "M" + mapX(tick) + " " + mapY(0) + "V" + mapY(5) }, axes);
+      svgElement("path", { class: "at-grid", d: "M" + mapX(0) + " " + mapY(tick) + "H" + mapX(5) }, axes);
+    }
+    svgElement("text", { class: "at-tick-t", x: mapX(tick), y: mapY(0) + 24, "text-anchor": "middle" }, axes).textContent = tick;
+    if (tick > 0) {
+      svgElement("text", { class: "at-tick-t", x: mapX(0) - 14, y: mapY(tick) + 5, "text-anchor": "end" }, axes).textContent = tick;
+    }
+  }
+  svgElement("path", {
+    class: "at-axis",
+    d: "M" + mapX(0) + " " + (mapY(5) - 14) + "V" + mapY(0) + "H" + (mapX(5) + 14),
+  }, axes);
+  svgElement("path", {
+    class: "at-axis",
+    d: "M" + (mapX(0) - 5) + " " + (mapY(5) - 7) + "l5 -7 5 7M" + (mapX(5) + 7) + " " + (mapY(0) - 5) + "l7 5 -7 5",
+  }, axes);
+  // tytuł osi pionowej obrócony wzdłuż osi: nad nią stoją platformy (punkt 0,5; 5,0)
+  svgElement("text", {
+    class: "at-axis-t",
+    x: 0,
+    y: 0,
+    "text-anchor": "end",
+    transform: "translate(22 " + mapY(5) + ") rotate(-90)",
+  }, axes).textContent = "Kryterium A: szerokość asortymentu";
+  svgElement("text", { class: "at-axis-t", x: mapX(5), y: mapY(0) + 54, "text-anchor": "end" }, axes)
+    .textContent = "Kryterium B: cena produktów";
+
+  // krok 8: róg odcięty barierą (lekkie tło), pod wszystkim innym
+  const barrier = data.barrier;
+  const barrierY = (x) => barrier.intercept + barrier.slope * x;
+  const cutCorner = layer("at-ml-cut", 4);
+  svgElement("path", {
+    class: "at-cut",
+    d: "M" + mapX(0) + " " + mapY(0) + "V" + mapY(barrierY(0)) + "L" + mapX(5) + " " + mapY(barrierY(5)) + "V" + mapY(0) + "Z",
+  }, cutCorner);
+
+  // krok 7: obszar korzyści strategicznych
+  const area = data.advantageArea;
+  const areaLayer = layer("at-ml-area", 3);
+  const areaShape = svgElement("g", { class: "at-area" }, areaLayer);
+  svgElement("rect", {
+    class: "at-area-fill",
+    x: mapX(area.x0),
+    y: mapY(area.y1),
+    width: (area.x1 - area.x0) * AT_MAP.unit,
+    height: (area.y1 - area.y0) * AT_MAP.unit,
+  }, areaShape);
+  svgElement("rect", {
+    class: "at-area-edge",
+    x: mapX(area.x0),
+    y: mapY(area.y1),
+    width: (area.x1 - area.x0) * AT_MAP.unit,
+    height: (area.y1 - area.y0) * AT_MAP.unit,
+  }, areaShape);
+  const areaLabel = svgElement("g", { class: "at-area-label" }, areaLayer);
+  svgElement("path", {
+    class: "at-area-arrow",
+    d: "M" + (mapX(area.x1) + 44) + " " + (mapY(4.55)) + "H" + (mapX(area.x1) + 6) + "m8 -5l-8 5 8 5",
+  }, areaLabel);
+  const areaText = svgElement("text", { class: "at-area-t", x: mapX(area.x1) + 50, y: mapY(4.55) - 6 }, areaLabel);
+  svgElement("tspan", { x: mapX(area.x1) + 50, dy: 0 }, areaText).textContent = "Obszar korzyści";
+  svgElement("tspan", { x: mapX(area.x1) + 50, dy: 17 }, areaText).textContent = "strategicznych";
+
+  // krok 9: położenia ok. 2030 r. (koła przerywane) i strzałki ruchu
+  const futureLayer = layer("at-ml-future", 5, 5);
+  const futureFinal = layer("at-ml-future at-ml-future-final", AT_MAP_FINAL, AT_MAP_FINAL);
+  [futureLayer, futureFinal].forEach((target) => {
+    data.groups.forEach((group) => {
+      if (!group.future) {
+        return;
+      }
+      const radius = groupRadius(group);
+      const fromX = mapX(group.x);
+      const fromY = mapY(group.y);
+      const toX = mapX(group.future.x);
+      const toY = mapY(group.future.y);
+      svgElement("circle", { class: "at-ghost" + (group.unknown ? " unknown" : ""), cx: toX, cy: toY, r: radius }, target);
+      const length = Math.hypot(toX - fromX, toY - fromY);
+      if (length > 4) {
+        const unitX = (toX - fromX) / length;
+        const unitY = (toY - fromY) / length;
+        const headAngle = Math.atan2(unitY, unitX) * 180 / Math.PI;
+        svgElement("path", {
+          class: "at-move",
+          d: "M" + fromX + " " + fromY + "L" + (toX - unitX * 3).toFixed(1) + " " + (toY - unitY * 3).toFixed(1),
+        }, target);
+        svgElement("path", {
+          class: "at-move-head",
+          d: "M-7 -5L0 0L-7 5",
+          transform: "translate(" + toX.toFixed(1) + " " + toY.toFixed(1) + ") rotate(" + headAngle.toFixed(1) + ")",
+        }, target);
+      }
+    });
+    // bariera słabnie: strzałka prostopadle do linii, w dół i w prawo (bez położenia, którego nie znamy)
+    const middleX = 3.9;
+    const baseX = mapX(middleX);
+    const baseY = mapY(barrierY(middleX));
+    svgElement("path", {
+      class: "at-move at-move-barrier",
+      d: "M" + baseX + " " + baseY + "l" + (0.6 * 46).toFixed(1) + " " + (0.8 * 46).toFixed(1),
+    }, target);
+    svgElement("path", {
+      class: "at-move-head at-move-barrier",
+      d: "M-7 -5L0 0L-7 5",
+      transform: "translate(" + (baseX + 0.6 * 46).toFixed(1) + " " + (baseY + 0.8 * 46).toFixed(1) + ") rotate(53.1)",
+    }, target);
+  });
+
+  // krok 6: koła grup, kreski do firm i kody grup
+  const circleLayer = layer("at-ml-groups", 2);
+  const groupElements = {};
+  data.groups.forEach((group, index) => {
+    const radius = groupRadius(group);
+    const centerX = mapX(group.x);
+    const centerY = mapY(group.y);
+    const holder = svgElement("g", {
+      class: "at-grp" + (group.unknown ? " unknown" : "") + (group.dissolve ? " dissolve" : ""),
+      "data-group": group.id,
+      role: "button",
+      tabindex: "-1",
+      "aria-label": "Grupa " + group.id + ": " + group.name + ". Pokaż firmy i ocenę pozycji.",
       style: "--i:" + index,
-      "aria-label": "Grupa " + group.number + ": " + group.name,
-    }, drift);
-    svgElement("ellipse", {
-      cx: xAt(group.x),
-      cy: yAt(group.y),
-      rx: group.radiusX * (plot.right - plot.left),
-      ry: group.radiusY * (plot.bottom - plot.top),
-    }, inner);
-    svgElement("text", {
-      class: "at-grp-n",
-      x: xAt(group.x),
-      y: yAt(group.y) - 4,
-      "text-anchor": "middle",
-    }, inner).textContent = group.number;
-    svgElement("text", {
-      class: "at-grp-l",
-      x: xAt(group.x),
-      y: yAt(group.y) + 20,
-      "text-anchor": "middle",
-    }, inner).textContent = group.short;
-    addItem(inner, () => (
-      "<b>Grupa " + group.number + " „" + escapeHtml(group.name) + "”</b> " +
-      escapeHtml(group.members) + (group.note ? " " + escapeHtml(group.note) : "")
-    ));
-    drift.dataset.drift = "1";
+    }, circleLayer);
+    group.members.forEach((memberId) => {
+      const member = firmsById[memberId];
+      svgElement("path", {
+        class: "at-spoke",
+        d: "M" + centerX + " " + centerY + "L" + mapX(member.x) + " " + mapY(member.y),
+      }, holder);
+    });
+    const disc = svgElement("g", { class: "at-grp-disc" }, holder);
+    svgElement("circle", { class: "at-grp-c", cx: centerX, cy: centerY, r: radius.toFixed(1) }, disc);
+    const tag = groupTagPosition(group, radius);
+    svgElement("text", { class: "at-grp-tag", x: tag.x, y: tag.y, "text-anchor": tag.anchor }, holder).textContent = group.id;
+    groupElements[group.id] = holder;
   });
 
-  // Sinsay: kropka z „pingiem” i strzałka w stronę luki
-  const sinsay = data.strategicSinsay;
-  const sinsayX = xAt(sinsay.x);
-  const sinsayY = yAt(sinsay.y);
-  svgElement("path", {
-    class: "at-sinsay-arrow",
-    d: "M" + (sinsayX - 12) + " " + (sinsayY - 3) + "L" + (xAt(gap.x) + 40) + " " + (yAt(gap.y) + 2),
-  }, svg);
-  const sinsayGroup = svgElement("g", { class: "at-sinsay", "aria-label": "Sinsay" }, svg);
-  const ping = svgElement("circle", { class: "at-sinsay-ping", cx: sinsayX, cy: sinsayY, r: 9 }, sinsayGroup);
-  svgElement("circle", { class: "at-sinsay-dot", cx: sinsayX, cy: sinsayY, r: 9 }, sinsayGroup);
-  svgElement("text", { x: sinsayX + 16, y: sinsayY + 24 }, sinsayGroup).textContent = "Sinsay";
-  addItem(sinsayGroup, () => (
-    "<b>Sinsay</b> W dolnym, tańszym rogu grupy 1; konkuruje przede wszystkim ceną z grupą 2. " +
-    "Położenie jest oceną własną."
-  ));
-
-  function select(group) {
-    items.forEach((item) => {
-      const on = item.group === group;
-      item.group.classList.toggle("on", on);
-      item.group.setAttribute("aria-pressed", String(on));
-      if (on) {
-        readout.innerHTML = item.describe();
+  // krok 5: punkty firm (litery jak na rysunku Z.3), butiki jako chmura kropek
+  const pointLayer = layer("at-ml-points", 1);
+  const offsets = firmOffsets(data.firms);
+  const pointElements = [];
+  const cloudDots = [];
+  const sharedLabels = {};
+  data.firms.forEach((firm, index) => {
+    const letter = firmLetter(index);
+    const x = mapX(firm.x);
+    const y = mapY(firm.y);
+    if (firm.cloud) {
+      const cloud = svgElement("g", {
+        class: "at-cloud",
+        "data-group": firm.group,
+        "data-firm": firm.id,
+        style: "--d:" + (index * 45) + "ms",
+      }, pointLayer);
+      // 14 kropek na złotej spirali wokół punktu: ilustracja „co najmniej 25 sklepów”, nie położenia
+      for (let dot = 0; dot < 14; dot++) {
+        const radius = 7 + 2.3 * Math.sqrt(dot + 1) * 3;
+        const angle = dot * 2.39996;
+        cloudDots.push(svgElement("circle", {
+          class: "at-cloud-dot",
+          cx: (x + 4 + radius * Math.cos(angle)).toFixed(1),
+          cy: (y + 10 + radius * Math.sin(angle) * 0.7).toFixed(1),
+          r: 2.2,
+        }, cloud));
       }
+      svgElement("text", { class: "at-pt-letter", x: x + 30, y: y + 34, "text-anchor": "start" }, cloud).textContent = letter;
+      return;
+    }
+    const [offsetX, offsetY] = offsets[firm.id];
+    const point = svgElement("g", {
+      class: "at-pt",
+      "data-group": firm.group,
+      "data-firm": firm.id,
+      style: "--d:" + (index * 45) + "ms",
+    }, pointLayer);
+    const dot = svgElement("circle", { class: "at-pt-dot", cx: x + offsetX, cy: y + offsetY, r: 5.5 }, point);
+    svgElement("title", {}, point).textContent = letter + " " + firm.name + " " + formatPoint(firm.x, firm.y);
+    pointElements.push(dot);
+    if (firm.shared) {
+      // jeden wspólny podpis dla kilku firm w tym samym miejscu
+      if (!sharedLabels[firm.shared]) {
+        sharedLabels[firm.shared] = { x, y, letters: [], label: firm.label };
+      }
+      sharedLabels[firm.shared].letters.push(letter);
+      return;
+    }
+    const label = firm.label || { dx: 10, dy: 4, anchor: "start" };
+    svgElement("text", {
+      class: "at-pt-letter",
+      x: x + label.dx,
+      y: y + label.dy,
+      "text-anchor": label.anchor,
+    }, point).textContent = letter;
+  });
+  Object.values(sharedLabels).forEach((shared) => {
+    if (!shared.label) {
+      return;
+    }
+    svgElement("text", {
+      class: "at-pt-letter",
+      x: shared.x + shared.label.dx,
+      y: shared.y + shared.label.dy,
+      "text-anchor": shared.label.anchor,
+    }, pointLayer).textContent = shared.letters.join(" ");
+  });
+
+  // krok 8: bariera mobilności wewnątrzsektorowej (prosta y = 4 − 0,75x)
+  const barrierLayer = layer("at-ml-barrier", 4);
+  const barrierLine = svgElement("g", { class: "at-barrier" }, barrierLayer);
+  svgElement("path", {
+    class: "at-barrier-line",
+    d: "M" + mapX(0) + " " + mapY(barrierY(0)) + "L" + mapX(5) + " " + mapY(barrierY(5)),
+  }, barrierLine);
+  // podpis pod linią, w odciętym rogu: nad linią jest tłok grup 1B, 2 i 3
+  const angle = Math.atan2(-barrier.slope, 1) * 180 / Math.PI;
+  const labelX = 0.08;
+  const barrierText = svgElement("text", {
+    class: "at-barrier-t",
+    transform: "translate(" + mapX(labelX) + " " + (mapY(barrierY(labelX)) + 30) + ") rotate(" + angle.toFixed(2) + ")",
+  }, barrierLayer);
+  barrierText.textContent = "bariera mobilności wewnątrzsektorowej";
+
+  // krok 10: Sinsay, sąsiedzi i ruch do ok. 2030 r.
+  const sinsay = data.sinsay;
+  const sinsayX = mapX(sinsay.x);
+  const sinsayY = mapY(sinsay.y);
+  const neighbourLayer = layer("at-ml-neighbours", 6, 6);
+  data.neighbours.forEach((neighbour, index) => {
+    const firm = firmsById[neighbour.id];
+    const targetX = mapX(firm.x);
+    const targetY = mapY(firm.y);
+    svgElement("path", {
+      class: "at-near",
+      d: "M" + sinsayX + " " + sinsayY + "L" + targetX + " " + targetY,
+      style: "--i:" + index,
+    }, neighbourLayer);
+  });
+  const sinsayLayer = layer("at-ml-sinsay", 6);
+  const futureX = mapX(sinsay.future.x);
+  const futureY = mapY(sinsay.future.y);
+  svgElement("circle", { class: "at-sinsay-ghost", cx: futureX, cy: futureY, r: 8 }, sinsayLayer);
+  svgElement("path", {
+    class: "at-sinsay-move",
+    d: "M" + (sinsayX + 7) + " " + (sinsayY - 7) + "L" + (futureX - 6) + " " + (futureY + 6),
+  }, sinsayLayer);
+  svgElement("text", { class: "at-sinsay-future", x: futureX + 12, y: futureY - 6 }, sinsayLayer).textContent = "ok. 2030";
+  const sinsayPoint = svgElement("g", { class: "at-sinsay-pt" }, sinsayLayer);
+  const sinsayPing = svgElement("circle", { class: "at-sinsay-ping", cx: sinsayX, cy: sinsayY, r: 9 }, sinsayPoint);
+  svgElement("circle", { class: "at-sinsay-dot", cx: sinsayX, cy: sinsayY, r: 9 }, sinsayPoint);
+  // podpis nad i na lewo od punktu: tuż pod punktem biegnie bariera
+  svgElement("text", { class: "at-sinsay-t", x: sinsayX - 18, y: sinsayY - 40, "text-anchor": "end" }, sinsayPoint).textContent = "Sinsay";
+
+  return { layers, groupElements, pointElements, cloudDots, sinsayPing, firmsById };
+}
+
+/* ===== Mapa grup strategicznych: karta grupy (pytania z kroku 9) ===== */
+
+function groupCardHtml(group, firmsById, backLabel, highlightId) {
+  const firms = group.members.map((memberId) => {
+    const firm = firmsById[memberId];
+    return (
+      '<li class="' + (memberId === highlightId ? "on" : "") + '">' +
+        '<span class="at-letter">' + firm.letter + "</span>" +
+        "<b>" + escapeHtml(firm.name) + "</b>" +
+        "<span>" + formatPoint(firm.x, firm.y) + ", " + firm.departments + " działów</span>" +
+      "</li>"
+    );
+  });
+  const size = group.unknown
+    ? "skala bd., koło przerywane"
+    : group.storeCount + " sklepów, " + formatDecimal(group.storeShare, 1) + "% sklepów sieci [S]";
+  const answers = group.assessment.map(([question, answer]) => (
+    "<div><dt>" + question + "</dt><dd>" + escapeHtml(answer) + "</dd></div>"
+  ));
+  return (
+    '<button class="at-gback" type="button">' + escapeHtml(backLabel) + "</button>" +
+    '<h3><span class="at-gcode">' + group.id + "</span> " + escapeHtml(group.name) + "</h3>" +
+    '<p class="at-gmeta">środek ' + formatPoint(group.x, group.y) + " · " + size + "</p>" +
+    '<ul class="at-gfirms">' + firms.join("") + "</ul>" +
+    (group.revenue ? '<p class="at-gnote">' + escapeHtml(group.revenue) + "</p>" : "") +
+    (group.extra ? '<p class="at-gnote">' + escapeHtml(group.extra) + "</p>" : "") +
+    '<dl class="at-gq">' + answers.join("") + "</dl>"
+  );
+}
+
+/* ===== Mapa grup strategicznych: scena krokami Załącznika 4 =====
+   Tryb przypięty: stan wynika z położenia przewinięcia w wysokim .at-story.
+   Tryb statyczny (reduce motion, niski ekran): gotowa mapa, kroki przełączają przyciski.
+   Przewijanie i rysowanie scala jedna klatka (onScrollFrame w hakach rozdziału). */
+
+function createMapStory(view) {
+  const band = findOne("#at-mapa", view);
+  const story = findOne(".at-story", band);
+  const stage = findOne(".at-stage", band);
+  const svg = findOne(".at-map-svg", band);
+  const copy = findOne(".at-copy", band);
+  const stepArticles = findAll(".at-step", copy);
+  const card = findOne(".at-gcard", copy);
+  const stepsBar = findOne(".at-steps", band);
+  const data = atData().strategicMap;
+  const drawing = drawStrategicMap(svg);
+
+  let state = -1;
+  let pinned = false;
+  let openGroupId = null;
+  let targetState = null;     // stan, do którego przewijamy po kliknięciu kroku
+  let targetUntil = 0;
+  let geometry = null;
+
+  story.style.setProperty("--steps", AT_MAP_STATES);
+
+  // przyciski kroków: numery kroków Załącznika 4
+  stepsBar.innerHTML = stepArticles.map((article, index) => (
+    '<button type="button" class="at-stepb" data-state="' + index + '" aria-pressed="false"' +
+      ' aria-label="Krok ' + escapeHtml(article.dataset.label) + ": " + escapeHtml(article.dataset.name) + '">' +
+      "<span>" + escapeHtml(article.dataset.label) + "</span>" +
+    "</button>"
+  )).join("");
+  const stepButtons = findAll(".at-stepb", stepsBar);
+
+  function isPinnedLayout() {
+    return !REDUCED_MOTION && innerHeight >= 560;
+  }
+
+  function measure() {
+    pinned = isPinnedLayout();
+    band.classList.toggle("at-static", !pinned);
+    const navHeight = parseFloat(getComputedStyle(ROOT).getPropertyValue("--nav")) || 64;
+    geometry = {
+      navHeight,
+      stageHeight: stage.offsetHeight,
+      storyHeight: story.offsetHeight,
+    };
+  }
+
+  function setState(next, options = {}) {
+    if (next === state && !options.force) {
+      return;
+    }
+    const previous = state;
+    state = next;
+    svg.dataset.state = String(next);
+    drawing.layers.forEach((item) => {
+      const on = next >= item.from && next <= item.to;
+      item.element.classList.toggle("is-on", on);
     });
-    renderMarks(readout);
+    const groupsActive = next >= 2;
+    Object.values(drawing.groupElements).forEach((element) => {
+      element.setAttribute("tabindex", groupsActive ? "0" : "-1");
+      element.setAttribute("aria-hidden", String(!groupsActive));
+    });
+    stepButtons.forEach((button, index) => {
+      button.setAttribute("aria-pressed", String(index === next));
+      button.classList.toggle("done", index < next);
+    });
+    if (openGroupId && !options.keepCard) {
+      closeGroup({ silent: true });
+    }
+    stepArticles.forEach((article, index) => {
+      article.hidden = index !== next || Boolean(openGroupId);
+    });
+    const article = stepArticles[next];
+    if (!REDUCED_MOTION && previous !== -1) {
+      article.classList.remove("at-in");
+      requestAnimationFrame(() => article.classList.add("at-in"));
+    }
   }
 
-  select(sinsayGroup);
+  /* Stan z położenia przewinięcia: równe odcinki toru na każdy krok. */
+  function stateFromScroll() {
+    const top = story.getBoundingClientRect().top;
+    const travel = geometry.storyHeight - geometry.stageHeight;
+    if (travel <= 0) {
+      return AT_MAP_FINAL;
+    }
+    const progress = (geometry.navHeight - top) / travel;
+    return Math.max(0, Math.min(AT_MAP_FINAL, Math.floor(progress * AT_MAP_STATES)));
+  }
 
-  // mikroruch: grupy przesuwają się o 1–3 px, każda w swoim czasie; Sinsay pulsuje
-  const drifts = findAll("[data-drift]", svg);
-  function driftOne() {
-    if (!isOnScreen(svg)) {
+  function onScrollFrame() {
+    if (!pinned || !P.isOnScreen(story)) {
       return;
     }
-    const drift = drifts[Math.floor(Math.random() * drifts.length)];
-    const offsetX = (Math.random() * 6 - 3).toFixed(1);
-    const offsetY = (Math.random() * 6 - 3).toFixed(1);
-    drift.style.transform = "translate(" + offsetX + "px," + offsetY + "px)";
+    const next = stateFromScroll();
+    if (targetState !== null) {
+      // w trakcie płynnego przewijania do klikniętego kroku nie migamy po drodze
+      if (next !== targetState && performance.now() < targetUntil) {
+        return;
+      }
+      targetState = null;
+    }
+    setState(next);
   }
+
+  function goToState(next, byKeyboard) {
+    next = Math.max(0, Math.min(AT_MAP_FINAL, next));
+    setState(next, { force: true });
+    if (pinned) {
+      const travel = geometry.storyHeight - geometry.stageHeight;
+      const storyTop = story.getBoundingClientRect().top + scrollY;
+      const offset = storyTop - geometry.navHeight + (next + 0.5) / AT_MAP_STATES * travel;
+      targetState = next;
+      targetUntil = performance.now() + 1400;
+      scrollTo({ top: offset, behavior: REDUCED_MOTION ? "auto" : "smooth" });
+    }
+    if (byKeyboard) {
+      stepButtons[next].focus({ preventScroll: true });
+    }
+  }
+
+  stepsBar.addEventListener("click", (event) => {
+    const button = event.target.closest(".at-stepb");
+    if (button) {
+      goToState(Number(button.dataset.state));
+    }
+  });
+
+  // strzałki w lewo / w prawo przechodzą między krokami, gdy fokus jest w scenie
+  stage.addEventListener("keydown", (event) => {
+    if (event.target.closest(".at-gcard")) {
+      return;
+    }
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      goToState(state + (event.key === "ArrowRight" ? 1 : -1), true);
+    }
+  });
+
+  /* Karta grupy: firmy i odpowiedzi na pytania z kroku 9. */
+  function openGroup(groupId, options = {}) {
+    const group = data.groups.find((item) => item.id === groupId);
+    if (!group) {
+      return;
+    }
+    openGroupId = groupId;
+    const backLabel = "Krok " + stepArticles[state].dataset.label + ": " + stepArticles[state].dataset.name;
+    card.innerHTML = groupCardHtml(group, drawing.firmsById, backLabel, options.firmId);
+    renderMarks(card);
+    bindSourceLinks(card, view);
+    card.hidden = false;
+    stepArticles.forEach((article) => {
+      article.hidden = true;
+    });
+    copy.scrollTop = 0;
+    if (!REDUCED_MOTION) {
+      card.classList.remove("at-in");
+      requestAnimationFrame(() => card.classList.add("at-in"));
+    }
+    svg.classList.add("has-on");
+    Object.entries(drawing.groupElements).forEach(([id, element]) => {
+      element.classList.toggle("on", id === groupId);
+      element.setAttribute("aria-pressed", String(id === groupId));
+    });
+    findAll(".at-pt, .at-cloud", svg).forEach((point) => {
+      point.classList.toggle("on", point.dataset.group === groupId);
+    });
+    if (options.byKeyboard) {
+      findOne(".at-gback", card).focus({ preventScroll: true });
+    }
+  }
+
+  function closeGroup(options = {}) {
+    const wasOpen = openGroupId;
+    openGroupId = null;
+    card.hidden = true;
+    svg.classList.remove("has-on");
+    Object.values(drawing.groupElements).forEach((element) => {
+      element.classList.remove("on");
+      element.setAttribute("aria-pressed", "false");
+    });
+    findAll(".at-pt.on, .at-cloud.on", svg).forEach((point) => point.classList.remove("on"));
+    if (!options.silent) {
+      stepArticles.forEach((article, index) => {
+        article.hidden = index !== state;
+      });
+      if (wasOpen && options.byKeyboard) {
+        const element = drawing.groupElements[wasOpen];
+        element.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  card.addEventListener("click", (event) => {
+    if (event.target.closest(".at-gback")) {
+      closeGroup({ byKeyboard: event.detail === 0 });
+    }
+  });
+
+  svg.addEventListener("click", (event) => {
+    const groupElement = event.target.closest(".at-grp");
+    const point = event.target.closest(".at-pt, .at-cloud");
+    if (point && state >= 1) {
+      openGroup(point.dataset.group, { firmId: point.dataset.firm });
+    } else if (groupElement && state >= 2) {
+      const id = groupElement.dataset.group;
+      if (id === openGroupId) {
+        closeGroup();
+      } else {
+        openGroup(id);
+      }
+    }
+  });
+  svg.addEventListener("keydown", (event) => {
+    const groupElement = event.target.closest(".at-grp");
+    if (groupElement && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      openGroup(groupElement.dataset.group, { byKeyboard: true });
+    }
+  });
+
+  /* Mikroruch: każda rzecz we własnym czasie, tylko gdy scena jest w kadrze. */
+  function blinkPoint() {
+    if (state < 1 || !P.isOnScreen(stage)) {
+      return;
+    }
+    replayClass(pickRandom(drawing.pointElements));
+  }
+
+  function driftCloud() {
+    if (state < 1 || !P.isOnScreen(stage)) {
+      return;
+    }
+    const dot = pickRandom(drawing.cloudDots);
+    const offsetX = (Math.random() * 4 - 2).toFixed(1);
+    const offsetY = (Math.random() * 4 - 2).toFixed(1);
+    dot.style.transform = "translate(" + offsetX + "px," + offsetY + "px)";
+  }
+
+  function breatheGroup() {
+    if (state < 2 || !P.isOnScreen(stage)) {
+      return;
+    }
+    replayClass(findOne(".at-grp-disc", pickRandom(Object.values(drawing.groupElements))));
+  }
+
   function pingSinsay() {
-    if (!isOnScreen(svg)) {
+    if (state < 6 || !P.isOnScreen(stage)) {
       return;
     }
-    ping.classList.remove("go");
-    void ping.getBoundingClientRect();
-    ping.classList.add("go");
+    replayClass(drawing.sinsayPing);
   }
-  svg.addEventListener("animationend", (event) => event.target.classList.remove("go"));
+
+  svg.addEventListener("animationend", (event) => {
+    event.target.classList.remove("go");
+  });
+
+  measure();
+  setState(pinned ? 0 : AT_MAP_FINAL);
+  // skok prosto w środek toru (kotwica, przywrócenie strony): stan liczymy też
+  // przy wejściu sceny w kadr, nie tylko przy zdarzeniu scroll
+  P.watchVisible(story, (visible) => {
+    if (visible) {
+      onScrollFrame();
+    }
+  });
 
   return {
+    onScrollFrame,
+    resize() {
+      measure();
+      setState(pinned ? stateFromScroll() : state, { force: true, keepCard: true });
+    },
+    show() {
+      measure();
+      if (pinned) {
+        setState(stateFromScroll(), { force: true });
+      }
+    },
     start(ticker) {
-      ticker.every(driftOne, 1400, 3800);
-      ticker.every(pingSinsay, 2600, 6400);
+      ticker.every(blinkPoint, 900, 2800);
+      ticker.every(blinkPoint, 1700, 4600);
+      ticker.every(driftCloud, 500, 1600);
+      ticker.every(breatheGroup, 3200, 7800);
+      ticker.every(pingSinsay, 2400, 5600);
     },
   };
 }
@@ -11839,221 +13162,81 @@ function renderFactorTables(view) {
   });
 }
 
-/* ===== Stan oceny (tablica Z.10): wartości czytelnika i autora ===== */
-
-const atScore = {
-  author: [],
-  values: [],
-  listeners: [],
-
-  setup() {
-    this.author = atData().criteria.map((criterion) => criterion.score);
-    this.values = this.author.slice();
-    const total = this.total();
-    if (total !== atData().criteriaTotal) {
-      console.error("Tablica Z.10: suma " + total + " różni się od notatki (" + atData().criteriaTotal + ").");
-    }
-  },
-
-  total(values = this.values) {
-    return atData().criteria.reduce((sum, criterion, index) => sum + criterion.weight * values[index], 0);
-  },
-
-  authorTotal() {
-    return this.total(this.author);
-  },
-
-  isAuthor() {
-    return this.values.every((value, index) => value === this.author[index]);
-  },
-
-  set(index, value) {
-    this.values[index] = value;
-    this.listeners.forEach((listener) => listener());
-  },
-
-  reset() {
-    this.values = this.author.slice();
-    this.listeners.forEach((listener) => listener());
-  },
-
-  onChange(listener) {
-    this.listeners.push(listener);
-  },
-};
-
-/* Liczba na ekranie dobiega do nowej wartości (raz, bez odbicia). */
-function tweenNumber(element, target) {
-  const start = Number(element.dataset.value || element.textContent) || 0;
-  element.dataset.value = target;
-  if (REDUCED_MOTION || start === target) {
-    element.textContent = target;
-    return;
-  }
-  const duration = 520;
-  const startTime = performance.now();
-  function step(now) {
-    if (Number(element.dataset.value) !== target) {
-      return; // w międzyczasie przyszła nowsza wartość
-    }
-    const progress = Math.min(1, (now - startTime) / duration);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    element.textContent = Math.round(start + (target - start) * eased);
-    if (progress < 1) {
-      requestAnimationFrame(step);
-    }
-  }
-  requestAnimationFrame(step);
-}
-
-/* ===== Tablica Z.10 z suwakami ===== */
-
-function scoreRowHtml(criterion, index) {
-  const weightDots = [1, 2, 3].map((step) => '<i class="' + (step <= criterion.weight ? "on" : "") + '"></i>');
-  const notches = [0, 1, 2, 3, 4].map((step) => '<i class="at-notch" style="--k:' + step + '"></i>');
-  return (
-    '<tr id="at-k' + (index + 1) + '" data-index="' + index + '">' +
-      '<td class="num at-lp">' + (index + 1) + "</td>" +
-      '<th scope="row">' +
-        '<span class="at-k-name">' + escapeHtml(criterion.name) + "</span>" +
-        '<small class="at-why">' + escapeHtml(criterion.why) + "</small>" +
-      "</th>" +
-      '<td class="at-weight">' +
-        '<span class="at-wdots" aria-hidden="true">' + weightDots.join("") + "</span>" +
-        '<span class="at-wnum"><span class="at-wlabel">waga </span>' + criterion.weight + "</span>" +
-      "</td>" +
-      '<td class="at-value">' +
-        '<div class="at-range" style="--author:' + criterion.score + "; --value:" + criterion.score + '">' +
-          '<span class="at-rail" aria-hidden="true">' +
-            '<i class="at-fill"></i>' + notches.join("") + '<i class="at-author"></i>' +
-          "</span>" +
-          '<input type="range" min="1" max="5" step="1" value="' + criterion.score + '"' +
-            ' aria-label="' + escapeHtml(criterion.name) + ', wartość w sektorze od 1 do 5">' +
-        "</div>" +
-        '<output class="at-out">' + criterion.score + "</output>" +
-        '<span class="at-was">autor: ' + criterion.score + "</span>" +
-      "</td>" +
-      '<td class="num at-ws">' +
-        '<i class="at-wbar" aria-hidden="true"></i>' +
-        "<output>" + criterion.weight * criterion.score + "</output>" +
-      "</td>" +
-    "</tr>"
-  );
-}
-
-function createScoreTable(view) {
-  const section = findOne("#at-tab", view);
-  const body = findOne(".at-z10 tbody", section);
-  const criteria = atData().criteria;
-  body.innerHTML = criteria.map(scoreRowHtml).join("");
-  const rows = findAll("tr", body);
-
-  function describe(value, authorValue) {
-    return value === authorValue ? value + ", ocena autora" : value + ", autor: " + authorValue;
-  }
-
-  function syncRow(row) {
-    const index = Number(row.dataset.index);
-    const value = atScore.values[index];
-    const authorValue = atScore.author[index];
-    const weighted = criteria[index].weight * value;
-    const input = findOne("input", row);
-    input.value = value;
-    input.setAttribute("aria-valuetext", describe(value, authorValue));
-    findOne(".at-range", row).style.setProperty("--value", value);
-    findOne(".at-out", row).textContent = value;
-    findOne(".at-ws output", row).textContent = weighted;
-    row.style.setProperty("--w", weighted / 15);
-    row.classList.toggle("moved", value !== authorValue);
-  }
-
-  rows.forEach((row) => {
-    const index = Number(row.dataset.index);
-    findOne("input", row).addEventListener("input", (event) => {
-      atScore.set(index, Number(event.target.value));
-    });
-    syncRow(row);
-  });
-
-  const resetButton = findOne(".at-reset", section);
-  resetButton.addEventListener("click", () => atScore.reset());
-
-  atScore.onChange(() => {
-    rows.forEach(syncRow);
-    resetButton.disabled = atScore.isAuthor();
-  });
-}
-
-/* Wszystkie miejsca z łączną oceną: stopka tablicy, dok, panel sektora. */
-function syncTotals(view) {
-  const total = atScore.total();
-  const maximum = atData().criteriaMax;
-  findAll("[data-total]", view).forEach((element) => tweenNumber(element, total));
-  findAll("[data-percent]", view).forEach((element) => {
-    element.textContent = formatPercent(total, maximum);
-  });
-
-  const who = findOne(".at-dock-who", view);
-  const authorTotal = atScore.authorTotal();
-  if (atScore.isAuthor()) {
-    who.innerHTML = "ocena autora · " + formatPercent(total, maximum);
-  } else {
-    const difference = total - authorTotal;
-    who.innerHTML = "twoja ocena · <b>autor: " + authorTotal + "</b> (" + (difference > 0 ? "+" : "−") + Math.abs(difference) + ")";
-  }
-  findOne("#at-tab", view).classList.toggle("moved", !atScore.isAuthor());
-
-  // panel sektora: pozycje 4 i 5 tablicy oraz łączna ocena
-  findAll("[data-criterion]", view).forEach((element) => {
-    const key = element.dataset.criterion;
-    if (key === "total") {
-      element.textContent = total + " z " + maximum + " (" + formatPercent(total, maximum) + ")";
-    } else {
-      element.textContent = atScore.values[Number(key)] + "/5";
-    }
-  });
-}
-
 /* ===== Krzyż pięciu sił ===== */
 
 function drawGauge(parent, force, centerX, centerY, radius) {
-  const gap = force.segments === 3 ? 10 : 8;
-  const span = 360 / force.segments;
-  for (let segment = 0; segment < force.segments; segment++) {
-    const start = segment * span + gap / 2;
-    const end = (segment + 1) * span - gap / 2;
-    svgElement("path", { class: "at-seg", d: arcPath(centerX, centerY, radius, start, end) }, parent);
-    const lit = Math.max(0, Math.min(1, force.value - segment));
-    if (lit > 0) {
-      svgElement("path", {
-        class: "at-seg at-seg-on",
-        d: arcPath(centerX, centerY, radius, start, start + (end - start) * lit),
-      }, parent);
-    }
-  }
+  gaugeSegments(force, centerX, centerY, radius).forEach((segment) => {
+    svgElement("path", { class: segment.lit ? "at-seg at-seg-on" : "at-seg", d: segment.d }, parent);
+  });
+}
+
+/* Środek krzyża: sektor. Pierścień rywalizacji (trzy stopnie, ocena własna)
+   i w środku miniatura mapy grup: te same firmy, te same położenia. */
+function drawCore(svg, rivalry) {
+  const centerX = AT_CROSS.centerX;
+  const centerY = AT_CROSS.centerY;
+  const core = svgElement("g", {
+    class: "at-node at-core",
+    tabindex: 0,
+    role: "button",
+    "aria-controls": "at-sektor",
+    "aria-expanded": "false",
+    "aria-label": "Sektor, rywalizacja: ostrość walki średnia, ocena własna. Rozwiń szczegóły.",
+  }, svg);
+  svgElement("circle", { class: "at-core-disc", cx: centerX, cy: centerY, r: AT_CROSS.coreRadius - 10 }, core);
+  svgElement("circle", { class: "at-core-halo", cx: centerX, cy: centerY, r: AT_CROSS.coreRadius + 14 }, core);
+  const ring = svgElement("g", { class: "at-core-ring" }, core);
+  drawGauge(ring, rivalry, centerX, centerY, AT_CROSS.coreRadius);
+
+  // miniatura mapy grup: kwadrat 100 × 80 nad środkiem
+  const mini = svgElement("g", { class: "at-core-map" }, core);
+  const size = { left: centerX - 52, right: centerX + 52, top: centerY - 46, bottom: centerY + 30 };
+  svgElement("path", {
+    class: "at-core-axis",
+    d: "M" + size.left + " " + size.top + "V" + size.bottom + "H" + size.right,
+  }, mini);
+  const dots = atData().strategicMap.firms.map((firm, index) => {
+    const x = size.left + firm.x / 5 * (size.right - size.left);
+    const y = size.bottom - firm.y / 5 * (size.bottom - size.top);
+    return svgElement("circle", {
+      class: "at-core-dot",
+      cx: (x + (index % 3 - 1) * 2.2).toFixed(1),
+      cy: (y + (index % 2) * 2).toFixed(1),
+      r: 3,
+      style: "--i:" + index,
+    }, mini);
+  });
+
+  svgElement("text", { class: "at-core-label", x: centerX, y: centerY - 62, "text-anchor": "middle" }, core).textContent = "Sektor";
+  svgElement("text", { class: "at-core-word", x: centerX, y: centerY + 64, "text-anchor": "middle" }, core).textContent = rivalry.text;
+  svgElement("text", { class: "at-core-sub", x: centerX, y: centerY + 88, "text-anchor": "middle" }, core).textContent = "ostrość walki";
+  return { core, dots };
 }
 
 function createCross(view, onSelect) {
   const svg = findOne(".at-cross", view);
-  const geometry = AT_CROSS;
-  const centerX = geometry.centerX;
-  const centerY = geometry.centerY;
+  const centerX = AT_CROSS.centerX;
+  const centerY = AT_CROSS.centerY;
+  const forces = atData().forces.filter((force) => AT_CROSS_PLACES[force.id]).map((force) => (
+    Object.assign({}, force, AT_CROSS_PLACES[force.id])
+  ));
+  const rivalry = atData().forces.find((force) => force.id === "sektor");
   const arms = {};
   const nodes = {};
   const flows = svgElement("g", { class: "at-flows" }, svg);
   let selected = "rys";
 
   // ramiona: od krawędzi węzła do krawędzi środka, z grotem
-  AT_FORCES.forEach((force) => {
+  forces.forEach((force) => {
     const deltaX = centerX - force.x;
     const deltaY = centerY - force.y;
     const length = Math.hypot(deltaX, deltaY);
     const unitX = deltaX / length;
     const unitY = deltaY / length;
-    const fromX = force.x + unitX * (geometry.nodeRadius + 16);
-    const fromY = force.y + unitY * (geometry.nodeRadius + 16);
-    const toX = centerX - unitX * (geometry.coreRadius + 14);
-    const toY = centerY - unitY * (geometry.coreRadius + 14);
+    const fromX = force.x + unitX * (AT_CROSS.nodeRadius + 16);
+    const fromY = force.y + unitY * (AT_CROSS.nodeRadius + 16);
+    const toX = centerX - unitX * (AT_CROSS.coreRadius + 14);
+    const toY = centerY - unitY * (AT_CROSS.coreRadius + 14);
     const arm = svgElement("g", { class: "at-arm", "data-force": force.id }, svg);
     svgElement("path", {
       class: "at-arm-line",
@@ -12070,49 +13253,11 @@ function createCross(view, onSelect) {
   });
   svg.appendChild(flows);
 
-  // środek: sektor z łączną oceną i 15 kreskami kryteriów (długość = ocena ważona)
-  const core = svgElement("g", {
-    class: "at-node at-core",
-    tabindex: 0,
-    role: "button",
-    "aria-controls": "at-sektor",
-    "aria-expanded": "false",
-    "aria-label": "Sektor, rywalizacja. Rozwiń szczegóły.",
-  }, svg);
-  svgElement("circle", { class: "at-core-disc", cx: centerX, cy: centerY, r: geometry.coreRadius - 10 }, core);
-  svgElement("circle", { class: "at-core-track", cx: centerX, cy: centerY, r: geometry.coreRadius }, core);
-  const scoreArc = svgElement("circle", {
-    class: "at-core-arc",
-    cx: centerX,
-    cy: centerY,
-    r: geometry.coreRadius,
-    pathLength: 150,
-    transform: "rotate(-90 " + centerX + " " + centerY + ")",
-  }, core);
-  const ticks = atData().criteria.map((criterion, index) => {
-    const angle = -75 + index * 24;
-    const holder = svgElement("g", { transform: "rotate(" + angle + " " + centerX + " " + centerY + ")" }, core);
-    return svgElement("rect", {
-      class: "at-tick",
-      x: centerX - 2,
-      y: centerY - 112,
-      width: 4,
-      height: 26,
-      rx: 2,
-      style: "--i:" + index,
-    }, holder);
-  });
-  // napisy mieszczą się w kole kresek (promień 84), żeby nie wchodzić na ramiona
-  svgElement("text", { class: "at-core-label", x: centerX, y: centerY - 46, "text-anchor": "middle" }, core).textContent = "Sektor";
-  const scoreText = svgElement("text", { class: "at-core-num", x: centerX, y: centerY + 20, "text-anchor": "middle" }, core);
-  scoreText.textContent = "0";
-  const maxText = svgElement("text", { class: "at-core-max", x: centerX, y: centerY + 46, "text-anchor": "middle" }, core);
-  maxText.textContent = "/150";
-  const whoText = svgElement("text", { class: "at-core-who", x: centerX, y: centerY + 69, "text-anchor": "middle" }, core);
-  nodes.sektor = core;
+  const coreParts = drawCore(svg, rivalry);
+  nodes.sektor = coreParts.core;
 
   // cztery siły
-  AT_FORCES.forEach((force, index) => {
+  forces.forEach((force, index) => {
     const node = svgElement("g", {
       class: "at-node",
       tabindex: 0,
@@ -12122,9 +13267,9 @@ function createCross(view, onSelect) {
       "aria-label": force.spoken + ". Rozwiń szczegóły.",
       style: "--i:" + index,
     }, svg);
-    svgElement("circle", { class: "at-node-halo", cx: force.x, cy: force.y, r: geometry.nodeRadius + 14 }, node);
-    svgElement("circle", { class: "at-node-disc", cx: force.x, cy: force.y, r: geometry.nodeRadius }, node);
-    drawGauge(node, force, force.x, force.y, geometry.nodeRadius + 7);
+    svgElement("circle", { class: "at-node-halo", cx: force.x, cy: force.y, r: AT_CROSS.nodeRadius + 14 }, node);
+    svgElement("circle", { class: "at-node-disc", cx: force.x, cy: force.y, r: AT_CROSS.nodeRadius }, node);
+    drawGauge(node, force, force.x, force.y, AT_CROSS.nodeRadius + 7);
     const isWord = !force.unit;
     svgElement("text", {
       class: "at-node-val" + (isWord ? " word" : ""),
@@ -12164,25 +13309,9 @@ function createCross(view, onSelect) {
     svg.classList.toggle("has-on", id !== "rys");
   }
 
-  function setScore(total, isAuthor) {
-    const maximum = atData().criteriaMax;
-    // Wyjątek od transform/opacity: łuk wyniku to stroke-dashoffset (atrybut SVG koła).
-    scoreArc.style.strokeDashoffset = 150 - total;
-    tweenNumber(scoreText, total);
-    core.setAttribute("aria-label", "Sektor, rywalizacja. Łączna ocena " + total + " ze " + maximum +
-      (isAuthor ? ", ocena autora" : ", ocena zmieniona przez ciebie") + ". Rozwiń szczegóły.");
-    maxText.textContent = "/150 · " + formatPercent(total, maximum);
-    whoText.textContent = isAuthor ? "ocena autora" : "twoja ocena";
-    whoText.classList.toggle("moved", !isAuthor);
-    ticks.forEach((tick, index) => {
-      const weighted = atData().criteria[index].weight * atScore.values[index];
-      tick.style.setProperty("--s", (Math.max(weighted, 0.6) / 15).toFixed(3));
-    });
-  }
-
   // cząstki płyną od siły do sektora; wybrana siła płynie gęściej
   function spawnFlow(force) {
-    if (!isOnScreen(svg) || flows.childElementCount > 48) {
+    if (!P.isOnScreen(svg) || flows.childElementCount > 48) {
       return;
     }
     const arm = arms[force.id];
@@ -12202,34 +13331,32 @@ function createCross(view, onSelect) {
     particle.addEventListener("animationend", () => particle.remove());
   }
 
-  // od czasu do czasu jedna kreska kryterium „drga”: rywalizacja w środku
-  function flickerTick() {
-    if (!isOnScreen(svg)) {
+  // rywalizacja w środku: od czasu do czasu jedna firma z miniatury się przepycha
+  function jostle() {
+    if (!P.isOnScreen(svg)) {
       return;
     }
-    const tick = ticks[Math.floor(Math.random() * ticks.length)];
-    tick.classList.remove("go");
-    void tick.getBoundingClientRect();
-    tick.classList.add("go");
+    const dot = pickRandom(coreParts.dots);
+    const offsetX = (Math.random() * 6 - 3).toFixed(1);
+    const offsetY = (Math.random() * 6 - 3).toFixed(1);
+    dot.style.transform = "translate(" + offsetX + "px," + offsetY + "px)";
+    setTimeout(() => {
+      dot.style.transform = "";
+    }, 900 + Math.random() * 900);
   }
-  svg.addEventListener("animationend", (event) => {
-    if (event.target.classList.contains("at-tick")) {
-      event.target.classList.remove("go");
-    }
-  });
 
   return {
     select,
-    setScore,
     start(ticker) {
-      AT_FORCES.forEach((force) => {
+      forces.forEach((force) => {
         const strength = force.value / force.segments; // 0–1
         ticker.every(() => spawnFlow(force), () => {
           const base = 500 + Math.random() * 1900;
           return (selected === force.id ? base / 3 : base) / (strength * 2);
         });
       });
-      ticker.every(flickerTick, 3000, 8000);
+      ticker.every(jostle, 600, 2200);
+      ticker.every(jostle, 1300, 3600);
     },
   };
 }
@@ -12257,8 +13384,7 @@ function createForcePanels(view, cross) {
     const panel = panels[id];
     if (changed && !REDUCED_MOTION) {
       panel.classList.remove("at-in");
-      void panel.offsetWidth;
-      panel.classList.add("at-in");
+      requestAnimationFrame(() => panel.classList.add("at-in"));
     }
     // na telefonie panel jest pod krzyżem: pokaż jego początek
     if (options.scroll && innerWidth <= PHONE_WIDTH) {
@@ -12297,57 +13423,12 @@ function createForcePanels(view, cross) {
   };
 }
 
-/* ===== Dok z małym krzyżem (obok tablicy Z.10) ===== */
-
-function createDock(view) {
-  const svg = findOne(".at-mini", view);
-  const center = 100;
-  const nodeDistance = 74;
-  const directions = [[0, -1], [-1, 0], [1, 0], [0, 1]];
-  directions.forEach(([directionX, directionY], index) => {
-    const nodeX = center + directionX * nodeDistance;
-    const nodeY = center + directionY * nodeDistance;
-    svgElement("line", {
-      class: "at-mini-arm",
-      x1: nodeX - directionX * 16,
-      y1: nodeY - directionY * 16,
-      x2: center + directionX * 46,
-      y2: center + directionY * 46,
-    }, svg);
-    svgElement("circle", { class: "at-mini-node", cx: nodeX, cy: nodeY, r: 12, style: "--i:" + index }, svg);
-  });
-  svgElement("circle", { class: "at-mini-track", cx: center, cy: center, r: 38 }, svg);
-  const arc = svgElement("circle", {
-    class: "at-mini-arc",
-    cx: center,
-    cy: center,
-    r: 38,
-    pathLength: 150,
-    transform: "rotate(-90 100 100)",
-  }, svg);
-
-  // stuknięcie w mały krzyż prowadzi do dużego
-  svg.addEventListener("click", () => P.jumpTo("#at-sily"));
-
-  return {
-    setScore(total) {
-      // Wyjątek od transform/opacity: łuk wyniku to stroke-dashoffset.
-      arc.style.strokeDashoffset = 150 - total;
-      if (!REDUCED_MOTION) {
-        svg.classList.remove("go");
-        void svg.getBoundingClientRect();
-        svg.classList.add("go");
-      }
-    },
-  };
-}
-
 /* ===== Pasek: litera otwartej siły, gdy czarny pas jest na ekranie ===== */
 
 function markBarLetter(view, panels) {
   const band = findOne("#at-sily", view);
   const nav = findOne('.bar-sub[data-for="atrakcyjnosc"]');
-  if (!nav || P.current !== "atrakcyjnosc") {
+  if (!nav || P.current !== "atrakcyjnosc" || !P.isOnScreen(band)) {
     return;
   }
   const box = band.getBoundingClientRect();
@@ -12370,9 +13451,10 @@ const atChapter = {
   view: null,
   ticker: null,
   disc: null,
-  groups: null,
+  map: null,
   cross: null,
   panels: null,
+  scrollQueued: false,
 };
 
 /* Zwraca kotwicę panelu z adresu, jeśli ją rozwinęło. */
@@ -12385,50 +13467,47 @@ function openPanelFromHash() {
   return null;
 }
 
+/* Jedna klatka na zdarzenia scroll: litera w pasku i stan sceny mapy. */
+function atScrollFrame() {
+  atChapter.scrollQueued = false;
+  if (P.current !== "atrakcyjnosc") {
+    return;
+  }
+  markBarLetter(atChapter.view, atChapter.panels);
+  atChapter.map.onScrollFrame();
+}
+
 P.chapter("atrakcyjnosc", {
   init(view) {
     atChapter.view = view;
-    atScore.setup();
 
     renderFactorTables(view);
-    createScoreTable(view);
+    renderForceStrips(view);
+    renderRevenues(view);
+    renderMapRules(view);
+    renderFirmTable(view);
     renderMarks(view);
-    bindSourceLinks(view);
+    bindSourceLinks(view, view);
 
     atChapter.disc = createMarketDisc(view);
-    atChapter.groups = createGroupMap(view);
     drawSharesChart();
+    atChapter.map = createMapStory(view);
 
     atChapter.cross = createCross(view, (id, options) => {
       atChapter.panels.open(id, Object.assign({ scroll: true }, options));
     });
     atChapter.panels = createForcePanels(view, atChapter.cross);
-    const dock = createDock(view);
 
-    function onScoreChange() {
-      const total = atScore.total();
-      atChapter.cross.setScore(total, atScore.isAuthor());
-      dock.setScore(total);
-      syncTotals(view);
-    }
-    atScore.onChange(onScoreChange);
-
-    // pierwsze pokazanie wyniku: łuk i liczba dobiegają do 86, gdy krzyż wejdzie na ekran
+    // krzyż i profil sił we wniosku rysują się, gdy wejdą na ekran
     const band = findOne("#at-sily", view);
-    if (REDUCED_MOTION || !("IntersectionObserver" in window)) {
+    if (REDUCED_MOTION) {
       band.classList.add("at-live");
-      onScoreChange();
     } else {
-      syncTotals(view);
-      dock.setScore(atScore.total());
-      const observer = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
+      P.watchVisible(band, (visible) => {
+        if (visible) {
           band.classList.add("at-live");
-          onScoreChange();
-          observer.disconnect();
         }
-      }, { threshold: 0.2 });
-      observer.observe(band);
+      });
     }
 
     // odnośniki do sił (litery w pasku, tekst) najpierw rozwijają panel, potem core.js przewija
@@ -12453,19 +13532,29 @@ P.chapter("atrakcyjnosc", {
       }
     });
     addEventListener("scroll", () => {
-      requestAnimationFrame(() => markBarLetter(view, atChapter.panels));
+      if (!atChapter.scrollQueued && P.current === "atrakcyjnosc") {
+        atChapter.scrollQueued = true;
+        requestAnimationFrame(atScrollFrame);
+      }
     }, { passive: true });
   },
 
   show() {
     openPanelFromHash();
+    atChapter.map.show();
     if (atChapter.ticker) {
       atChapter.ticker.stop();
     }
     atChapter.ticker = createTicker();
     atChapter.disc.start(atChapter.ticker);
-    atChapter.groups.start(atChapter.ticker);
+    atChapter.map.start(atChapter.ticker);
     atChapter.cross.start(atChapter.ticker);
+  },
+
+  resize() {
+    if (atChapter.map) {
+      atChapter.map.resize();
+    }
   },
 
   hide() {
@@ -12474,25 +13563,20 @@ P.chapter("atrakcyjnosc", {
     }
   },
 
-  /* Wynik na stronie głównej: łuk oceny własnej i liczba na 150. */
+  /* Wynik na stronie głównej: profil pięciu sił, każda na swojej skali. */
   result() {
-    const data = atData();
-    const total = data.criteria.reduce((sum, criterion) => sum + criterion.weight * criterion.score, 0);
     return (
-      '<a class="at-res" href="#/atrakcyjnosc/at-tab" title="Łączna ocena w tablicy Z.10">' +
-        '<svg viewBox="0 0 48 48" aria-hidden="true">' +
-          '<circle class="at-res-track" cx="24" cy="24" r="20"/>' +
-          '<circle class="at-res-arc" cx="24" cy="24" r="20" pathLength="150"' +
-            ' stroke-dasharray="' + total + ' 150" transform="rotate(-90 24 24)"/>' +
-        "</svg>" +
-        "<b>" + total + "</b><span>/" + data.criteriaMax + "</span>" +
-      "</a>" +
-      '<small class="own">' + formatPercent(total, data.criteriaMax) + " · ocena własna</small>"
+      '<ul class="at-forces at-forces-home" aria-label="Pięć sił Portera, wyniki z rys. Z.2">' +
+        forceStripHtml("#/atrakcyjnosc/") +
+      "</ul>" +
+      '<small class="own">pięć sił, każda na swojej skali; ocena własna</small>'
     );
   },
 
   /* Warstwa mapy: galerie i konkurenci, Podgorica w powiększeniu (położenie
-     lokali przybliżone), różowe kółka = pierwsze Sinsay (plan 2027). */
+     lokali przybliżone), różowe kółka = pierwsze Sinsay (plan 2027).
+     New Yorker stoi już w dwóch miastach pierwszych Sinsay (Bijelo Polje,
+     Radanovići), więc kwadrat sieci leży tuż obok różowego kółka. */
   layer(scene) {
     const data = atData();
     const podgorica = P.geoToMap(42.441, 19.263);
@@ -12512,10 +13596,6 @@ P.chapter("atrakcyjnosc", {
       );
     }
 
-    // luka na północy: brak sieci międzynarodowych w wynikach źródeł [O]
-    const [northX, northY] = P.geoToMap(43.04, 19.75);
-    scene.add("circle", { class: "at-l-gap", cx: northX, cy: northY, r: 38, style: "--d:.9s" });
-
     // pierwsze Sinsay: różowe pierścienie
     data.sinsayPlaces.forEach((place, index) => {
       const [x, y] = P.geoToMap(place.latitude, place.longitude);
@@ -12533,20 +13613,27 @@ P.chapter("atrakcyjnosc", {
         '<div class="t">' + place.name + "</div>" +
         '<div class="d txt">Jeden z 5 pierwszych sklepów, start wczesnym 2027 r.' +
           (place.approximate ? " Współrzędne przybliżone (bd. dokładnego miejsca)." : "") +
-          (place.name === "Bijelo Polje" ? " Północ bez sieci międzynarodowych: ocena własna na podstawie braku wyników w źródłach, nie dowód nieobecności." : "") +
+          (place.rival ? " Na miejscu jest już " + place.rival + " (wpis katalogu)." : "") +
         "</div>" +
-        '<div class="x"><a href="#/atrakcyjnosc/at-z4">Źródło 4</a></div>'
+        '<div class="x"><a href="#/atrakcyjnosc/at-z4">Źródło 4</a>' +
+          (place.rival ? '<a href="#/atrakcyjnosc/at-z37">Źródło 37</a>' : "") +
+        "</div>"
       ));
       scene.every(() => scene.pulse(ping), 3600 + index * 400, 9000 + index * 700);
     });
 
-    // galerie poza Podgoricą: pinezki; dwa punkty w Budvie rozsunięte o kilka jednostek
+    // galerie i sklepy poza Podgoricą: pinezki; dwa punkty w Budvie rozsunięte o kilka jednostek
     const outside = data.mapPlaces.filter((place) => place.city !== "Podgorica");
     const labelled = new Set();
     outside.forEach((place, index) => {
       let [x, y] = P.geoToMap(place.latitude, place.longitude);
-      const sameSpot = outside.filter((other) => other.latitude === place.latitude && other.longitude === place.longitude);
-      if (sameSpot.length > 1) {
+      const sameSpot = outside.filter((other) => (
+        !other.nudge && other.latitude === place.latitude && other.longitude === place.longitude
+      ));
+      if (place.nudge) {
+        x += place.nudge[0];
+        y += place.nudge[1];
+      } else if (sameSpot.length > 1) {
         x += (sameSpot.indexOf(place) - (sameSpot.length - 1) / 2) * 13;
       }
       const pin = scene.add("g", {
@@ -12558,7 +13645,8 @@ P.chapter("atrakcyjnosc", {
       });
       const ping = scene.add("circle", { class: "ping", cx: x, cy: y, r: 5.5 }, pin);
       scene.add("rect", { class: "dot", x: x - 5.5, y: y - 5.5, width: 11, height: 11, rx: 2.5 }, pin);
-      if (!labelled.has(place.city)) {
+      // sklepy obok kółek Sinsay nie dostają podpisu miasta: nazwę miasta niesie karta
+      if (!place.nudge && !labelled.has(place.city)) {
         labelled.add(place.city);
         // nad zatoką i przy brzegu podpis idzie w głąb lądu, żeby nie przecinał linii brzegu
         const toLeft = !["Nikšić", "Kotor", "Budva"].includes(place.city);
@@ -12623,9 +13711,9 @@ P.chapter("atrakcyjnosc", {
       });
 
     scene.caption(
-      "Galerie i sieci według źródeł; lokale w Podgoricy w przybliżeniu (×7). " +
-      "Różowe kółka: Sinsay, plan 2027." +
-      sourceSupHtml([4, 15, 18, 24, 26, 27])
+      "Galerie i sieci według źródeł, Podgorica w przybliżeniu (×7). " +
+      "Różowe kółka: Sinsay 2027, kwadrat obok: New Yorker." +
+      sourceSupHtml([4, 15, 18, 24, 26, 27, 37])
     );
   },
 });
@@ -12977,11 +14065,22 @@ function createBrandStory(view) {
   }
 
   const counter = findOne(".cnt b", section);
-  let litWords = -1;
-  let litDots = -1;
+  let litWords = 0;
+  let litDots = 0;
+
+  /* Przełącza klasę tylko elementów między starą a nową liczbą zapalonych
+     (przy scrollu to zwykle kilka sztuk, nie wszystkie 270 kropek). */
+  function lightRange(items, from, to, apply) {
+    const first = Math.min(from, to);
+    const last = Math.max(from, to);
+    for (let index = first; index < last; index++) {
+      apply(items[index], index < to);
+    }
+  }
 
   function update() {
-    if (section.offsetParent === null) {
+    updateQueued = false;
+    if (P.current !== "pestel") {
       return; // widok ukryty
     }
     const box = section.getBoundingClientRect();
@@ -12990,15 +14089,14 @@ function createBrandStory(view) {
 
     const wordCount = Math.round(Math.min(1, progress / 0.7) * words.length);
     if (wordCount !== litWords) {
-      words.forEach((word, index) => word.classList.toggle("on", index < wordCount));
+      lightRange(words, litWords, wordCount, (word, on) => word.classList.toggle("on", on));
       litWords = wordCount;
     }
 
     const dotProgress = Math.min(1, Math.max(0, (progress - 0.05) / 0.85));
     const dotsOn = Math.round(dotProgress * dotCount);
     if (dotsOn !== litDots) {
-      fillOrder.forEach((dot, index) => {
-        const on = index < dotsOn;
+      lightRange(fillOrder, litDots, dotsOn, (dot, on) => {
         dot.classList.toggle("on", on);
         dot.classList.toggle("hot", on && marketDots.has(dot));
       });
@@ -13007,7 +14105,14 @@ function createBrandStory(view) {
     }
   }
 
-  addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+  // scroll zbiera się do jednej aktualizacji na klatkę (jak updateBar w core.js)
+  let updateQueued = false;
+  addEventListener("scroll", () => {
+    if (!updateQueued && P.current === "pestel") {
+      updateQueued = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
   return { update };
 }
 
@@ -13223,14 +14328,18 @@ function glyphSvg(id) {
 function createTimers() {
   const timers = new Set();
   return {
-    every(action, minDelay, maxDelay) {
+    /* watched (opcjonalnie): element, którego widoczność decyduje, czy akcja
+       w ogóle się wykona. Poza kadrem timer tyka dalej, ale nic nie robi. */
+    every(action, minDelay, maxDelay, watched) {
       if (REDUCED_MOTION) {
         return;
       }
       const schedule = () => {
         const timer = setTimeout(() => {
           timers.delete(timer);
-          action();
+          if (!watched || P.isOnScreen(watched)) {
+            action();
+          }
           schedule();
         }, minDelay + Math.random() * (maxDelay - minDelay));
         timers.add(timer);
@@ -13246,14 +14355,18 @@ function createTimers() {
 
 const chapterLife = createTimers();
 
-/* Jednorazowa animacja klasy .go (ping, szarpnięcie struny). */
+/* Jednorazowa animacja klasy .go (ping, szarpnięcie struny).
+   Restart bez wymuszania układu (bez odczytu getBoundingClientRect): klasa
+   schodzi teraz, a wraca w następnej klatce, po naturalnym przeliczeniu stylów. */
 function replayClass(element, className = "go") {
   if (REDUCED_MOTION) {
     return;
   }
   element.classList.remove(className);
-  void element.getBoundingClientRect();
-  element.classList.add(className);
+  cancelAnimationFrame(element.replayFrame);
+  element.replayFrame = requestAnimationFrame(() => {
+    element.classList.add(className);
+  });
 }
 
 /* Krótkie wejście nowej treści (przezroczystość i przesunięcie). */
@@ -13557,8 +14670,9 @@ function runSpark(line) {
 
 function startConeLife() {
   cone.lines.forEach((line, index) => {
-    chapterLife.every(() => runSpark(line), 2400 + index * 500, 7600 + index * 900);
-    chapterLife.every(() => replayClass(line.ping), 3800 + index * 300, 10500);
+    const watched = line.group.ownerSVGElement;
+    chapterLife.every(() => runSpark(line), 2400 + index * 500, 7600 + index * 900, watched);
+    chapterLife.every(() => replayClass(line.ping), 3800 + index * 300, 10500, watched);
   });
 }
 
@@ -13691,7 +14805,7 @@ function updateSpheres(scenario) {
 function startStringLife() {
   stage.rows.forEach((row) => {
     const calm = 1 - Math.min(1, row.spread / 6);
-    chapterLife.every(() => replayClass(row.string, "pluck"), 5200 + calm * 9000, 12000 + calm * 14000);
+    chapterLife.every(() => replayClass(row.string, "pluck"), 5200 + calm * 9000, 12000 + calm * 14000, row.element);
   });
 }
 
@@ -13825,7 +14939,7 @@ function pingPlaces(pins, every) {
       if (entry.state !== "deferred") {
         replayClass(entry.ping);
       }
-    }, minDelay, maxDelay);
+    }, minDelay, maxDelay, entry.ping.ownerSVGElement);
   });
 }
 
@@ -14446,11 +15560,14 @@ document.addEventListener("DOMContentLoaded", P.boot);
 <!-- Dane: _src/js/atrakcyjnosc.dane.js -->
 <script>
 /* =====================================================================
-   Dane rozdziału 03 Atrakcyjność (analiza sektora wg Portera)
-   Wszystko przeniesione z _src/dane/porter.md bez zmian liczb i ocen.
+   Dane rozdziału 03 Atrakcyjność (analiza sektora wg Portera i mapa grup)
+   Przeniesione z _src/dane/porter.md i _src/dane/mapa-grup.md bez zmian
+   liczb i ocen.
    Znaczniki w tekstach: [Z] dana ze źródła, [S] szacunek własny,
-   [O] ocena własna, bd. brak danych; S1–S29 to źródła PORT-S1–S29
-   (na stronie: lista „Źródła” rozdziału, kotwice at-z1–at-z29).
+   [O] ocena własna, bd. brak danych.
+   Numery źródeł na stronie (lista „Źródła”, kotwice at-z…):
+     S1–S29   = PORT-S1–PORT-S29 (porter.md)
+     S30–S47  = MAPA-S1–MAPA-S18 (mapa-grup.md), czyli MAPA-Sn = S(29 + n)
    ===================================================================== */
 P.data = P.data || {};
 P.data.atrakcyjnosc = {
@@ -14469,42 +15586,28 @@ P.data.atrakcyjnosc = {
     shoesValue2023: 101,
   },
 
-  /* ===== Tablica Z.10: waga 1–3 (z szablonu), wartość 1–5 [O] ===== */
-  criteria: [
-    { name: "Wielkość rynku", weight: 3, score: 2,
-      why: "ok. 87 mln EUR odzieży rocznie [S], 623 tys. mieszkańców [Z, S7]; rynek mały, choć dochodzą turyści (2,7 mln przyjazdów 2025 [Z])." },
-    { name: "Przewidywana stopa wzrostu rynku", weight: 3, score: 3,
-      why: "realnie +4,1% (Q2 2026) i +3,2% (Q4 2025) [Z], ale udział odzieży w koszyku spada [Z]; prognoza dla samej odzieży bd." },
-    { name: "Rentowność sektora", weight: 3, score: 3,
-      why: "brak danych o rentowności sektora (bd.), ocena neutralna; czynsze w galeriach bd." },
-    { name: "Stopień koncentracji sektora", weight: 2, score: 4,
-      why: "rozdrobnienie, żaden gracz nie ma potwierdzonej dominacji (udziały bd.); korzystne dla nowego wchodzącego." },
-    { name: "Ostrość walki konkurencyjnej", weight: 3, score: 3,
-      why: "kilka silnych sieci w jednym centrum (Podgorica), konkurencja ceną i lokalizacją; niska liczba graczy zmniejsza ostrość." },
-    { name: "Wysokość barier wejścia", weight: 2, score: 2,
-      why: "bariery niskie-średnie (dostęp do lokali, VAT/cło, zapasy), więc sektor łatwo dostępny, co obniża jego atrakcyjność dla obecnych." },
-    { name: "Wysokość barier wyjścia", weight: 1, score: 4,
-      why: "wyjście z najmu i likwidacja zapasów łatwa (aktywa lekkie); ocena z perspektywy sektora." },
-    { name: "Groźba pojawienia się substytutów", weight: 2, score: 2,
-      why: "online, odzież używana, zakupy transgraniczne rosną." },
-    { name: "Groźba pojawienia się nowych konkurentów", weight: 3, score: 2,
-      why: "LPP, BIG, nowe centra, regionalni gracze; groźba średnio-wysoka." },
-    { name: "Pewność zaopatrzenia", weight: 1, score: 4,
-      why: "globalny rynek tekstyliów, wielu dostawców." },
-    { name: "Stabilność technologiczna", weight: 2, score: 4,
-      why: "technologia stabilna; zmiany głównie w e-commerce." },
-    { name: "Możliwość różnicowania produktów", weight: 1, score: 4,
-      why: "moda daje wysoką możliwość różnicowania (marka, kolekcja, cena)." },
-    { name: "Możliwość dywersyfikowania działalności", weight: 1, score: 3,
-      why: "możliwe rozszerzenia (dom, kosmetyki, online), ale rynek mały." },
-    { name: "Sezonowość i cykliczność", weight: 1, score: 2,
-      why: "silna sezonowość nadmorska (92,6% noclegów w kurortach [Z]), cykl koniunktury turystycznej." },
-    { name: "Zagrożenie środowiska przyrodniczego", weight: 2, score: 3,
-      why: "krytyka fast fashion, odzież używana jako alternatywa; regulacje CG bd." },
+  /* ===== Pięć sił: wyniki z rys. Z.2 =====
+     Groźby (B, C) i rywalizacja to słowo z notatki na skali trzech stopni
+     (MAŁA / ŚREDNIA / DUŻA, ocena własna). Dostawcy i nabywcy to średnia
+     ocen grup 0–5 (szacunek ze skryptu). Nie ma tu żadnej sumy punktów:
+     każda siła ma swoją skalę i tak jest pokazywana. */
+  forces: [
+    { id: "b", label: "Nowi konkurenci", short: "nowi",
+      spoken: "Groźba pojawienia się nowych konkurentów: średnia",
+      segments: 3, value: 2, text: "średnia", mark: "O" },
+    { id: "c", label: "Substytuty", short: "substytuty",
+      spoken: "Groźba pojawienia się substytutów: średnia",
+      segments: 3, value: 2, text: "średnia", mark: "O" },
+    { id: "d", label: "Dostawcy", short: "dostawcy",
+      spoken: "Siła oddziaływania dostawców: średnio 2,4 na 5",
+      segments: 5, value: 2.4, text: "2,4", unit: "/5", mark: "S" },
+    { id: "e", label: "Nabywcy", short: "nabywcy",
+      spoken: "Siła oddziaływania nabywców: średnio 2,25 na 5",
+      segments: 5, value: 2.25, text: "2,25", unit: "/5", mark: "S" },
+    { id: "sektor", label: "Rywalizacja", short: "rywalizacja",
+      spoken: "Rywalizacja w sektorze: ostrość walki średnia",
+      segments: 3, value: 2, text: "średnia", mark: "O" },
   ],
-  // łączna ocena z notatki (sprawdzana w atrakcyjnosc.js przy starcie)
-  criteriaTotal: 86,
-  criteriaMax: 150,
 
   /* ===== D. Dostawcy: 7 czynników z rys. Z.1, skala 0–5 [O] ===== */
   suppliers: {
@@ -14522,9 +15625,9 @@ P.data.atrakcyjnosc = {
       { code: "S1", name: "Producenci azjatyccy i tureccy (przez agentów)",
         values: [1, 2, 1, 1, 2, 0, 1], average: "1,14", rating: 1,
         why: "wielu zamienników, odzież bez marki, zmiana dostawcy tania." },
-      { code: "S2", name: "Marki franczyzodawcy (Inditex, Mango, TH)",
+      { code: "S2", name: "Właściciele marek (Inditex, Mango, TH)",
         values: [4, 5, 5, 4, 4, 1, 3], average: "3,71", rating: 4,
-        why: "marki są niepowtarzalne i silne, franczyzobiorca zależy od nich, zmiana równa się utracie biznesu." },
+        why: "marki są niepowtarzalne i silne, operator sklepu zależy od nich, zmiana równa się utracie biznesu. Inditex działa w CG przez własną spółkę-córkę Inditex Montenegro, nie przez franczyzę [Z, S32]; operator Mango i TH: bd." },
       { code: "S3", name: "Lokalni importerzy i hurtownicy",
         values: [2, 2, 1, 1, 2, 1, 2], average: "1,57", rating: 2,
         why: "rozdrobnieni, wymienialni." },
@@ -14564,37 +15667,199 @@ P.data.atrakcyjnosc = {
     average: 2.25,
   },
 
-  /* ===== Mapa grup strategicznych [O] =====
-     x: pozycjonowanie cenowe (0 niskie, 1 wysokie)
-     y: zasięg / model (0 lokalnie i online z zagranicy, 1 sieci międzynarodowe w galeriach)
-     Położenie i wielkość pól to ocena własna, nie udziały. */
-  strategicGroups: [
-    { number: 1, short: "Fast fashion",
-      name: "masowe międzynarodowe fast fashion",
-      members: "Zara, Bershka, Pull&Bear, Stradivarius, Mango, New Yorker, Tally Weijl.",
-      note: "Średnia cena, galerie Podgorica, silna marka. Tu wchodzi też Sinsay, ale w dolnym, tańszym rogu grupy.",
-      x: 0.53, y: 0.8, radiusX: 0.17, radiusY: 0.13 },
-    { number: 2, short: "Niskie ceny",
-      name: "niskie ceny, masowa",
-      members: "lokalny import, Pepco (nie potwierdzono), odzież używana, Temu/Shein/AliExpress online.",
-      note: "Sinsay konkuruje przede wszystkim z nią ceną.",
-      x: 0.17, y: 0.24, radiusX: 0.14, radiusY: 0.17 },
-    { number: 3, short: "Sport i obuwie",
-      name: "sport i obuwie",
-      members: "Nike, Intersport, Beosport, Skechers.",
-      note: "",
-      x: 0.66, y: 0.5, radiusX: 0.12, radiusY: 0.11 },
-    { number: 4, short: "Premium / ulica",
-      name: "premium/ulica",
-      members: "Hugo Boss, Max Mara, Zegna, Fashion&Friends (multimarki).",
-      note: "",
-      x: 0.86, y: 0.3, radiusX: 0.125, radiusY: 0.14 },
+  /* ===== Mapa grup strategicznych (rys. Z.3, Załącznik 4) =====
+     Oś pozioma: cena produktów 0–5, oś pionowa: szerokość asortymentu 0–5
+     (liczba działów z listy 10, podzielona przez 2). Zero w początku układu
+     = najniższa wartość w sektorze. Położenia firm to ocena własna [O]
+     według progów z mapa-grup.md, sekcja 2.
+     Na rysunku firmy mają litery a, b, c … jak na wzorze (rys. Z.3); litera
+     stoi domyślnie na prawo od kropki. Firmy o tym samym położeniu (shared)
+     mają rozsunięte kropki i wspólny podpis; label to jego przesunięcie
+     w jednostkach rysunku (1 jednostka skali = 100). */
+  strategicMap: {
+    // progi skali ceny: mediana koszyka 4 pozycji w EUR, połówki = środek lub styk progów
+    priceSteps: [
+      { score: 0, range: "do 10" },
+      { score: 1, range: "10–18" },
+      { score: 2, range: "18–27" },
+      { score: 3, range: "27–38" },
+      { score: 4, range: "38–60" },
+      { score: 5, range: "pow. 60" },
+    ],
+    departments: [
+      "damska", "męska", "dziecięca 4–14", "niemowlęca", "obuwie",
+      "bielizna i domowa", "sport", "akcesoria", "dom i tekstylia", "kosmetyki",
+    ],
+
+    firms: [
+      { id: "zara", name: "Zara", group: "1A", x: 3.0, y: 4.0, departments: 8,
+        stores: "1 (BIG Fashion, 2 400+ m², 2 piętra, odnowiony 4.09.2025)",
+        operator: "Inditex Montenegro (spółka-córka Inditex)", sources: [11, 32, 33] },
+      { id: "mango", name: "Mango", group: "1A", x: 4.0, y: 3.0, departments: 6,
+        stores: "1 (BIG Fashion)", operator: "bd.", sources: [34, 15] },
+      { id: "bershka", name: "Bershka", group: "1B", x: 2.5, y: 3.0, departments: 6,
+        stores: "1 (Cetinjski put)", operator: "Inditex Montenegro", sources: [35] },
+      { id: "pullbear", name: "Pull&Bear", group: "1B", x: 2.5, y: 2.5, departments: 5,
+        stores: "1 (Cetinjski put)", operator: "Inditex Montenegro", sources: [36] },
+      { id: "stradivarius", name: "Stradivarius", group: "1B", x: 2.5, y: 2.0, departments: 4,
+        stores: "1 (katalog)", operator: "Inditex Montenegro", sources: [36] },
+      { id: "newyorker", name: "New Yorker", group: "1B", x: 1.5, y: 2.0, departments: 4,
+        stores: "3 (Podgorica Cetinjski put, Radanovići, Bijelo Polje)", operator: "bd.", sources: [37, 38] },
+      { id: "piazza", name: "Piazza Italia", group: "1B", x: 2.0, y: 3.0, departments: 6,
+        stores: "1 (Cetinjski put)", operator: "bd.", sources: [39] },
+      { id: "ff", name: "Fashion&Friends", group: "3", x: 3.5, y: 2.0, departments: 4,
+        stores: "co najmniej 4 (2 w Podgoricy, Budva, Kotor)", operator: "Fashion Company", sources: [40] },
+      { id: "monsoon", name: "Monsoon", group: "3", x: 3.0, y: 1.5, departments: 3,
+        stores: "1", operator: "bd.", sources: [39] },
+      { id: "sportvision", name: "Sport Vision", group: "2", x: 3.0, y: 2.5, departments: 5,
+        stores: "ok. 8 wpisów katalogu (Podgorica ×2, Budva, Nikšić, Herceg Novi, Tivat, Kotor, Ulcinj/Igalo), niezweryfikowane lokalizatorem",
+        operator: "bd. (hipoteza: BDS.ME)", sources: [41],
+        shared: "sport", label: { dx: 0, dy: -16, anchor: "middle" } },
+      { id: "intersport", name: "Intersport", group: "2", x: 3.0, y: 2.5, departments: 5,
+        stores: "3 (Podgorica, Nikšić, Ulcinj)", operator: "bd.", sources: [41],
+        shared: "sport" },
+      { id: "beosport", name: "Beosport", group: "2", x: 3.0, y: 2.5, departments: 5,
+        stores: "co najmniej 1 (BIG Fashion)", operator: "bd.", sources: [42],
+        shared: "sport" },
+      { id: "nike", name: "Nike", group: "2", x: 4.0, y: 2.5, departments: 5,
+        stores: "2 (Delta City, Outlet Extra Retail Park)", operator: "partner (nazwa bd.)", sources: [43] },
+      { id: "citymoda", name: "City Moda Kids", group: "3", x: 3.0, y: 2.0, departments: 4,
+        stores: "1 (Cetinjski put)", operator: "bd.", sources: [42, 44],
+        shared: "kids", label: { dx: -12, dy: 4, anchor: "end" } },
+      { id: "butiki", name: "Lokalne butiki multimarkowe", group: "3", x: 3.0, y: 2.0, departments: 4,
+        stores: "co najmniej 25 (tylko 1. strona katalogu damskiego Podgorica; łącznie bd.)",
+        operator: "właściciele lokalni", sources: [44], cloud: true, shared: "kids" },
+      { id: "boss", name: "Hugo Boss", group: "4", x: 5.0, y: 2.5, departments: 5,
+        stores: "1", operator: "bd.", sources: [44, 19] },
+      { id: "platformy", name: "Temu, AliExpress", group: "5", x: 0.5, y: 5.0, departments: 10,
+        stores: "0 (online)", operator: "zagraniczni; Shein bez potwierdzenia", sources: [8, 28] },
+      { id: "uzywana", name: "Odzież używana", group: "6", x: 0.5, y: 2.5, departments: 5,
+        stores: "bd.", operator: "bd.", sources: [] },
+    ],
+
+    // przyszły punkt badanej firmy (pokazywany dopiero w kroku „Wejście Sinsay”)
+    sinsay: {
+      name: "Sinsay (LPP)", x: 1.0, y: 3.5, departments: "7, potwierdzone 5",
+      stores: "0; plan: 5 (Bijelo Polje, Podgorica, Ulcinj, Tuzi, Radanovići), docelowo ok. 10; online ok. rok po starcie",
+      operator: "LPP, własna sieć", sources: [4],
+      future: { x: 1.5, y: 4.0 },
+    },
+
+    /* Koła grup: pole proporcjonalne do liczby sklepów [S], bo udziałów w rynku
+       nie ma (bd.). Promień rysunku = SCALE × √(udział sklepów); SCALE w atrakcyjnosc.js.
+       future: środek ok. 2030 [O]; dissolve: grupa się rozpada. */
+    groups: [
+      { id: "1A", name: "Szeroka moda, średnia-wyższa cena", x: 3.5, y: 3.5,
+        storeCount: 2, storeShare: 5.6, future: { x: 3.5, y: 3.8 },
+        members: ["zara", "mango"],
+        revenue: "Inditex Montenegro: 37,5 mln EUR w 2024 r. i 39,9 mln EUR w 2025 r., ok. 30% przychodu czterech znanych spółek [Z, S30]. Spółka obejmuje też trzy marki grupy 1B.",
+        assessment: [
+          ["Obszar korzyści", "Zara tak (jedyna marka w obszarze), Mango na skraju [O]."],
+          ["Udział w sektorze", "Udział w rynku bd.; największy przychód wśród znanych spółek (ok. 30% sumy czterech) [S]."],
+          ["Bariery wejścia", "Marka, kapitał, flagowa powierzchnia 2 400+ m², własna spółka [O]."],
+          ["Zagrożenie od innych grup", "Średnie: od 1B przy niższej cenie, od Sinsay w dzieciach i domu [O]."],
+          ["Bariery symetryczne?", "Nie. Z 1B do 1A trzeba poszerzyć asortyment i zbudować flagowy sklep (drogo), z 1A do 1B wystarczy otworzyć tańsze marki (Inditex już je ma) [O]."],
+          ["Kierunek za kilka lat", "Stabilnie, w górę asortymentu: rozbudowa BIG Fashion o 17 000+ m² [Z, S23], Nikšić [Z, S26], odnowienia jak Zara 2025 [O]."],
+        ] },
+      { id: "1B", name: "Młodzieżowe fast fashion, węższe", x: 2.2, y: 2.5,
+        storeCount: 7, storeShare: 19.4, future: { x: 2.2, y: 2.3 },
+        members: ["bershka", "pullbear", "stradivarius", "newyorker", "piazza"],
+        assessment: [
+          ["Obszar korzyści", "Poza obszarem, bliżej bariery; New Yorker i Stradivarius są pod nią [O]."],
+          ["Udział w sektorze", "Udział bd.; ok. 19% sklepów, rozproszonych między cztery spółki [S]."],
+          ["Bariery wejścia", "Średnie: lokal w galerii, sieć dostaw [O]."],
+          ["Zagrożenie od innych grup", "Duże: Sinsay (najbliższa grupa) i platformy [O]."],
+          ["Bariery symetryczne?", "Nie. Inditex wejdzie w dowolne położenie bez trudu, New Yorker i Piazza Italia nie [O]."],
+          ["Kierunek za kilka lat", "Zwężanie pod presją Sinsay i platform albo ucieczka w górę asortymentu (dom, dzieci) [O]."],
+        ] },
+      { id: "2", name: "Sport", x: 3.25, y: 2.5,
+        storeCount: 14, storeShare: 38.9, future: { x: 3.25, y: 2.8 },
+        members: ["sportvision", "intersport", "beosport", "nike"],
+        revenue: "BDS.ME (detal obuwia i wyrobów skórzanych): 35,5 mln EUR w 2024 r., 40,2 mln EUR w 2025 r. [Z, S30]. Że to operator Sport Vision, jest tylko hipotezą [O, S45].",
+        assessment: [
+          ["Obszar korzyści", "Poza obszarem, nad barierą [O]."],
+          ["Udział w sektorze", "Udział bd.; największa liczba sklepów, ok. 39% [S]."],
+          ["Bariery wejścia", "Kontrakty z markami (Nike, Adidas, często partnerstwo), oferta sprzętu i butów [O]."],
+          ["Zagrożenie od innych grup", "Małe do średniego: moda nie sprzedaje sprzętu ani marek sportowych, wchodzi tylko w podstawową odzież sportową [O]."],
+          ["Bariery symetryczne?", "Nie. Moda nie wejdzie w sport bez marek, sport może dołożyć modę niewielkim kosztem [O]."],
+          ["Kierunek za kilka lat", "Wzrost, poszerzenie o odzież codzienną w stylu sportowym [O]."],
+        ] },
+      { id: "3", name: "Multimarki i dzieci", x: 3.1, y: 1.9,
+        storeCount: 6, storeShare: 16.7, dissolve: true,
+        members: ["ff", "monsoon", "citymoda", "butiki"],
+        revenue: "Fashion Company (hurt; Fashion&Friends, od 2024 r. Sportina): 25,7 mln EUR w 2024 r., 30,7 mln EUR w 2025 r., +19,5% [Z, S30]. To hurt, więc nie sam detal.",
+        assessment: [
+          ["Obszar korzyści", "Poza obszarem, nad barierą (poza Monsoon) [O]."],
+          ["Udział w sektorze", "Udział bd.; ok. 17% sklepów sieci, a do tego co najmniej 25 butików poza skalą kół [S]."],
+          ["Bariery wejścia", "Dostęp do marek i lokali w ścisłym centrum; dla butików niskie [O]."],
+          ["Zagrożenie od innych grup", "Średnie: od 1A i od Sinsay w odzieży dziecięcej, Sinsay ma ten dział [Z, S4]."],
+          ["Bariery symetryczne?", "Nie. Butiki łatwo wchodzą i wychodzą, sieci multimarkowe potrzebują kapitału [O]."],
+          ["Kierunek za kilka lat", "Konsolidacja (Sportina przejęta przez Fashion Company w 2024 r. [Z, S46]), butiki wygasają [O]."],
+        ] },
+      { id: "4", name: "Premium", x: 5.0, y: 2.5,
+        storeCount: 7, storeShare: 19.4,
+        members: ["boss"],
+        extra: "Na mapie jeden punkt (Hugo Boss); sklepy grupy: Boss, Bogner, Gant, Diesel, Napapijri, Max Mara, Zegna [S44].",
+        assessment: [
+          ["Obszar korzyści", "Poza obszarem, cena powyżej 3,5 [O]."],
+          ["Udział w sektorze", "Udział bd.; w przychodach niski [O]."],
+          ["Bariery wejścia", "Marka, kontrakty, zamożni klienci i turyści (Porto Montenegro) [O]."],
+          ["Zagrożenie od innych grup", "Małe: inny klient [O]."],
+          ["Bariery symetryczne?", "Nie. Premium może zejść niżej, inni nie wejdą w luksus bez marki [O]."],
+          ["Kierunek za kilka lat", "Stabilnie, zależnie od turystyki [O]."],
+        ] },
+      { id: "5", name: "Platformy online", x: 0.5, y: 5.0,
+        storeCount: 0, storeShare: null, unknown: true, future: { x: 1.0, y: 5.0 },
+        members: ["platformy"],
+        assessment: [
+          ["Obszar korzyści", "Poza obszarem (cena poniżej 1,5), nad barierą [O]."],
+          ["Udział w sektorze", "Online to ok. 6,4% całego handlu detalicznego [Z, S8]; sama odzież bd."],
+          ["Bariery wejścia", "Prawie żadne; VAT na przesyłki do 75 EUR od 1.01.2025 [Z, S28] osłabia przewagę cenową."],
+          ["Zagrożenie od innych grup", "Dla Sinsay duże: najbliższy klient cenowy [O]."],
+          ["Bariery symetryczne?", "Nie. Platforma zmienia położenie jednym kliknięciem, sklep stacjonarny nie [O]."],
+          ["Kierunek za kilka lat", "E-commerce do 9,6% rynku w 2028 r. [Z, S8]; ceny w górę po VAT i droższej wysyłce [O]."],
+        ] },
+      { id: "6", name: "Odzież używana", x: 0.5, y: 2.5,
+        storeCount: null, storeShare: null, unknown: true,
+        members: ["uzywana"],
+        assessment: [
+          ["Obszar korzyści", "Poza obszarem, pod barierą [O]."],
+          ["Udział w sektorze", "bd."],
+          ["Bariery wejścia", "Niskie [O]."],
+          ["Zagrożenie od innych grup", "Dla Sinsay średnie: ta sama cena, inny wybór [O]."],
+          ["Bariery symetryczne?", "Nie dotyczy, brak skali."],
+          ["Kierunek za kilka lat", "bd."],
+        ] },
+    ],
+
+    // obszar korzyści strategicznych [O]: cena 1,5–3,5, asortyment 3,5–5,0
+    advantageArea: { x0: 1.5, x1: 3.5, y0: 3.5, y1: 5.0 },
+    // bariera mobilności wewnątrzsektorowej [O]: y = 4,0 − 0,75 x
+    barrier: { intercept: 4.0, slope: -0.75 },
+
+    // krok 10: najbliżsi sąsiedzi Sinsay (odległość na mapie, skrypt) [S]
+    neighbours: [
+      { id: "piazza", distance: "1,12" },
+      { id: "uzywana", distance: "1,12" },
+      { id: "bershka", distance: "1,58" },
+      { id: "newyorker", distance: "1,58" },
+      { id: "platformy", distance: "1,58" },
+    ],
+  },
+
+  /* ===== Przychody czterech spółek z rejestru (Top 100 firm CG) [Z, S30] =====
+     mln EUR; kolejność od największego przychodu 2025 r. */
+  revenues: [
+    { name: "BDS.ME", note: "detal obuwia i wyrobów skórzanych; marki bd.", y2024: 35.5, y2025: 40.2, change: "+13,2%" },
+    { name: "Inditex Montenegro", note: "Zara, Bershka, Pull&Bear, Stradivarius i in.", y2024: 37.5, y2025: 39.9, change: "+6,4%" },
+    { name: "Fashion Company", note: "hurt; Fashion&Friends, Sportina", y2024: 25.7, y2025: 30.7, change: "+19,5%" },
+    { name: "Donator", note: "detal odzieży; marki bd.", y2024: 27.8, y2025: 29.7, change: "+6,8%" },
   ],
-  strategicSinsay: { x: 0.36, y: 0.68 },
-  strategicGap: { x: 0.2, y: 0.6, radiusX: 0.12, radiusY: 0.1 },
 
   /* ===== Punkty na mapę strony głównej =====
-     Współrzędne miast przybliżone; lokale w Podgoricy bez ręcznej weryfikacji. */
+     Współrzędne miast przybliżone; lokale w Podgoricy bez ręcznej weryfikacji.
+     nudge: przesunięcie rysunku (jednostki mapy), gdy punkt pokrywa się
+     z kółkiem Sinsay; nie zmienia położenia geograficznego. */
   mapPlaces: [
     { name: "BIG Fashion", city: "Podgorica", latitude: 42.44, longitude: 19.23, kind: "mall", approximate: true,
       text: "Dawniej Delta City, Cetinjski put. Zara, Mango, Tommy Hilfiger, Fashion&Friends.", sources: [11, 15] },
@@ -14610,15 +15875,19 @@ P.data.atrakcyjnosc = {
       text: "Galeria.", sources: [24] },
     { name: "BIG Fashion Nikšić", city: "Nikšić", latitude: 42.77, longitude: 18.94, kind: "plan",
       text: "Galeria w planie, grunt kupiony w 2025 r.", sources: [26] },
+    { name: "New Yorker", city: "Bijelo Polje", latitude: 43.04, longitude: 19.75, kind: "store", nudge: [20, 0],
+      text: "Sklep sieci międzynarodowej na północy, w mieście pierwszego Sinsay. Wpis katalogu, niezweryfikowany lokalizatorem marki.", sources: [37] },
+    { name: "New Yorker", city: "Radanovići", latitude: 42.345, longitude: 18.763, kind: "store", approximate: true, nudge: [-20, 0],
+      text: "Sklep w miejscu jednego z pierwszych Sinsay. Wpis katalogu, niezweryfikowany lokalizatorem marki.", sources: [37] },
   ],
   // pierwsze Sinsay (plan 2027) [S4]; Radanovići: notatka podaje tylko „przybl. 42,4; 18,7”,
   // więc bierzemy ten sam punkt co warstwa PESTEL (okolice Zatoki Kotorskiej)
   sinsayPlaces: [
     { name: "Podgorica", latitude: 42.441, longitude: 19.263 },
-    { name: "Bijelo Polje", latitude: 43.04, longitude: 19.75 },
+    { name: "Bijelo Polje", latitude: 43.04, longitude: 19.75, rival: "New Yorker" },
     { name: "Ulcinj", latitude: 41.93, longitude: 19.21 },
     { name: "Tuzi", latitude: 42.37, longitude: 19.33 },
-    { name: "Radanovići", latitude: 42.345, longitude: 18.763, approximate: true },
+    { name: "Radanovići", latitude: 42.345, longitude: 18.763, approximate: true, rival: "New Yorker" },
   ],
 };
 </script>

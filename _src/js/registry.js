@@ -23,6 +23,6 @@ P.chapters=[
     n: "03",
     name: "Atrakcyjność",
     title: "Analiza atrakcyjności",
-    line: "Atrakcyjność rynku odzieży w Czarnogórze według pięciu sił Portera."
+    line: "Pięć sił Portera i mapa grup strategicznych: z kim Sinsay naprawdę konkuruje."
   }
 ];

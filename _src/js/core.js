@@ -508,6 +508,72 @@ function renderNextChapters() {
   });
 }
 
+/* ===== Widoczność: czy element jest teraz w kadrze =====
+   Jeden wspólny IntersectionObserver zamiast odczytów układu. Ukryty widok
+   (display: none) też daje „poza kadrem”, więc osobno nie trzeba go sprawdzać.
+   P.watchVisible(element, onChange?)  zaczyna śledzenie; onChange(visible) przy każdej
+                                       zmianie, także pierwszej (po klatce od startu)
+   P.isOnScreen(element)               true/false z ostatniej obserwacji; element
+                                       dotąd nieśledzony zaczyna być śledzony,
+                                       a do pierwszej obserwacji jest „poza kadrem”
+   Mikroruch (iskry, pingi, struny) odpalaj tylko, gdy P.isOnScreen(...) === true. */
+
+const visibilityState = new Map();   // element -> { visible, listeners }
+let visibilityObserver = null;
+
+function onVisibilityChange(entries) {
+  entries.forEach((entry) => {
+    const state = visibilityState.get(entry.target);
+    if (!state) {
+      return;
+    }
+    const wasVisible = state.visible;
+    state.visible = entry.isIntersecting;
+    if (state.visible !== wasVisible || !state.reported) {
+      state.reported = true;
+      state.listeners.forEach((listener) => listener(state.visible));
+    }
+  });
+}
+
+P.watchVisible = function (element, onChange) {
+  if (!("IntersectionObserver" in window)) {
+    visibilityState.set(element, { visible: true, listeners: [], reported: true });
+    if (onChange) {
+      onChange(true);
+    }
+    return;
+  }
+  let state = visibilityState.get(element);
+  if (!state) {
+    state = { visible: false, listeners: [], reported: false };
+    visibilityState.set(element, state);
+    if (!visibilityObserver) {
+      visibilityObserver = new IntersectionObserver(onVisibilityChange);
+    }
+    visibilityObserver.observe(element);
+  }
+  if (onChange) {
+    state.listeners.push(onChange);
+  }
+};
+
+P.isOnScreen = function (element) {
+  if (!visibilityState.has(element)) {
+    P.watchVisible(element);
+  }
+  return visibilityState.get(element).visible;
+};
+
+/* Nieskończone animacje hero (orbita, puls) stoją, gdy hero jest poza kadrem. */
+function pauseHeroesOffScreen() {
+  findAll(".hero").forEach((hero) => {
+    P.watchVisible(hero, (visible) => {
+      hero.classList.toggle("off-screen", !visible);
+    });
+  });
+}
+
 /* ===== Ujawnianie przy scrollu (.rv -> .in) ===== */
 
 let revealObserver = null;
@@ -790,6 +856,7 @@ P.boot = function () {
   renderNextChapters();
   labelStackedTables();
   P.reveal(document);
+  pauseHeroesOffScreen();
   findAll("sup a, .bar-sub .letters a").forEach((link) => P.bindPreview(link));
   addEventListener("hashchange", P.route);
   addEventListener("resize", onResize);

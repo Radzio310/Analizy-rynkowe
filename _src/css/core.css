@@ -437,6 +437,13 @@ sup a:hover, sup a.on {
   animation: orbit 9s linear infinite;
 }
 
+/* Hero poza kadrem (klasę ustawia core.js): nieskończone pętle (orbita, puls
+   stolicy) stoją, żeby nie malować tego, czego nie widać. */
+.js .ready .off-screen .ic .sat,
+.js .ready .off-screen .map .cap .halo {
+  animation-play-state: paused;
+}
+
 @keyframes orbit {
   to {
     transform: rotate(360deg);

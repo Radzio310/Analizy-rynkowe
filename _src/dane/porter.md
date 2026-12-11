@@ -32,7 +32,7 @@ Rynek jest mały (ok. 87 mln EUR odzieży rocznie [S]) i podzielony na: (1) mię
 
 | Lp. | Podmiot (kolejność nie jest rankingiem, brak danych o obrotach) | 2023 | 2024 | 2025 | 2026 | Podstawa [źródło] |
 |---|---|---|---|---|---|---|
-| 1 | Inditex (Zara, Bershka, Pull&Bear, Stradivarius, Massimo Dutti, Oysho); operator w CG: Delta Sport Group (franczyza, informacja starsza, niepotwierdzona na dziś) | bd. | bd. | bd. | bd. | Zara w BIG Fashion, sklep 2 400+ m2 na 2 piętrach, odnowiony 4.09.2025 [Z, S11, S12] |
+| 1 | Inditex (Zara, Bershka, Pull&Bear, Stradivarius, Massimo Dutti, Oysho); operator w CG: Inditex Montenegro, spółka-córka Inditex (poprawka 11.12.2026 wg mapa-grup.md; dawna franczyza Delta Sport z SeeNews nieaktualna) | bd. | bd. | bd. | bd. | Zara w BIG Fashion, sklep 2 400+ m2 na 2 piętrach, odnowiony 4.09.2025 [Z, S11, S12] |
 | 2 | Fashion&Friends (Fashion Company, Belgrad; multimarki) | bd. | bd. | bd. | bd. | Sklep w BIG Fashion i w Budvie [Z, S13, S14] |
 | 3 | Mango | bd. | bd. | bd. | bd. | Delta City / BIG Fashion [Z, S15, S16] |
 | 4 | Tommy Hilfiger | bd. | bd. | bd. | bd. | j.w. |
@@ -61,7 +61,7 @@ Liczba sklepów (potwierdzone): Zara Podgorica 1 [Z, S11]; Delta City przy otwar
 2. Grupa "niskie ceny, masowa": lokalny import, Pepco (nie potwierdzono), odzież używana, Temu/Shein/AliExpress online. Sinsay konkuruje przede wszystkim z nią ceną.
 3. Grupa "sport i obuwie": Nike, Intersport, Beosport, Skechers.
 4. Grupa "premium/ulica": Hugo Boss, Max Mara, Zegna, Fashion&Friends (multimarki).
-Luka: tania moda z szerokim asortymentem (damska, męska, dziecięca) w mniejszych miastach (Bijelo Polje, Tuzi, Ulcinj), gdzie galerie międzynarodowych sieci nie sięgają [O].
+Luka: tania moda z szerokim asortymentem (damska, męska, dziecięca) w mniejszych miastach (Bijelo Polje, Tuzi, Ulcinj), gdzie galerii jest mało [O]. Poprawka 11.12.2026: New Yorker ma sklepy w Bijelo Polje i Radanovićiach [Z, MAPA-S8], więc sieci międzynarodowe nie są wyłącznie w Podgoricy.
 
 ## B. Groźba pojawienia się nowych konkurentów: ŚREDNIA [O]
 
@@ -86,13 +86,13 @@ Czynniki (kolejność jak na rys. Z.1): 1 koncentracja dostawcy, 2 uzależnienie
 | Grupa dostawców | 1 | 2 | 3 | 4 | 5 | 6 | 7 | Średnia (skrypt) | Ocena 0-5 |
 |---|---|---|---|---|---|---|---|---|---|
 | S1 Producenci azjatyccy i tureccy (przez agentów) | 1 | 2 | 1 | 1 | 2 | 0 | 1 | 1,14 | 1 |
-| S2 Marki franczyzodawcy (Inditex, Mango, TH) | 4 | 5 | 5 | 4 | 4 | 1 | 3 | 3,71 | 4 |
+| S2 Właściciele marek (Inditex, Mango, TH) | 4 | 5 | 5 | 4 | 4 | 1 | 3 | 3,71 | 4 |
 | S3 Lokalni importerzy i hurtownicy | 2 | 2 | 1 | 1 | 2 | 1 | 2 | 1,57 | 2 |
 | S4 Wynajmujący powierzchnię (galerie) | 4 | 4 | 5 | 4 | 3 | 2 | 2 | 3,43 | 3 |
 | S5 Usługi logistyczne, płatności, e-commerce | 2 | 2 | 2 | 2 | 1 | 1 | 2 | 1,71 | 2 |
 
-Uzasadnienia [O]: S1 wielu zamienników, odzież bez marki, zmiana dostawcy tania. S2 marki są niepowtarzalne i silne, franczyzobiorca zależy od nich, zmiana równa się utracie biznesu. S3 rozdrobnieni, wymienialni. S4 mało nowoczesnych galerii (ok. 88 000 m2 w Podgoricy [Z, S10], kilku właścicieli), lokalizacja decyduje o sprzedaży, ale pustostany w Mall of Montenegro [S18] osłabiają ich pozycję i w budowie jest nowa podaż (KAP Mall, BIG) [Z]. S5 usługi wymienne.
-Najsilniejsi: marki-franczyzodawcy (4) i właściciele galerii (3). Można zmienić lub zdominować: producentów azjatyckich, importerów, usługi. Dla Sinsay (własny łańcuch LPP) grupa S2 nie dotyczy, rośnie znaczenie S4 (galerie).
+Uzasadnienia [O]: S1 wielu zamienników, odzież bez marki, zmiana dostawcy tania. S2 marki są niepowtarzalne i silne, operator sklepu zależy od nich (Inditex działa przez spółkę-córkę, nie franczyzę; poprawka 11.12.2026), zmiana równa się utracie biznesu. S3 rozdrobnieni, wymienialni. S4 mało nowoczesnych galerii (ok. 88 000 m2 w Podgoricy [Z, S10], kilku właścicieli), lokalizacja decyduje o sprzedaży, ale pustostany w Mall of Montenegro [S18] osłabiają ich pozycję i w budowie jest nowa podaż (KAP Mall, BIG) [Z]. S5 usługi wymienne.
+Najsilniejsi: właściciele marek (4) i właściciele galerii (3). Można zmienić lub zdominować: producentów azjatyckich, importerów, usługi. Dla Sinsay (własny łańcuch LPP) grupa S2 nie dotyczy, rośnie znaczenie S4 (galerie).
 Średnia siła dostawców: 2,4/5 [S, skrypt].
 
 ## E. Siła oddziaływania nabywców (0-5, 7 czynników rys. Z.1) [O]
@@ -121,6 +121,8 @@ Od której grupy zależy rozwój sektora: od B1 (Podgorica, obecnie główne cen
 | Sektor (rywalizacja): liczba konkurentów, struktura udziałów, strategie | rozdrobniony, brak danych o udziałach; ostrość walki średnia [O] | sekcje A, tabl. Z.10 poz. 4-5 |
 
 ## Tablica Z.10. Schemat oceny atrakcyjności sektora
+
+> Od 11.12.2026 nie na stronie: prowadząca nie chce punktowej oceny ze s. 213. Werdykt rozdziału to profil pięciu sił (rys. Z.2) i mapa grup (`mapa-grup.md`). Tablica zostaje tylko jako ślad pracy.
 
 Waga 1-3 (z szablonu, suma 30), ocena 1-5 (wyższa = korzystniejszy wpływ na sektor), ocena ważona = waga x ocena. Obliczone skryptem Python (`calc.py`).
 
@@ -162,9 +164,9 @@ Uzasadnienia ocen (1-2 zdania każda) [O]:
 14. 2: silna sezonowość nadmorska (92,6% noclegów w kurortach [Z]), cykl koniunktury turystycznej.
 15. 3: krytyka fast fashion, odzież używana jako alternatywa; regulacje CG bd.
 
-## Wniosek końcowy (do wstawienia jako cytat)
+## Wniosek końcowy (wersja sprzed 11.12.2026; aktualny wniosek jest w `views/atrakcyjnosc.html`, bez oceny punktowej)
 
-Największą siłę w sektorze mają marki-franczyzodawcy i właściciele galerii (4/5 i 3/5): kontrolują niepowtarzalne marki i dostęp do ograniczonej powierzchni (ok. 88 000 m2 w Podgoricy). Nabywcy są rozproszeni, lecz przy zerowym koszcie zmiany zmuszają do konkurowania ceną, szczególnie Podgorica i klienci online. Rozwój sektora zależy od klientów stolicy i od turystów sezonowych. Sektor uzyskał 86/150 pkt (57,3%): umiarkowanie atrakcyjny, mały i dojrzały, ale rozdrobniony i otwarty. Wejście Sinsay jest uzasadnione jako tania wartość w segmencie masowym, pod warunkiem skromnej skali (plan 5 lokali, docelowo ok. 10) i lokalizacji także poza Podgoricą, gdzie sieci są nieobecne. Główne ryzyka: mały rynek, sezonowość, presja platform online i rosnąca podaż galerii. Wniosek jest oceną własną [O].
+Największą siłę w sektorze mają właściciele marek i właściciele galerii (4/5 i 3/5): kontrolują niepowtarzalne marki i dostęp do ograniczonej powierzchni (ok. 88 000 m2 w Podgoricy). Nabywcy są rozproszeni, lecz przy zerowym koszcie zmiany zmuszają do konkurowania ceną, szczególnie Podgorica i klienci online. Rozwój sektora zależy od klientów stolicy i od turystów sezonowych. Sektor uzyskał 86/150 pkt (57,3%): umiarkowanie atrakcyjny, mały i dojrzały, ale rozdrobniony i otwarty. Wejście Sinsay jest uzasadnione jako tania wartość w segmencie masowym, pod warunkiem skromnej skali (plan 5 lokali, docelowo ok. 10) i lokalizacji także poza Podgoricą, gdzie sieci są nieobecne. Główne ryzyka: mały rynek, sezonowość, presja platform online i rosnąca podaż galerii. Wniosek jest oceną własną [O].
 
 ## Punkty na mapę Czarnogóry (współrzędne miast, przybliżone; lokali w mieście bez ręcznej weryfikacji)
 
@@ -179,7 +181,7 @@ Największą siłę w sektorze mają marki-franczyzodawcy i właściciele galeri
 | Pierwsze Sinsay (plan 2027): Podgorica, Bijelo Polje (43,04; 19,75), Ulcinj (41,93; 19,21), Tuzi (42,37; 19,33), Radanovići (bd. współrzędnych, okolice Zatoki Kotorskiej, przybl. 42,4; 18,7) | | | wejście LPP | S4 |
 | Kamelija | Kotor | 42,42; 18,77 | galeria | S24 |
 
-Warstwa: konkurenci skupieni w Podgoricy, wybrzeże ma lokalne centra, północ (Bijelo Polje) bez sieci międzynarodowych [O: na podstawie braku wyników w źródłach, nie dowód nieobecności].
+Warstwa: konkurenci skupieni w Podgoricy, wybrzeże ma lokalne centra, północ (Bijelo Polje) ma co najmniej jedną sieć międzynarodową: New Yorker (poprawka 11.12.2026 wg mapa-grup.md, MAPA-S8; wcześniejsza teza o północy bez sieci była błędna).
 
 ## Czego nie znaleziono / dane słabe
 - Udziały rynkowe firm (Tablica Z.9): bd., całość.

@@ -111,14 +111,18 @@ function glyphSvg(id) {
 function createTimers() {
   const timers = new Set();
   return {
-    every(action, minDelay, maxDelay) {
+    /* watched (opcjonalnie): element, którego widoczność decyduje, czy akcja
+       w ogóle się wykona. Poza kadrem timer tyka dalej, ale nic nie robi. */
+    every(action, minDelay, maxDelay, watched) {
       if (REDUCED_MOTION) {
         return;
       }
       const schedule = () => {
         const timer = setTimeout(() => {
           timers.delete(timer);
-          action();
+          if (!watched || P.isOnScreen(watched)) {
+            action();
+          }
           schedule();
         }, minDelay + Math.random() * (maxDelay - minDelay));
         timers.add(timer);
@@ -134,14 +138,18 @@ function createTimers() {
 
 const chapterLife = createTimers();
 
-/* Jednorazowa animacja klasy .go (ping, szarpnięcie struny). */
+/* Jednorazowa animacja klasy .go (ping, szarpnięcie struny).
+   Restart bez wymuszania układu (bez odczytu getBoundingClientRect): klasa
+   schodzi teraz, a wraca w następnej klatce, po naturalnym przeliczeniu stylów. */
 function replayClass(element, className = "go") {
   if (REDUCED_MOTION) {
     return;
   }
   element.classList.remove(className);
-  void element.getBoundingClientRect();
-  element.classList.add(className);
+  cancelAnimationFrame(element.replayFrame);
+  element.replayFrame = requestAnimationFrame(() => {
+    element.classList.add(className);
+  });
 }
 
 /* Krótkie wejście nowej treści (przezroczystość i przesunięcie). */
@@ -445,8 +453,9 @@ function runSpark(line) {
 
 function startConeLife() {
   cone.lines.forEach((line, index) => {
-    chapterLife.every(() => runSpark(line), 2400 + index * 500, 7600 + index * 900);
-    chapterLife.every(() => replayClass(line.ping), 3800 + index * 300, 10500);
+    const watched = line.group.ownerSVGElement;
+    chapterLife.every(() => runSpark(line), 2400 + index * 500, 7600 + index * 900, watched);
+    chapterLife.every(() => replayClass(line.ping), 3800 + index * 300, 10500, watched);
   });
 }
 
@@ -579,7 +588,7 @@ function updateSpheres(scenario) {
 function startStringLife() {
   stage.rows.forEach((row) => {
     const calm = 1 - Math.min(1, row.spread / 6);
-    chapterLife.every(() => replayClass(row.string, "pluck"), 5200 + calm * 9000, 12000 + calm * 14000);
+    chapterLife.every(() => replayClass(row.string, "pluck"), 5200 + calm * 9000, 12000 + calm * 14000, row.element);
   });
 }
 
@@ -713,7 +722,7 @@ function pingPlaces(pins, every) {
       if (entry.state !== "deferred") {
         replayClass(entry.ping);
       }
-    }, minDelay, maxDelay);
+    }, minDelay, maxDelay, entry.ping.ownerSVGElement);
   });
 }
 

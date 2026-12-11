@@ -1,8 +1,9 @@
-<!-- ===== Rozdział 03: Atrakcyjność (analiza sektora wg Portera) ===== -->
-<!-- Kotwice mają przedrostek at- (at-a, at-sily, at-b … at-e, at-tab, at-z1–at-z29).
+<!-- ===== Rozdział 03: Atrakcyjność (analiza sektora wg Portera i mapa grup strategicznych) ===== -->
+<!-- Kotwice mają przedrostek at- (at-a, at-mapa, at-sily, at-b … at-e, at-wniosek, at-z1–at-z47).
      Znaczniki w tekście piszemy jak w notatce: [Z, S11] dana ze źródła z przypisem,
      [S] szacunek własny, [O] ocena własna, [S15] sam przypis. atrakcyjnosc.js
-     zamienia je przy starcie w znaczniki i przypisy, a „bd.” w wyróżniony brak danych. -->
+     zamienia je przy starcie w znaczniki i przypisy, a „bd.” w wyróżniony brak danych.
+     Źródła S1–S29 to PORT-S1–S29 (porter.md), S30–S47 to MAPA-S1–S18 (mapa-grup.md). -->
 
 <!-- ===== Nawigacja rozdziału w pasku (router przenosi ją do paska) ===== -->
 <template class="bar-nav">
@@ -15,24 +16,39 @@
       <li><a href="#at-e" data-pv="Nabywcy|Średnia siła 2,25/5, zerowy koszt zmiany.">E</a></li>
     </ul>
   </nav>
-  <div class="side"><a href="#at-tab">Z.10</a><a href="#at-wniosek">Wniosek</a><a href="#at-zrodla">Źródła</a></div>
+  <div class="side">
+    <a href="#at-mapa">Mapa grup</a>
+    <a href="#at-wniosek">Wniosek</a>
+    <a href="#at-zrodla">Źródła</a>
+  </div>
 </template>
 
-<!-- ===== Hero: tytuł, pytanie, 4 fakty, tarcza obrotu detalicznego ===== -->
+<!-- ===== Hero: tytuł, pytanie, odpowiedź z pięciu sił, 4 fakty, tarcza obrotu =====
+     Odpowiedź to profil pięciu sił: każda na swojej skali, bez sumy punktów.
+     Pierścienie wstawia atrakcyjnosc.js do listy .at-forces. -->
 <section class="hero wrap at-hero" aria-labelledby="at-h1">
   <div class="hero-l">
     <h1 id="at-h1" class="fit"><span class="w">Analiza</span> <em class="w">atrakcyjności</em></h1>
     <p class="q fit">Czy handel odzieżą w Czarnogórze jest wart wejścia?</p>
+    <div class="at-answer">
+      <p class="at-answer-t">
+        <b>Tak, w skromnej skali.</b> Żadna z pięciu sił nie jest duża, a na mapie grup
+        zostaje luka: tanio i szeroko [O].
+      </p>
+      <ul class="at-forces" data-forces="hero" aria-label="Pięć sił Portera, wyniki z rys. Z.2"></ul>
+    </div>
     <ul class="hfacts">
       <li>
         <svg class="ic at-ic" viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="32" cy="34" r="22" class="at-ic-track" pathLength="150"/>
-          <circle cx="32" cy="34" r="22" class="at-ic-score" pathLength="150" transform="rotate(-90 32 34)"/>
-          <circle cx="32" cy="34" r="4" class="at-ic-core"/>
+          <path d="M6 56h52" class="at-ic-line"/>
+          <rect x="9" y="20" width="9" height="36" rx="2" class="at-ic-fill at-ic-bar" style="--i:0"/>
+          <rect x="22" y="18" width="9" height="38" rx="2" class="at-ic-line at-ic-bar" style="--i:1"/>
+          <rect x="35" y="29" width="9" height="27" rx="2" class="at-ic-line at-ic-bar" style="--i:2"/>
+          <rect x="48" y="30" width="9" height="26" rx="2" class="at-ic-line at-ic-bar" style="--i:3"/>
         </svg>
         <div>
-          <b>86/150</b><span>atrakcyjność sektora w tablicy Z.10, ocena
-          własna [O]</span>
+          <b>140,5 mln EUR</b><span>przychodu czterech największych znanych spółek w
+          2025 r., +11,1% r/r [Z, S30]</span>
         </div>
       </li>
       <li>
@@ -190,7 +206,7 @@
         </p>
       </figure>
 
-      <!-- ===== Tablica Z.9: sprzedawcy i udziały (same bd.) ===== -->
+      <!-- ===== Tablica Z.9: sprzedawcy, przychody z rejestru, udziały bd. ===== -->
       <h3 class="rv"><span class="at-tag">Tablica Z.9.</span> Producenci (sprzedawcy) sektora, udziały w rynku (w %)</h3>
       <p class="at-gapline rv">
         <svg class="at-gapline-ic" viewBox="0 0 120 24" aria-hidden="true">
@@ -200,19 +216,19 @@
           <circle cx="96" cy="12" r="8" class="at-bd-ring" style="--i:3"/>
         </svg>
         <span>
-          Brak publicznych udziałów w rynku poszczególnych firm. Tablicę wypełniamy więc nazwami
-          graczy potwierdzonymi w źródłach, a udziały jako bd. (zgodnie z regułą prowadzącego; nie
-          szacujemy ich na siłę).
+          Udziałów w % brak: nie ma wartości rynku za lata 2024–2025, a Monstat 2023 i przychody
+          spółek to inne lata i być może inne podstawy (z VAT i bez). W kolumnach lat są więc
+          przychody czterech spółek ze sprawozdań rocznych, w mln EUR [Z, S30].
         </span>
       </p>
       <table class="stk at-z9 rv">
         <thead>
           <tr>
             <th class="num">Lp.</th>
-            <th>Podmiot (kolejność nie jest rankingiem, brak danych o obrotach)</th>
+            <th>Podmiot (wiersze 1–4 od największego przychodu w 2025 r.)</th>
             <th class="num">2023</th>
-            <th class="num">2024</th>
-            <th class="num">2025</th>
+            <th class="num">2024, mln EUR</th>
+            <th class="num">2025, mln EUR</th>
             <th class="num">2026</th>
             <th>Podstawa [źródło]</th>
           </tr>
@@ -220,100 +236,70 @@
         <tbody>
           <tr>
             <td class="num lp">1</td>
-            <th>
-              Inditex (Zara, Bershka, Pull&amp;Bear, Stradivarius, Massimo Dutti, Oysho); operator w
-              CG: Delta Sport Group (franczyza, informacja starsza, niepotwierdzona na dziś)
-            </th>
+            <th>BDS.ME (detal obuwia i wyrobów skórzanych); marki bd., hipoteza: sport [O]</th>
             <td class="num y">bd.</td>
+            <td class="num y v">35,5</td>
+            <td class="num y v">40,2</td>
             <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td>Zara w BIG Fashion, sklep 2 400+ m² na 2 piętrach, odnowiony 4.09.2025 [Z, S11, S12]</td>
+            <td>Sprawozdanie roczne [Z, S30]; powiązanie z Sport Vision tylko przez profil BDS.rs [S45]</td>
           </tr>
           <tr>
             <td class="num lp">2</td>
-            <th>Fashion&amp;Friends (Fashion Company, Belgrad; multimarki)</th>
+            <th>Inditex Montenegro (Zara, Bershka, Pull&amp;Bear, Stradivarius i in.), spółka-córka Inditex</th>
             <td class="num y">bd.</td>
+            <td class="num y v">37,5</td>
+            <td class="num y v">39,9</td>
             <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td>Sklep w BIG Fashion i w Budvie [Z, S13, S14]</td>
+            <td>[Z, S30, S32]; Zara w BIG Fashion, 2 400+ m², odnowiona 4.09.2025 [Z, S11]</td>
           </tr>
           <tr>
             <td class="num lp">3</td>
-            <th>Mango</th>
+            <th>Fashion Company (hurt; Fashion&amp;Friends, od 2024 r. Sportina)</th>
             <td class="num y">bd.</td>
+            <td class="num y v">25,7</td>
+            <td class="num y v">30,7</td>
             <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td>Delta City / BIG Fashion [Z, S15, S16]</td>
+            <td>[Z, S30]; grupa w całym regionie ok. 100 mln EUR w 2023 r. [Z, S46]</td>
           </tr>
           <tr>
             <td class="num lp">4</td>
-            <th>Tommy Hilfiger</th>
+            <th>Donator (detal odzieży); marki bd.</th>
             <td class="num y">bd.</td>
+            <td class="num y v">27,8</td>
+            <td class="num y v">29,7</td>
             <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td>j.w.</td>
+            <td>[Z, S30]</td>
           </tr>
           <tr>
             <td class="num lp">5</td>
-            <th>New Yorker</th>
+            <th>Mango, Tommy Hilfiger, New Yorker, Piazza Italia, Monsoon, Guess i inne sieci</th>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
-            <td>Delta City (lista z Wikipedii, bez daty) [Z, S15]</td>
+            <td>Sklepy z katalogów i list galerii [S34, S37, S39]</td>
           </tr>
           <tr>
             <td class="num lp">6</td>
-            <th>Tally Weijl / Esprit / Mexx / Guess</th>
+            <th>Sport: Sport Vision, Intersport, Beosport, Nike</th>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
-            <td>j.w. (lista dawna, status dziś niepewny)</td>
+            <td>[S41, S42, S43]</td>
           </tr>
           <tr>
             <td class="num lp">7</td>
-            <th>Sportowe: Nike, Intersport, Beosport, Skechers</th>
+            <th>Premium: Boss, Bogner, Gant, Diesel, Max Mara, Zegna</th>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
-            <td>[S14, S17]</td>
-          </tr>
-          <tr>
-            <td class="num lp">8</td>
-            <th>Levi's, Sergio Tacchini, Office Shoes (Mall of Montenegro)</th>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td>[S18]</td>
-          </tr>
-          <tr>
-            <td class="num lp">9</td>
-            <th>Marki dziecięce i średnie: Accessorize, Monsoon Children, City Moda Kids, Legend, Bonatti</th>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td>[S14]</td>
-          </tr>
-          <tr>
-            <td class="num lp">10</td>
-            <th>Segment premium (Hugo Boss, Max Mara, Zegna, ul. Dżordża Waszyngtona)</th>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td class="num y">bd.</td>
-            <td>[S19]</td>
+            <td>[S44]</td>
           </tr>
           <tr>
             <td class="num lp"></td>
-            <th>Pozostali (lokalne butiki, import, odzież używana, online zagraniczny)</th>
+            <th>Pozostali (butiki, import, odzież używana, online zagraniczny)</th>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
             <td class="num y">bd.</td>
@@ -332,21 +318,44 @@
             <td class="num y">0</td>
             <td>[S4]</td>
           </tr>
+          <tr class="at-sumrow">
+            <td class="num lp"></td>
+            <th>Suma czterech spółek 1–4 [S]</th>
+            <td class="num y">bd.</td>
+            <td class="num y v">126,5</td>
+            <td class="num y v">140,5</td>
+            <td class="num y">bd.</td>
+            <td>+11,1% w 2025 r. [S]</td>
+          </tr>
         </tbody>
       </table>
       <p class="note">
-        Pozycja badanej firmy: poza pierwszą dziesiątką, udział 0% (nowy gracz). Zakładany cel po
-        wejściu: bd.
+        Pozycja badanej firmy: poza zestawieniem, udział 0% (nowy gracz). Zakładany cel po
+        wejściu: bd. W Top 100 nie ma Sportiny, Beosportu, Intersportu, Pepco ani Delty: są poniżej
+        progu listy (próg bd.), co nie znaczy, że nie mają przychodów [S30].
       </p>
+
+      <!-- ===== Przychody czterech spółek 2024 → 2025 (paski rysuje atrakcyjnosc.js) ===== -->
+      <figure class="at-rev rv" aria-label="Przychody czterech spółek w 2024 i 2025 r., mln EUR">
+        <figcaption>Przychody czterech spółek, mln EUR <small>2024 r. kontur, 2025 r. róż</small></figcaption>
+        <ul class="at-rev-list"></ul>
+        <p class="note">
+          Dwa punkty zamiast trendu: przychodów za 2023 r. i wcześniej nie znaleziono (bd.). Dla
+          orientacji: przychód Inditex Montenegro w 2024 r. to rząd wielkości 43% obrotu odzieżą
+          według Monstatu z 2023 r. [S]. To nie jest udział w rynku: inne lata, inna podstawa.
+          Realny obrót detaliczny ogółem wzrósł w Q4 2025 r. o 3,2% [Z, S5]; cztery spółki rosły
+          szybciej, ale nominalnie.
+        </p>
+      </figure>
+
       <details>
-        <summary>Liczba sklepów (potwierdzone)</summary>
+        <summary>Liczba sklepów</summary>
         <p>
-          Zara Podgorica 1 [Z, S11]; Delta City przy otwarciu (2008) 75 sklepów, 24 000 m² GLA
-          [Z, S15], dziś bd.; Inditex ogółem w CG: bd. (agregator Statbase pokazuje wartość tylko w
-          płatnej części) [S20]; LC Waikiki: nie znaleziono potwierdzenia sklepu w CG; H&amp;M: nie
-          znaleziono potwierdzenia (H&amp;M jest w Bośni od 2019 i w Macedonii Płn., ale nie w
-          wynikach dla CG) [S21, S22]; Koton, DeFacto, Terranova, Takko, Pepco: nie znaleziono
-          potwierdzenia w CG. Pozostałe sieci: liczba sklepów bd.
+          Sklepy każdej sieci z katalogów i list galerii są w tablicy pod mapą grup. Zara Podgorica 1
+          [Z, S11]; Delta City przy otwarciu (2008) 75 sklepów, 24 000 m² GLA [Z, S15], dziś bd.;
+          Inditex poza Podgoricą: bd. [S20]. New Yorker ma sklepy także w Radanovićiach i Bijelo
+          Polje [Z, S37], więc sieci międzynarodowe nie są wyłącznie w stolicy. LC Waikiki, H&amp;M,
+          Koton, DeFacto, Terranova, Takko, Pepco: nie znaleziono potwierdzenia w CG [S21, S22].
         </p>
       </details>
 
@@ -396,52 +405,204 @@
         </li>
       </ul>
 
-      <!-- ===== Mapa grup strategicznych (rysuje atrakcyjnosc.js) ===== -->
-      <h3 class="rv">Mapa grup strategicznych</h3>
-      <p class="rv">
-        Osie: pozycjonowanie cenowe × zasięg / model; ocena własna [O], bez danych o udziałach.
-        Stuknij grupę, żeby zobaczyć jej skład.
-      </p>
-      <figure class="at-groups rv">
-        <svg
-          class="at-groups-svg"
-          viewBox="0 0 680 440"
-          role="group"
-          aria-label="Mapa grup strategicznych: cztery grupy, Sinsay i luka rynkowa">
-        </svg>
-        <figcaption class="at-groups-read" aria-live="polite"></figcaption>
-      </figure>
-      <ol class="at-list at-groups-list rv">
-        <li>
-          Grupa „masowe międzynarodowe fast fashion”: Zara, Bershka, Pull&amp;Bear, Stradivarius,
-          Mango, New Yorker, Tally Weijl. Średnia cena, galerie Podgorica, silna marka. Tu wchodzi
-          też Sinsay, ale w dolnym, tańszym rogu grupy.
-        </li>
-        <li>
-          Grupa „niskie ceny, masowa”: lokalny import, Pepco (nie potwierdzono), odzież używana,
-          Temu/Shein/AliExpress online. Sinsay konkuruje przede wszystkim z nią ceną.
-        </li>
-        <li>Grupa „sport i obuwie”: Nike, Intersport, Beosport, Skechers.</li>
-        <li>Grupa „premium/ulica”: Hugo Boss, Max Mara, Zegna, Fashion&amp;Friends (multimarki).</li>
-      </ol>
-      <blockquote class="rv">
-        Luka: tania moda z szerokim asortymentem (damska, męska, dziecięca) w mniejszych miastach
-        (Bijelo Polje, Tuzi, Ulcinj), gdzie galerie międzynarodowych sieci nie sięgają [O].
-      </blockquote>
     </div>
   </section>
 </div>
 
+<!-- ===== Mapa grup strategicznych (rys. Z.3, Załącznik 4) =====
+     Przypięta scena: przy przewijaniu mapa buduje się krokami załącznika.
+     .at-story jest wysoki (liczba kroków × ok. 60vh), .at-stage przykleja się do góry.
+     Scena jest na poziomie ekranu (poza .sec), a nad nią nic nie ma overflow: hidden,
+     inaczej sticky przestaje działać. Przy reduce motion i na niskim ekranie scena
+     nie jest przypięta: od razu gotowa mapa, kroki przełączają przyciski.
+     Rysunek, przyciski kroków i karty grup tworzy atrakcyjnosc.js. -->
+<section class="at-map" id="at-mapa" aria-labelledby="at-t-mapa">
+  <div class="wrap at-map-head">
+    <h2 id="at-t-mapa" class="rv">Mapa grup strategicznych</h2>
+    <p class="lede rv">
+      Jedna mapa według Załącznika 4: cena produktów × szerokość asortymentu, skala 0–5, zero
+      w początku układu oznacza najniższą wartość w sektorze. Para kryteriów i położenia firm to
+      ocena własna [O]. Przewiń, a mapa zbuduje się krok po kroku; przyciski kroków działają także
+      bez przewijania.
+    </p>
+    <div class="at-rules rv">
+      <div class="at-rule">
+        <p class="at-rule-t"><b>Cena produktów</b> mediana koszyka 4 rzeczy, EUR</p>
+        <ol class="at-rule-price" aria-label="Progi skali ceny"></ol>
+      </div>
+      <div class="at-rule">
+        <p class="at-rule-t"><b>Szerokość asortymentu</b> liczba działów z 10, podzielona przez 2</p>
+        <ol class="at-rule-depts" aria-label="Dziesięć działów asortymentu"></ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="at-story">
+    <div class="at-stage">
+      <figure class="at-stage-fig">
+        <figcaption class="at-fig-cap">
+          <span class="at-tag">Rysunek Z.3.</span> Mapa grup strategicznych w sektorze handlu odzieżą w Czarnogórze
+        </figcaption>
+        <svg
+          class="at-map-svg"
+          viewBox="0 0 660 600"
+          role="group"
+          aria-label="Mapa grup strategicznych: cena produktów na osi poziomej, szerokość asortymentu na osi pionowej">
+        </svg>
+      </figure>
+
+      <div class="at-stage-side">
+        <div class="at-steps" role="group" aria-label="Kroki budowy mapy według Załącznika 4"></div>
+
+        <div class="at-copy" aria-live="polite">
+          <article class="at-step" data-step="0" data-label="4" data-name="Para kryteriów">
+            <h3>Para kryteriów</h3>
+            <p>
+              Kryterium A to szerokość asortymentu: liczba działów z listy dziesięciu, podzielona
+              przez 2. Kryterium B to cena produktów: mediana koszyka czterech rzeczy (T-shirt,
+              jeansy, sukienka, kurtka lub bluza) w EUR, bez promocji. Obie osie da się zmierzyć z
+              zewnątrz, bez danych wewnętrznych firm, których w CG nie ma.
+            </p>
+            <p class="at-step-small">
+              Odrzucone: zasięg geograficzny (prawie wszyscy są w Podgoricy), jakość (brak miary),
+              model własności (to raczej bariera niż strategia) [O].
+            </p>
+          </article>
+
+          <article class="at-step" data-step="1" data-label="5" data-name="Punkt dla każdej firmy">
+            <h3>Punkt dla każdej firmy</h3>
+            <p>
+              Osiemnaście pozycji: marki, klaster butików, platformy i odzież używana. Cen nie udało
+              się zmierzyć (sklepy online odrzucają automat), więc punkty cenowe to ocena własna [O]
+              oparta na średnich cenach w Europie: H&amp;M ok. 26,2 EUR, Zara ok. 35,9 EUR, Mango
+              ok. 39,8 EUR [Z, S31].
+            </p>
+            <p class="at-step-small">
+              Liczba działów też jest oceną własną [O]; na stronie marki sprawdzona tylko u Sinsay
+              [Z, S4]. Lokalne butiki (co najmniej 25 sklepów) to chmura kropek.
+            </p>
+          </article>
+
+          <article class="at-step" data-step="2" data-label="6" data-name="Koła grup strategicznych">
+            <h3>Koła grup strategicznych</h3>
+            <p>
+              Siedem grup. Pole koła jest proporcjonalne do liczby sklepów [S], bo udziałów w rynku
+              nie ma (bd.). Ta miara myli: marki Inditex to 11% sklepów, a Inditex Montenegro ma ok.
+              30% przychodu czterech znanych spółek [S, S30].
+            </p>
+            <p class="at-step-small">
+              Platformy i odzież używana mają koła przerywane: ich skala to bd. Inditex jest w dwóch
+              grupach (Zara w 1A, trzy marki w 1B). Koła 2 i 3 zachodzą na siebie: tak jest naprawdę.
+              Stuknij koło, żeby zobaczyć firmy grupy i ocenę jej pozycji.
+            </p>
+          </article>
+
+          <article class="at-step" data-step="3" data-label="7" data-name="Obszar korzyści strategicznych">
+            <h3>Obszar korzyści strategicznych</h3>
+            <p>
+              Cena 1,5–3,5 i asortyment 3,5–5,0 [O]. Na rynku 623 tys. mieszkańców mieszkańcy
+              Podgoricy i turyści kupują tam, gdzie jeden sklep obsłuży wszystkich. Ceny od ok. 38 EUR
+              za rzecz to nisza, a poniżej ok. 18 EUR rządzą platformy i odzież używana.
+            </p>
+            <p class="at-step-small">
+              Jedyna marka w obszarze to Zara, flagowy format spółki o jednym z dwóch największych
+              znanych przychodów [Z, S30].
+            </p>
+          </article>
+
+          <article class="at-step" data-step="4" data-label="8" data-name="Bariera mobilności wewnątrzsektorowej">
+            <h3>Bariera mobilności wewnątrzsektorowej</h3>
+            <p>
+              Prosta y = 4,0 − 0,75x [O] odcina tani i wąski róg. Wyjście z niego wymaga skali
+              zakupów i własnego łańcucha, dużej powierzchni (ok. 88 000 m² nowoczesnego handlu w
+              Podgoricy, najlepsze lokale zajęte [Z, S10]) i kapitału na zapasy oraz sklep online.
+            </p>
+            <p class="at-step-small">
+              Pod linią: New Yorker, Stradivarius, Monsoon, odzież używana. Platformy obchodzą barierę
+              brakiem sklepów, ale nie mają zaufania: płatność przy odbiorze, spór o zwroty [Z, S28].
+            </p>
+          </article>
+
+          <article class="at-step" data-step="5" data-label="9" data-name="Mapa za kilka lat">
+            <h3>Mapa za kilka lat</h3>
+            <p>
+              Ok. 2030 r. [O]: grupa 1A idzie w górę asortymentu (rozbudowa BIG Fashion [Z, S23],
+              Nikšić [Z, S26]), 1B lekko w dół pod presją Sinsay, sport poszerza się o odzież
+              codzienną, a grupa 3 rozpada się (Sportina przejęta [Z, S46]). Platformy drożeją po VAT
+              [Z, S28]. Bariera słabnie, bo sklep online zmniejsza wagę lokalu.
+            </p>
+            <p class="at-step-small">
+              Mogą wejść Pepco, LC Waikiki, H&amp;M, Koton, DeFacto (w CG bez potwierdzenia; Pepco
+              w Macedonii Płn. od czerwca 2026 r. [Z, S47]) i zająć to samo miejsce co Sinsay.
+            </p>
+          </article>
+
+          <article class="at-step" data-step="6" data-label="10" data-name="Wejście Sinsay">
+            <h3>Wejście Sinsay</h3>
+            <p>
+              Sinsay (1,0; 3,5) [O] staje nad barierą, 0,5 na lewo od obszaru korzyści, w luce
+              tanio i szeroko, gdzie dziś są tylko platformy i odzież używana. Najbliżsi sąsiedzi:
+              Piazza Italia i odzież używana (1,12), Bershka, New Yorker i platformy (1,58) [S].
+            </p>
+            <p class="at-step-small">
+              Przy zmianie progów ceny o ±0,5 sąsiedzi zostają ci sami, więc to oni są najgroźniejsi,
+              nie Zara ani sport. Ok. 2030 r.: (1,5; 4,0), ok. 10 sklepów, wejście do obszaru [O].
+            </p>
+          </article>
+
+          <article class="at-step" data-step="7" data-label="Z.3" data-name="Mapa gotowa">
+            <h3>Mapa gotowa</h3>
+            <p>
+              Dziś pełne koła, za kilka lat koła przerywane, Sinsay na skraju obszaru korzyści.
+              Główni konkurenci Sinsay to grupa 1B oraz platformy i odzież używana [O].
+            </p>
+            <p class="at-step-small">
+              Stuknij koło, żeby zobaczyć firmy grupy i odpowiedzi na pytania z kroku 9: obszar,
+              udział, bariery, zagrożenie, symetria barier, kierunek ruchu.
+            </p>
+          </article>
+
+          <article class="at-gcard" hidden></article>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Pod mapą: firmy z punktami (tablicę wypełnia atrakcyjnosc.js) ===== -->
+  <div class="wrap at-map-after">
+    <h3 class="rv">Firmy na mapie</h3>
+    <p class="at-map-note rv">
+      Cena i asortyment według skal wyżej, ocena własna [O]. Sklepy w CG z katalogów i list
+      galerii; poza Podgoricą liczba często bd. New Yorker jest też w Radanovićiach i Bijelo
+      Polje [Z, S37], w dwóch z pięciu miast pierwszych Sinsay.
+    </p>
+    <table class="stk at-firms rv">
+      <thead>
+        <tr>
+          <th>Firma / marka</th>
+          <th class="num">Grupa</th>
+          <th class="num">Cena</th>
+          <th class="num">Asortyment (działy)</th>
+          <th>Sklepy w CG</th>
+          <th>Operator</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
 <!-- ===== Czarny pas: krzyż pięciu sił na żywo =====
      Krzyż rysuje atrakcyjnosc.js. Panel po prawej (na telefonie pod krzyżem) pokazuje
-     zestawienie wyników (rys. Z.2) albo rozwiniętą siłę: sekcje B–E i sektor. -->
+     zestawienie wyników (rys. Z.2) albo rozwiniętą siłę: sekcje B–E i sektor.
+     W środku krzyża sektor: firmy z mapy grup w miniaturze i ostrość rywalizacji. -->
 <section class="at-band" id="at-sily" aria-labelledby="at-t-sily">
   <div class="wrap at-band-in">
     <div class="at-band-head">
       <h2 id="at-t-sily" class="fit">Pięć sił Portera</h2>
       <p>
         Handel detaliczny odzieżą w Czarnogórze. Stuknij siłę, żeby rozwinąć jej grupy, czynniki i
-        oceny. W środku sektor z wynikiem z tablicy Z.10.
+        oceny. W środku sektor: firmy z mapy grup w miniaturze i ostrość rywalizacji.
       </p>
     </div>
 
@@ -492,8 +653,8 @@
               <th>
                 <button type="button" data-open="sektor">Sektor (rywalizacja): liczba konkurentów, struktura udziałów, strategie</button>
               </th>
-              <td>rozdrobniony, brak danych o udziałach; ostrość walki średnia [O]</td>
-              <td>sekcje A, tabl. Z.10 poz. 4-5</td>
+              <td>rozdrobniony, udziały bd.; 7 grup strategicznych; ostrość walki średnia [O]</td>
+              <td>sekcja A, mapa grup</td>
             </tr>
           </tbody>
         </table>
@@ -585,9 +746,10 @@
         </p>
         <div class="at-factors" data-set="suppliers"></div>
         <p class="at-final">
-          Najsilniejsi: marki-franczyzodawcy (4) i właściciele galerii (3). Można zmienić lub
-          zdominować: producentów azjatyckich, importerów, usługi. Dla Sinsay (własny łańcuch LPP)
-          grupa S2 nie dotyczy, rośnie znaczenie S4 (galerie).
+          Najsilniejsi: właściciele marek (4) i właściciele galerii (3). Inditex prowadzi sklepy przez
+          własną spółkę-córkę, nie przez franczyzę [Z, S32]. Można zmienić lub zdominować: producentów
+          azjatyckich, importerów, usługi. Dla Sinsay (własny łańcuch LPP) grupa S2 nie dotyczy, rośnie
+          znaczenie S4 (galerie).
         </p>
       </section>
 
@@ -620,26 +782,41 @@
       <section class="at-panel" id="at-sektor" data-force="sektor" aria-labelledby="at-t-sektor" hidden>
         <button class="at-back" type="button" data-open="rys">Zestawienie wyników</button>
         <h3 id="at-t-sektor">Sektor (rywalizacja)</h3>
-        <p class="at-small">Liczba konkurentów, struktura udziałów, strategie.</p>
-        <p class="at-final">
-          Rozdrobniony, brak danych o udziałach; ostrość walki średnia [O].
-        </p>
+        <p class="at-verdict"><span class="at-scale" data-level="2"><i>MAŁA</i><i>ŚREDNIA</i><i>DUŻA</i></span> ostrość walki [O]</p>
         <dl class="at-sector-read">
           <div>
-            <dt><a href="#at-k4">Stopień koncentracji sektora</a></dt>
-            <dd data-criterion="3"></dd>
+            <dt>Liczba konkurentów</dt>
+            <dd>18 pozycji na mapie</dd>
           </div>
           <div>
-            <dt><a href="#at-k5">Ostrość walki konkurencyjnej</a></dt>
-            <dd data-criterion="4"></dd>
+            <dt>Struktura udziałów</dt>
+            <dd>bd.</dd>
           </div>
           <div>
-            <dt><a href="#at-tab">Łączna ocena, tablica Z.10</a></dt>
-            <dd data-criterion="total"></dd>
+            <dt><a href="#at-mapa">Strategie: grupy strategiczne</a></dt>
+            <dd>7</dd>
           </div>
         </dl>
+        <ol class="at-points">
+          <li>
+            <b>Koncentracja:</b> żaden gracz nie ma potwierdzonej przewagi. Cztery znane spółki mają
+            zbliżone przychody, 29,7–40,2 mln EUR w 2025 r. [Z, S30]; udziały w rynku bd.
+          </li>
+          <li>
+            <b>Ostrość walki:</b> kilka silnych sieci w jednym centrum (Podgorica), walka ceną i
+            lokalizacją; niewielka liczba graczy ją łagodzi [O].
+          </li>
+          <li>
+            <b>Strategie:</b> siedem grup na mapie; najciaśniej jest między młodzieżowym fast fashion
+            (1B), sportem (2) i multimarkami (3), których koła zachodzą na siebie [O].
+          </li>
+        </ol>
+        <p class="at-final">
+          Rozdrobniony, ostrość walki średnia [O]. Najostrzej zrobi się w luce, w którą wchodzi
+          Sinsay: obok grupy 1B i platform.
+        </p>
         <p class="at-small">
-          Podstawa: sekcja <a href="#at-a">A</a>, tablica Z.10 poz. 4-5.
+          Podstawa: sekcja <a href="#at-a">A</a>, <a href="#at-mapa">mapa grup strategicznych</a>.
         </p>
       </section>
 
@@ -648,85 +825,41 @@
 </section>
 
 <div class="wrap">
-  <!-- ===== Tablica Z.10: schemat oceny z suwakami =====
-       Wiersze tablicy i mały krzyż w doku rysuje atrakcyjnosc.js. -->
-  <section class="sec at-score" id="at-tab" aria-labelledby="at-t-tab">
-    <aside class="at-dock" aria-label="Łączna ocena sektora">
-      <svg class="at-mini" viewBox="0 0 200 200" aria-hidden="true"></svg>
-      <div class="at-dock-txt">
-        <p class="at-dock-num"><b data-total>86</b><span>/150</span></p>
-        <p class="at-dock-who" aria-live="polite">ocena autora</p>
-      </div>
-      <button class="at-reset" type="button" disabled>Przywróć ocenę autora</button>
-    </aside>
-    <div>
-      <h2 id="at-t-tab" class="fit rv">Ocena atrakcyjności</h2>
-      <p class="lede rv">
-        <span class="at-tag">Tablica Z.10.</span> Waga 1-3 (z szablonu, suma 30), ocena 1-5
-        (wyższa = korzystniejszy wpływ na sektor), ocena ważona = waga × ocena. Obliczone skryptem
-        Python.
-      </p>
-      <p class="at-how rv">
-        <i class="at-how-mark" aria-hidden="true"></i>
-        <span>
-          Różowa kreska to ocena autora [O]. Przesuń suwak, a łączna ocena policzy się na nowo w
-          tablicy i w środku krzyża; jeden przycisk przywraca ocenę autora.
-        </span>
-      </p>
-      <table class="at-z10 rv">
-        <thead>
-          <tr>
-            <th class="num">Lp.</th>
-            <th>Kryterium</th>
-            <th>Waga</th>
-            <th>Wartość w sektorze (1-5) [O]</th>
-            <th class="num">Ocena ważona</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-        <tfoot>
-          <tr>
-            <td></td>
-            <th>Łączna ocena</th>
-            <td class="num"><b>30</b></td>
-            <td></td>
-            <td class="num at-sum"><b data-total>86</b> z 150 (<span data-percent>57,3%</span>)</td>
-          </tr>
-        </tfoot>
-      </table>
-      <p class="note">
-        Kolejność wag jak w szablonie (waga 2 przy poz. 4 jest z szablonu:
-        3,3,3,2,3,2,1,2,3,1,2,1,1,1,2, suma 30; sprawdzone).
-      </p>
-    </div>
-  </section>
-
-  <!-- ===== Wniosek końcowy ===== -->
+  <!-- ===== Wniosek końcowy =====
+       Profil pięciu sił (.at-forces) wstawia atrakcyjnosc.js; bez sumy punktów. -->
   <section class="sec" id="at-wniosek" aria-labelledby="at-t-wniosek">
     <div></div>
     <div>
       <h2 id="at-t-wniosek" class="fit rv">Wniosek końcowy</h2>
       <blockquote class="rv">
-        Sektor uzyskał 86/150 pkt (57,3%): umiarkowanie atrakcyjny, mały i dojrzały, ale
-        rozdrobniony i otwarty.
+        Sektor umiarkowanie atrakcyjny: żadna z pięciu sił nie jest duża, a dla Sinsay zostaje luka
+        tanio i szeroko.
       </blockquote>
+      <ul class="at-forces at-forces-wide rv" data-forces="wniosek" aria-label="Pięć sił Portera, wyniki z rys. Z.2"></ul>
       <p class="lede rv">
-        Największą siłę w sektorze mają marki-franczyzodawcy i właściciele galerii (4/5 i 3/5):
-        kontrolują niepowtarzalne marki i dostęp do ograniczonej powierzchni (ok. 88 000 m² w
-        Podgoricy). Nabywcy są rozproszeni, lecz przy zerowym koszcie zmiany zmuszają do
-        konkurowania ceną, szczególnie Podgorica i klienci online. Rozwój sektora zależy od klientów
+        Najsilniej naciskają właściciele marek i galerii (4/5 i 3/5): kontrolują niepowtarzalne
+        marki i dostęp do ograniczonej powierzchni (ok. 88 000 m² w Podgoricy). Inditex działa tu
+        przez własną spółkę-córkę i ma jeden z dwóch największych znanych przychodów (39,9 mln EUR
+        w 2025 r. [Z, S30]). Nabywcy są rozproszeni, lecz przy zerowym koszcie zmiany zmuszają do
+        konkurowania ceną, szczególnie w Podgoricy i online. Rozwój sektora zależy od klientów
         stolicy i od turystów sezonowych.
       </p>
       <p class="rv">
-        Wejście Sinsay jest uzasadnione jako tania wartość w segmencie masowym, pod warunkiem
-        skromnej skali (plan 5 lokali, docelowo ok. 10) i lokalizacji także poza Podgoricą, gdzie
-        sieci są nieobecne. Główne ryzyka: mały rynek, sezonowość, presja platform online i rosnąca
-        podaż galerii. Wniosek jest oceną własną [O].
+        Mapa grup pokazuje, z kim Sinsay naprawdę konkuruje: z młodzieżowym fast fashion (grupa 1B)
+        oraz z platformami i odzieżą używaną, a nie z Zarą ani ze sportem. Stoi nad barierą
+        mobilności, na skraju obszaru korzyści strategicznych, i do ok. 2030 r. może do niego wejść.
+      </p>
+      <p class="rv">
+        Wejście jest uzasadnione jako tania wartość w segmencie masowym, pod warunkiem skromnej skali
+        (plan 5 lokali, docelowo ok. 10) i lokalizacji także poza Podgoricą. Tam Sinsay nie będzie
+        sam: New Yorker ma sklepy w Bijelo Polje i Radanovićiach [Z, S37]. Główne ryzyka: odpowiedź
+        grupy 1B w tych samych miastach, presja platform online, mały rynek, sezonowość i nowa podaż
+        galerii. Wniosek jest oceną własną [O].
       </p>
     </div>
   </section>
 
-  <!-- ===== Źródła (at-z1–at-z29 = PORT-S1–PORT-S29) i braki danych ===== -->
+  <!-- ===== Źródła (at-z1–at-z29 = PORT-S1–S29, at-z30–at-z47 = MAPA-S1–S18) i braki danych ===== -->
   <section class="sec" id="at-zrodla" aria-labelledby="at-t-zrodla">
     <div></div>
     <div>
@@ -734,15 +867,19 @@
       <details>
         <summary>Czego nie znaleziono / dane słabe</summary>
         <ul class="at-list">
-          <li>Udziały rynkowe firm (Tablica Z.9): bd., całość.</li>
-          <li>Liczba sklepów poza Zara Podgorica (1): bd. dla Inditex ogółem, F&amp;F, Mango i innych.</li>
+          <li>Udziały rynkowe firm (Tablica Z.9): bd., brak wartości rynku za lata 2024–2025.</li>
+          <li>Przychody: tylko cztery spółki i tylko lata 2024–2025 (dwa punkty zamiast trendu); tożsamość marek Donator i BDS.ME: bd.</li>
+          <li>Ceny koszyka na mapie grup: niezmierzone (sklepy online odrzucają automat), położenia na osi ceny to ocena własna; kotwice cen z jednego źródła wtórnego, dane europejskie.</li>
+          <li>Liczba działów asortymentu: ocena własna, na stronach marek sprawdzona tylko u Sinsay.</li>
+          <li>Liczba sklepów: z katalogu planplus i list galerii (daty wpisów bd.), nie z lokalizatorów marek; Inditex poza Podgoricą i Mango: bd.; Sport Vision ok. 8 to liczba wpisów, nie potwierdzenie.</li>
+          <li>Inditex Montenegro jako spółka-córka: z katalogu biur Inditex i wpisu w Top 100; potwierdzenie w rejestrze CRPS do zrobienia.</li>
           <li>LC Waikiki, H&amp;M, Koton, DeFacto, Terranova, Takko, Pepco w CG: brak potwierdzenia (nie znaczy, że nie ma).</li>
           <li>Czynsze i pustostany w galeriach, rentowność sektora, koszt wejścia: bd.</li>
           <li>Odzież używana, Shein, skala zakupów online z platform: bd. (Monstat/Poczta/Administracja Celna nie ewidencjonują).</li>
           <li>Obrót handlu detalicznego odzieżą w 2024-2025 i serii całkowitego obrotu 2014/2017/2020 (tylko wykres w PDF): bd.</li>
           <li>
             Słabe źródła: listy najemców z Wikipedii i portali turystycznych (bez dat), SeeNews o
-            franczyzie Delta Sport (nieaktualna), wielkość Mall of Montenegro 17 000 vs 15 000 m², plan
+            franczyzie Delta Sport (nieaktualna: dziś spółka-córka Inditex Montenegro), wielkość Mall of Montenegro 17 000 vs 15 000 m², plan
             Sinsay z jednego artykułu (biznesradar), konflikt VAT/cło 21%.
           </li>
           <li>Współrzędne punktów galerii przybliżone, do sprawdzenia na mapie.</li>
@@ -808,7 +945,7 @@
         <li id="at-z12">
           <b>SeeNews</b> ·
           <a href="https://seenews.com/news/serbias-delta-holding-fashion-division-to-open-10-zara-stores-194740">Delta
-          Holding fashion/Zara</a> (franczyza Serbia i CG, bez daty)
+          Holding fashion/Zara</a> (franczyza Serbia i CG, bez daty; dla CG nieaktualne, por. źródło 32)
         </li>
         <li id="at-z13">
           <b>Fashion Company</b> ·
@@ -888,6 +1025,100 @@
           <a href="https://www.postacg.me/wp-content/uploads/Carinjenje-za-fizicka-i-pravna-lica.pdf.pdf">Odprawa
           celna</a>; <a href="https://pe.usps.com/text/Imm/mo_014.htm">USPS</a>
         </li>
+        <li id="at-z30">
+          <b>Top 100 firm Czarnogóry</b> ·
+          <a href="https://top-cg-firme.com/">Zestawienie wg przychodów, sprawozdania za 2025 r. (2024 jako
+          rok poprzedni)</a> (aktualizacja 6.12.2026; dane z IRMS, Uprava prihoda i carina)
+        </li>
+        <li id="at-z31">
+          <b>Apartstyle / Layers of Beauty</b> ·
+          <a href="https://www.apartstyle.com/post/zara-vs-h-and-m-uniqlo-shein-mango">Porównanie cen H&amp;M,
+          Zara, Mango</a> (średnie ceny w Europie, źródło wtórne, niezweryfikowane u źródła;
+          także layersofbeauty.com, dostęp 11.12.2026)
+        </li>
+        <li id="at-z32">
+          <b>PlanPlus / Inditex</b> ·
+          <a href="https://www.planplus.rs/crna-gora/inditex-montenegro/83879">Inditex Montenegro, Svetog Petra
+          Cetinjskog 120, Podgorica</a>; biura Inditex na zara.com (Czarnogóra jako filia)
+        </li>
+        <li id="at-z33">
+          <b>BIG Shopping Centers</b> ·
+          <a href="https://www.bigcenters.rs/podgorica/en/events/zara-brings-a-new-shopping-experience-to-big-fashion-center-podgorica-in-step-with-fashion-trends/">Zara
+          w BIG Fashion, 4.09.2025</a> (por. źródło 11)
+        </li>
+        <li id="at-z34">
+          <b>BIG Fashion Podgorica</b> ·
+          <a href="https://www.bigcenters.rs/podgorica/en/stores/">Lista sklepów</a> (Mango, F&amp;F,
+          Skechers, Beosport, City Moda Kids)
+        </li>
+        <li id="at-z35">
+          <b>PlanPlus</b> ·
+          <a href="https://www.planplus.rs/en/montenegro/bershka-fashion-clothing-accessories/66755">Bershka
+          Podgorica</a>
+        </li>
+        <li id="at-z36">
+          <b>PlanPlus</b> ·
+          <a href="https://www.planplus.rs/en/montenegro/pull-bear-fashion-clothing-accessories/66854">Pull&amp;Bear</a>;
+          <a href="https://www.planplus.rs/en/montenegro/stradivarius-fashion-clothing-accessories/66855">Stradivarius</a>
+        </li>
+        <li id="at-z37">
+          <b>PlanPlus</b> ·
+          <a href="https://www.planplus.rs/crna-gora/new-yorker/66765">New Yorker w CG: Podgorica, Radanovići,
+          Bijelo Polje</a> (wpisy katalogu, niezweryfikowane lokalizatorem marki)
+        </li>
+        <li id="at-z38">
+          <b>Textilwirtschaft</b> ·
+          <a href="https://www.textilwirtschaft.de/fashion-management/new-yorker-eroeffnet-ersten-store-in-montenegro-86703">New
+          Yorker otwiera pierwszy sklep w Podgoricy</a> (17.05.2010, 600 m²)
+        </li>
+        <li id="at-z39">
+          <b>PlanPlus</b> ·
+          <a href="https://www.planplus.rs/en/montenegro/podgorica/women-s-clothing">Odzież damska, Podgorica</a>;
+          <a href="https://www.planplus.rs/en/montenegro/podgorica/children-s-clothing">odzież dziecięca</a>
+          (Piazza Italia, Monsoon, Gant, Cortefiel i in.)
+        </li>
+        <li id="at-z40">
+          <b>PlanPlus</b> ·
+          <a href="https://www.planplus.rs/crna-gora/fashion-friends/39623">Fashion&amp;Friends, wpisy w CG</a>
+          (por. źródło 13)
+        </li>
+        <li id="at-z41">
+          <b>PlanPlus</b> ·
+          <a href="https://www.planplus.rs/crna-gora/sport-vision/119874">Sport Vision</a> oraz wpisy 83537,
+          76480, 78316, 119875, 148826, 148824, 78517; Intersport: wyszukiwanie w katalogu (Podgorica,
+          Nikšić, Ulcinj)
+        </li>
+        <li id="at-z42">
+          <b>BIG Fashion Podgorica</b> ·
+          <a href="https://www.bigcenters.rs/podgorica/en/stores/">Beosport i City Moda Kids na liście
+          sklepów</a> (por. źródło 34)
+        </li>
+        <li id="at-z43">
+          <b>Nike</b> ·
+          <a href="https://www.nike.com/retail/directory/montenegro">Katalog sklepów w CG</a> (2 sklepy
+          partnerskie)
+        </li>
+        <li id="at-z44">
+          <b>PlanPlus</b> ·
+          <a href="https://www.planplus.rs/en/montenegro/podgorica/women-s-clothing">Lokale premium i butiki,
+          Podgorica</a> (Boss, Bogner, Diesel, Max Mara, Zegna; butiki lokalne)
+        </li>
+        <li id="at-z45">
+          <b>EMIS</b> ·
+          <a href="https://www.emis.com/php/company-profile/YU/Bdsrs_DOO_en_2128374.html">BDS.rs (Serbia), profil
+          spółki</a> (powiązanie z Sport Vision; źródło wtórne)
+        </li>
+        <li id="at-z46">
+          <b>Forbes Srbija / Investitor.me</b> ·
+          <a href="https://forbes.n1info.rs/biznis/nezvanicno-srpski-fashion-company-preuzeo-poslovanje-sportine-na-balkanu/">Fashion
+          Company przejmuje Sportinę (26.07.2024)</a>;
+          <a href="https://investitor.me/2024/07/28/sportina-dobija-novog-vlasnika/">investitor.me, 28.07.2024</a>
+        </li>
+        <li id="at-z47">
+          <b>ESM Magazine</b> ·
+          <a href="https://www.esmmagazine.com/retail/pepco-enters-north-macedonia-with-two-store-openings-in-skopje-315888">Pepco
+          w Macedonii Północnej</a> (czerwiec 2026)
+        </li>
       </ol>
     </div>
   </section>
@@ -903,4 +1134,4 @@
 </div>
 
 <!-- ===== Stopka ===== -->
-<footer class="wrap">Analiza atrakcyjności · Sinsay w Czarnogórze · 27 listopada 2026</footer>
+<footer class="wrap">Analiza atrakcyjności · Sinsay w Czarnogórze · 11 grudnia 2026</footer>

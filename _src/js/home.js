@@ -44,7 +44,10 @@ function createScene(group) {
       const schedule = () => {
         const timer = setTimeout(() => {
           timers.delete(timer);
-          action();
+          // poza kadrem (przewinięta mapa) mikroruch nie odpala
+          if (P.isOnScreen(home.svg)) {
+            action();
+          }
           schedule();
         }, minDelay + Math.random() * (maxDelay - minDelay));
         timers.add(timer);
@@ -56,9 +59,12 @@ function createScene(group) {
       if (REDUCED_MOTION) {
         return;
       }
+      // restart bez wymuszania układu: klasa wraca w następnej klatce
       element.classList.remove("go");
-      void element.getBoundingClientRect(); // restart animacji
-      element.classList.add("go");
+      cancelAnimationFrame(element.pulseFrame);
+      element.pulseFrame = requestAnimationFrame(() => {
+        element.classList.add("go");
+      });
     },
 
     card(element, html) {
